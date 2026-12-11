@@ -1,0 +1,593 @@
+// ============================================================================
+// Diagrama Entidad-Relación (DER v2) — Formato DBML (dbdiagram.io)
+// Proyecto: Sistema Web de Gestión Logística e Inventario de Productos Electrónicos
+// Equipo: Grupo 6 — UNA Puno (Ingeniería de Software 2026-II)
+// Motor: MySQL 8.4 LTS (InnoDB) | Backend: Laravel 13 + Sanctum 4.0
+// Fuente: 32 migraciones en backend/database/migrations/ (31 tablas en proyecto_db)
+// ============================================================================
+
+Project inventario_electronico_grupo6 {
+  database_type: 'MySQL'
+  Note: 'Esquema relacional oficial DER v2 (31 tablas en MySQL 8.4 LTS InnoDB): Seguridad/Sanctum, Sucursales/Ubicaciones, Catálogo Técnico EAV, Existencias/Alertas, Movimientos ACID/Transferencias/Kardex y Comunicación Interna.'
+}
+
+// ============================================================================
+// 1. SEGURIDAD, ROLES, USUARIOS, AUDITORÍA Y SANCTUM (7 tablas)
+// ============================================================================
+
+Table roles {
+  id_rol bigint [pk, increment]
+  nombre_rol varchar(50) [not null, unique]
+  descripcion text
+  Note: 'Roles oficiales: Administrador, Almacén, Ventas.'
+}
+
+Table permisos {
+  id_permiso bigint [pk, increment]
+  nombre_permiso varchar(100) [not null, unique]
+  descripcion text
+}
+
+Table rol_permisos {
+  id_rol bigint [not null]
+  id_permiso bigint [not null]
+
+  indexes {
+    (id_rol, id_permiso) [pk]
+  }
+}
+
+Table usuarios {
+  id_usuario bigint [pk, increment]
+  id_rol bigint [not null]
+  id_sucursal bigint [note: 'FK opcional a sucursales (ON DELETE SET NULL)']
+  nombre varchar(100) [not null]
+  apellido varchar(100) [not null]
+  email varchar(150) [not null, unique]
+  password_hash varchar(255) [not null]
+  estado varchar(20) [not null, default: 'activo', note: "CHECK: 'activo', 'inactivo', 'bloqueado'"]
+  ultimo_acceso timestamp
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table logs_auditoria {
+  id_log bigint [pk, increment]
+  id_usuario bigint [not null]
+  accion varchar(30) [not null]
+  tabla_afectada varchar(100) [not null]
+  registro_id int
+  valores_anteriores json
+  valores_nuevos json
+  ip_address varchar(45)
+  user_agent varchar(255)
+  fecha_hora timestamp [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (tabla_afectada, registro_id)
+    fecha_hora
+    id_usuario
+  }
+}
+
+Table sessions {
+  id varchar(255) [pk]
+  user_id bigint
+  ip_address varchar(45)
+  user_agent text
+  payload longtext [not null]
+  last_activity int [not null]
+
+  indexes {
+    user_id
+    last_activity
+  }
+  Note: 'Tabla estándar de sesiones de Laravel 13.'
+}
+
+Table personal_access_tokens {
+  id bigint [pk, increment]
+  tokenable_type varchar(255) [not null]
+  tokenable_id bigint [not null]
+  name varchar(255) [not null]
+  token varchar(64) [not null, unique]
+  abilities text
+  last_used_at timestamp
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (tokenable_type, tokenable_id)
+  }
+  Note: 'Tokens Bearer emitidos por Laravel Sanctum 4.0 (relación polimórfica con usuarios).'
+}
+
+// ============================================================================
+// 2. INFRAESTRUCTURA FÍSICA Y PROVEEDORES (3 tablas)
+// ============================================================================
+
+Table sucursales {
+  id_sucursal bigint [pk, increment]
+  codigo varchar(30) [unique, note: 'Ej: SUC-PUN, SUC-JUL, SUC-AQP']
+  nombre_sucursal varchar(100) [not null]
+  direccion varchar(255)
+  telefono varchar(20)
+  estado varchar(20) [not null, default: 'activa', note: "CHECK: 'activa', 'inactiva', 'mantenimiento'"]
+}
+
+Table ubicaciones {
+  id_ubicacion bigint [pk, increment]
+  codigo varchar(50) [unique, note: 'Ej: PUN-A1-01']
+  id_sucursal bigint [not null]
+  estante varchar(50) [not null]
+  nivel varchar(50) [not null]
+  casillero varchar(50) [not null]
+  estado varchar(20) [not null, default: 'disponible', note: "CHECK: 'disponible', 'inactiva', 'llena', 'mantenimiento'"]
+  descripcion text
+
+  indexes {
+    (id_sucursal, estante, nivel, casillero) [unique, name: 'uq_ubicacion_posicion']
+    (id_ubicacion, id_sucursal) [unique, name: 'uq_ubicacion_sucursal']
+  }
+}
+
+Table proveedores {
+  id_proveedor bigint [pk, increment]
+  razon_social varchar(150) [not null]
+  ruc varchar(20) [unique]
+  contacto varchar(100)
+  telefono varchar(20)
+  email varchar(150)
+  direccion varchar(255)
+  estado varchar(20) [not null, default: 'activo', note: "CHECK: 'activo', 'inactivo'"]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+// ============================================================================
+// 3. CATÁLOGO TÉCNICO DE COMPONENTES ELECTRÓNICOS Y EAV (7 tablas)
+// ============================================================================
+
+Table fabricantes {
+  id_fabricante bigint [pk, increment]
+  nombre varchar(100) [not null, unique]
+  pais_origen varchar(50)
+}
+
+Table unidades_medida {
+  id_unidad bigint [pk, increment]
+  nombre varchar(50) [not null, unique]
+  abreviatura varchar(10) [not null, unique]
+}
+
+Table categorias {
+  id_categoria bigint [pk, increment]
+  nombre_categoria varchar(100) [not null, unique]
+  prefijo_codigo varchar(30) [unique, note: 'Ej: RES, CAP, SEM, CIR, MCU, PLA, SEN, MOD, PRO']
+  descripcion text
+}
+
+Table atributos {
+  id_atributo bigint [pk, increment]
+  nombre_atributo varchar(100) [not null, unique]
+  tipo_dato varchar(20) [not null, note: "CHECK: 'texto', 'numero', 'booleano', 'lista'"]
+  unidad_medida varchar(20)
+}
+
+Table categoria_atributos {
+  id_categoria bigint [not null]
+  id_atributo bigint [not null]
+  es_obligatorio boolean [not null, default: false]
+
+  indexes {
+    (id_categoria, id_atributo) [pk]
+  }
+}
+
+Table productos {
+  id_producto bigint [pk, increment]
+  id_categoria bigint [not null]
+  id_fabricante bigint [not null]
+  id_unidad bigint [not null]
+  codigo varchar(50) [not null, unique]
+  codigo_barras varchar(100) [unique]
+  nombre varchar(150) [not null]
+  marca varchar(100)
+  stock_minimo int [not null, default: 0, note: 'unsignedInteger']
+  costo_unitario decimal(12,2)
+  precio_unitario decimal(12,2)
+  modelo varchar(100)
+  encapsulado varchar(50)
+  voltaje_operacion varchar(50)
+  tolerancia varchar(50)
+  especificaciones_extra json
+  estado varchar(20) [not null, default: 'activo', note: "CHECK: 'activo', 'inactivo', 'descontinuado'"]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    codigo
+    id_categoria
+    id_fabricante
+    (nombre, modelo) [name: 'ft_producto_nombre_modelo', note: 'FULLTEXT']
+  }
+}
+
+Table producto_atributo_valores {
+  id_producto bigint [not null]
+  id_atributo bigint [not null]
+  valor_texto varchar(255)
+  valor_numero decimal(12,4)
+  valor_booleano boolean
+
+  indexes {
+    (id_producto, id_atributo) [pk]
+    (id_atributo, valor_numero) [name: 'idx_attr_val_num']
+    (id_atributo, valor_texto) [name: 'idx_attr_val_txt']
+  }
+  Note: 'CHECK chk_atributo_valor_unico: exactamente una columna de valor (texto, numero o booleano) debe ser NOT NULL.'
+}
+
+// ============================================================================
+// 4. EXISTENCIAS EN TIEMPO REAL Y STOCKS MÍNIMOS (2 tablas)
+// ============================================================================
+
+Table stocks {
+  id_stock bigint [pk, increment]
+  id_producto bigint [not null]
+  id_sucursal bigint [not null]
+  id_ubicacion bigint [not null]
+  cantidad int [not null, default: 0, note: 'CHECK: cantidad >= 0; bloqueado con SELECT ... FOR UPDATE']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (id_producto, id_sucursal, id_ubicacion) [unique, name: 'uq_stock_posicion']
+  }
+}
+
+Table stock_minimos {
+  id_stock_minimo bigint [pk, increment]
+  id_producto bigint [not null]
+  id_sucursal bigint [not null]
+  stock_minimo int [not null, default: 0, note: 'CHECK: stock_minimo >= 0']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (id_producto, id_sucursal) [unique, name: 'uq_stock_minimo_producto_sucursal']
+  }
+}
+
+// ============================================================================
+// 5. MOVIMIENTOS LOGÍSTICOS, TRANSFERENCIAS Y KARDEX (10 tablas)
+// ============================================================================
+
+Table entradas_inventario {
+  id_entrada bigint [pk, increment]
+  codigo_entrada varchar(50) [not null, unique]
+  id_sucursal bigint [not null]
+  id_proveedor bigint [not null]
+  id_usuario bigint [not null]
+  fecha_entrada timestamp [default: `CURRENT_TIMESTAMP`]
+  estado varchar(30) [not null, default: 'Completado', note: "CHECK: 'Pendiente', 'Completado', 'Anulado'"]
+  observacion text
+}
+
+Table detalles_entrada {
+  id_detalle bigint [pk, increment]
+  id_entrada bigint [not null]
+  id_producto bigint [not null]
+  id_ubicacion bigint [not null]
+  cantidad int [not null, note: 'CHECK: cantidad > 0']
+  costo_unitario decimal(12,2) [note: 'CHECK: NULL o >= 0']
+
+  indexes {
+    (id_entrada, id_producto, id_ubicacion) [unique]
+    id_producto
+  }
+}
+
+Table salidas_inventario {
+  id_salida bigint [pk, increment]
+  codigo_salida varchar(50) [not null, unique]
+  id_sucursal bigint [not null]
+  id_usuario bigint [not null]
+  cliente_referencia varchar(150)
+  fecha_salida timestamp [default: `CURRENT_TIMESTAMP`]
+  estado varchar(30) [not null, default: 'Completado', note: "CHECK: 'Completado', 'Anulado'"]
+  observacion text
+}
+
+Table detalles_salida {
+  id_detalle bigint [pk, increment]
+  id_salida bigint [not null]
+  id_producto bigint [not null]
+  id_ubicacion bigint [not null]
+  cantidad int [not null, note: 'CHECK: cantidad > 0']
+
+  indexes {
+    (id_salida, id_producto, id_ubicacion) [unique]
+    id_producto
+  }
+}
+
+Table ajustes_inventario {
+  id_ajuste bigint [pk, increment]
+  codigo_ajuste varchar(50) [not null, unique]
+  id_sucursal bigint [not null]
+  id_usuario bigint [not null]
+  motivo varchar(255) [not null]
+  fecha_ajuste timestamp [default: `CURRENT_TIMESTAMP`]
+  estado varchar(30) [not null, default: 'Aplicado', note: "CHECK: 'Pendiente', 'Aplicado', 'Rechazado'"]
+}
+
+Table detalles_ajuste {
+  id_detalle bigint [pk, increment]
+  id_ajuste bigint [not null]
+  id_producto bigint [not null]
+  id_ubicacion bigint [not null]
+  cantidad_ajustada int [not null, note: 'CHECK: cantidad_ajustada > 0']
+  tipo_ajuste varchar(20) [not null, note: "CHECK: 'Positivo', 'Negativo'"]
+
+  indexes {
+    (id_ajuste, id_producto, id_ubicacion) [unique]
+    id_producto
+  }
+}
+
+Table transferencias {
+  id_transferencia bigint [pk, increment]
+  codigo_transferencia varchar(50) [not null, unique]
+  id_sucursal_origen bigint [not null]
+  id_sucursal_destino bigint [not null]
+  id_usuario_solicitante bigint [not null]
+  id_usuario_aprobador bigint
+  id_usuario_receptor bigint
+  estado varchar(30) [not null, default: 'Pendiente', note: "CHECK: 'Pendiente', 'Aprobada', 'Rechazada', 'Cancelada'"]
+  estado_logistico varchar(30) [not null, default: 'Sin Despachar', note: "CHECK: 'Sin Despachar', 'En Transito', 'Recibida Parcial', 'Recibida Completa'"]
+  fecha_solicitud timestamp [default: `CURRENT_TIMESTAMP`]
+  fecha_despacho timestamp
+  fecha_recepcion timestamp
+
+  indexes {
+    estado
+    estado_logistico
+    fecha_solicitud
+    (id_sucursal_origen, estado)
+    (id_sucursal_destino, estado)
+  }
+  Note: 'CHECK: id_sucursal_origen <> id_sucursal_destino; fecha_recepcion >= fecha_despacho.'
+}
+
+Table detalles_transferencia {
+  id_detalle bigint [pk, increment]
+  id_transferencia bigint [not null]
+  id_producto bigint [not null]
+  id_ubicacion_origen bigint [not null]
+  id_ubicacion_destino bigint
+  cantidad_solicitada int [not null, note: 'CHECK: > 0']
+  cantidad_enviada int [not null, default: 0, note: 'CHECK: >= 0 y <= cantidad_solicitada']
+  cantidad_recibida int [not null, default: 0, note: 'CHECK: >= 0 y <= cantidad_enviada']
+  cantidad_diferencia int [not null, default: 0, note: 'CHECK: >= 0']
+  motivo_diferencia text
+
+  indexes {
+    (id_transferencia, id_producto, id_ubicacion_origen) [unique, name: 'uq_detalle_transfer_origen']
+  }
+}
+
+Table tipos_movimiento {
+  id_tipo_movimiento bigint [pk, increment]
+  nombre_tipo varchar(50) [not null, unique]
+  factor int [not null, note: 'CHECK: -1 o 1']
+}
+
+Table movimientos_kardex {
+  id_movimiento_kardex bigint [pk, increment]
+  id_producto bigint [not null]
+  id_sucursal bigint [not null]
+  id_ubicacion bigint [not null]
+  id_usuario bigint [not null]
+  id_tipo_movimiento bigint [not null]
+  id_entrada bigint
+  id_salida bigint
+  id_ajuste bigint
+  id_transferencia bigint
+  cantidad int [not null, note: 'CHECK: cantidad > 0']
+  stock_anterior int [not null, note: 'CHECK: >= 0']
+  stock_resultante int [not null, note: 'CHECK: >= 0']
+  observacion text
+  fecha_hora timestamp [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (id_producto, fecha_hora)
+    (id_sucursal, fecha_hora)
+    id_entrada
+    id_salida
+    id_ajuste
+    id_transferencia
+    id_tipo_movimiento
+  }
+  Note: 'CHECK chk_kardex_origen_exacto_uno: exactamente una FK de origen (id_entrada, id_salida, id_ajuste o id_transferencia) debe ser NOT NULL.'
+}
+
+// ============================================================================
+// 6. COMUNICACIÓN INTERNA ENTRE ROLES — INCREMENTO (1 tabla)
+// ============================================================================
+
+Table mensajes_internos {
+  id_mensaje bigint [pk, increment]
+  id_usuario_remitente bigint [not null]
+  rol_destino varchar(30) [not null, default: 'todos', note: "CHECK: 'todos', 'admin', 'almacen', 'ventas'"]
+  id_usuario_destino bigint
+  id_sucursal bigint
+  id_producto bigint
+  categoria varchar(40) [not null, default: 'aviso_general', note: "CHECK: 'solicitud_stock', 'consulta_venta', 'coordinacion_traslado', 'aviso_general'"]
+  prioridad varchar(20) [not null, default: 'normal', note: "CHECK: 'normal', 'alta', 'urgente'"]
+  asunto varchar(150) [not null]
+  contenido text [not null]
+  estado varchar(20) [not null, default: 'abierto', note: "CHECK: 'abierto', 'en_proceso', 'resuelto'"]
+  id_mensaje_padre bigint [note: 'Autorreferencia para hilos de respuestas (ON DELETE CASCADE)']
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (rol_destino, estado)
+    (id_usuario_destino, estado)
+    id_mensaje_padre
+    id_sucursal
+    id_producto
+    created_at
+  }
+}
+
+// ============================================================================
+// 7. CONTROL DE ESQUEMA LARAVEL (1 tabla)
+// ============================================================================
+
+Table migrations {
+  id int [pk, increment]
+  migration varchar(255) [not null]
+  batch int [not null]
+  Note: 'Tabla interna de control de migraciones de Laravel 13.'
+}
+
+// ============================================================================
+// GRUPOS VISUALES POR DOMINIO (dbdiagram.io)
+// ============================================================================
+
+TableGroup seguridad_acceso [color: #2563EB] {
+  roles
+  permisos
+  rol_permisos
+  usuarios
+  logs_auditoria
+  sessions
+  personal_access_tokens
+}
+
+TableGroup infraestructura_sedes [color: #059669] {
+  sucursales
+  ubicaciones
+  proveedores
+}
+
+TableGroup catalogo_tecnico_eav [color: #7C3AED] {
+  fabricantes
+  unidades_medida
+  categorias
+  atributos
+  categoria_atributos
+  productos
+  producto_atributo_valores
+}
+
+TableGroup existencias_alertas [color: #D97706] {
+  stocks
+  stock_minimos
+}
+
+TableGroup movimientos_kardex [color: #DC2626] {
+  entradas_inventario
+  detalles_entrada
+  salidas_inventario
+  detalles_salida
+  ajustes_inventario
+  detalles_ajuste
+  transferencias
+  detalles_transferencia
+  tipos_movimiento
+  movimientos_kardex
+}
+
+TableGroup comunicacion_interna [color: #0891B2] {
+  mensajes_internos
+}
+
+TableGroup sistema_laravel [color: #64748B] {
+  migrations
+}
+
+// ============================================================================
+// RELACIONES (FOREIGN KEYS)
+// ============================================================================
+
+// Seguridad y Acceso
+Ref: rol_permisos.id_rol > roles.id_rol [delete: cascade]
+Ref: rol_permisos.id_permiso > permisos.id_permiso [delete: cascade]
+Ref: usuarios.id_rol > roles.id_rol
+Ref: usuarios.id_sucursal > sucursales.id_sucursal [delete: set null]
+Ref: logs_auditoria.id_usuario > usuarios.id_usuario
+
+// Infraestructura Física
+Ref: ubicaciones.id_sucursal > sucursales.id_sucursal [delete: cascade]
+
+// Catálogo Técnico EAV
+Ref: categoria_atributos.id_categoria > categorias.id_categoria [delete: cascade]
+Ref: categoria_atributos.id_atributo > atributos.id_atributo [delete: cascade]
+Ref: productos.id_categoria > categorias.id_categoria
+Ref: productos.id_fabricante > fabricantes.id_fabricante
+Ref: productos.id_unidad > unidades_medida.id_unidad
+Ref: producto_atributo_valores.id_producto > productos.id_producto [delete: cascade]
+Ref: producto_atributo_valores.id_atributo > atributos.id_atributo [delete: cascade]
+
+// Existencias y Stocks Mínimos
+Ref: stocks.id_producto > productos.id_producto [delete: cascade]
+Ref: stocks.id_sucursal > sucursales.id_sucursal
+Ref: stocks.id_ubicacion > ubicaciones.id_ubicacion
+Ref: stocks.(id_ubicacion, id_sucursal) > ubicaciones.(id_ubicacion, id_sucursal) [delete: cascade]
+Ref: stock_minimos.id_producto > productos.id_producto [delete: cascade]
+Ref: stock_minimos.id_sucursal > sucursales.id_sucursal [delete: cascade]
+
+// Entradas de Inventario
+Ref: entradas_inventario.id_sucursal > sucursales.id_sucursal
+Ref: entradas_inventario.id_proveedor > proveedores.id_proveedor
+Ref: entradas_inventario.id_usuario > usuarios.id_usuario
+Ref: detalles_entrada.id_entrada > entradas_inventario.id_entrada [delete: cascade]
+Ref: detalles_entrada.id_producto > productos.id_producto
+Ref: detalles_entrada.id_ubicacion > ubicaciones.id_ubicacion
+
+// Salidas de Inventario
+Ref: salidas_inventario.id_sucursal > sucursales.id_sucursal
+Ref: salidas_inventario.id_usuario > usuarios.id_usuario
+Ref: detalles_salida.id_salida > salidas_inventario.id_salida [delete: cascade]
+Ref: detalles_salida.id_producto > productos.id_producto
+Ref: detalles_salida.id_ubicacion > ubicaciones.id_ubicacion
+
+// Ajustes de Inventario
+Ref: ajustes_inventario.id_sucursal > sucursales.id_sucursal
+Ref: ajustes_inventario.id_usuario > usuarios.id_usuario
+Ref: detalles_ajuste.id_ajuste > ajustes_inventario.id_ajuste [delete: cascade]
+Ref: detalles_ajuste.id_producto > productos.id_producto
+Ref: detalles_ajuste.id_ubicacion > ubicaciones.id_ubicacion
+
+// Transferencias entre Sucursales
+Ref: transferencias.id_sucursal_origen > sucursales.id_sucursal
+Ref: transferencias.id_sucursal_destino > sucursales.id_sucursal
+Ref: transferencias.id_usuario_solicitante > usuarios.id_usuario
+Ref: transferencias.id_usuario_aprobador > usuarios.id_usuario
+Ref: transferencias.id_usuario_receptor > usuarios.id_usuario
+Ref: detalles_transferencia.id_transferencia > transferencias.id_transferencia [delete: cascade]
+Ref: detalles_transferencia.id_producto > productos.id_producto
+Ref: detalles_transferencia.id_ubicacion_origen > ubicaciones.id_ubicacion
+Ref: detalles_transferencia.id_ubicacion_destino > ubicaciones.id_ubicacion
+
+// Movimientos Kardex
+Ref: movimientos_kardex.id_producto > productos.id_producto
+Ref: movimientos_kardex.id_sucursal > sucursales.id_sucursal
+Ref: movimientos_kardex.id_ubicacion > ubicaciones.id_ubicacion
+Ref: movimientos_kardex.(id_ubicacion, id_sucursal) > ubicaciones.(id_ubicacion, id_sucursal)
+Ref: movimientos_kardex.id_usuario > usuarios.id_usuario
+Ref: movimientos_kardex.id_tipo_movimiento > tipos_movimiento.id_tipo_movimiento
+Ref: movimientos_kardex.id_entrada > entradas_inventario.id_entrada
+Ref: movimientos_kardex.id_salida > salidas_inventario.id_salida
+Ref: movimientos_kardex.id_ajuste > ajustes_inventario.id_ajuste
+Ref: movimientos_kardex.id_transferencia > transferencias.id_transferencia
+
+// Comunicación Interna (Incremento)
+Ref: mensajes_internos.id_usuario_remitente > usuarios.id_usuario
+Ref: mensajes_internos.id_usuario_destino > usuarios.id_usuario
+Ref: mensajes_internos.id_sucursal > sucursales.id_sucursal
+Ref: mensajes_internos.id_producto > productos.id_producto
+Ref: mensajes_internos.id_mensaje_padre > mensajes_internos.id_mensaje [delete: cascade]
