@@ -12,8 +12,8 @@ sequenceDiagram
     participant DB as MySQL 8.4 (InnoDB)
 
     par Solicitudes concurrentes sobre stock = 10 (cada una pide 6)
-        C1->>API: POST /api/movements/exit (cantidad: 6)
-        C2->>API: POST /api/movements/exit (cantidad: 6)
+        C1->>API: POST /api/movements/exit (quantity: 6)
+        C2->>API: POST /api/movements/exit (quantity: 6)
     end
 
     API->>DB: BEGIN TRANSACTION (A)
@@ -25,7 +25,7 @@ sequenceDiagram
     Note right of DB: Transacción B espera liberación del bloqueo de fila InnoDB
 
     API->>DB: UPDATE stocks SET cantidad = 4 (A)
-    API->>DB: INSERT salidas_inventario, detalles_salida, movimientos_kardex (A)
+    API->>DB: INSERT salidas_inventario, detalles_salida, movimientos_kardex, logs_auditoria (A)
     API->>DB: COMMIT (A)
     API-->>C1: HTTP 201 Created (new_stock = 4)
 
@@ -67,3 +67,8 @@ sequenceDiagram
     API->>DB: COMMIT
     API-->>Rec: HTTP 200 OK
 ```
+
+## Versiones UML Formales (PlantUML / Render)
+- Concurrencia `FOR UPDATE`: `puml/03a_secuencia_concurrencia.puml` → `render/03a_secuencia_concurrencia.{png,svg}`
+- Transferencias con estados (`H8`): `puml/03b_secuencia_transferencias.puml` → `render/03b_secuencia_transferencias.{png,svg}`
+- Autenticación Sanctum y RBAC (`RF01`/`RNF02`): `puml/03c_secuencia_autenticacion.puml` → `render/03c_secuencia_autenticacion.{png,svg}`
