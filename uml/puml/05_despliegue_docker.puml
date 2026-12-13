@@ -1,0 +1,68 @@
+@startuml 05_despliegue_docker
+skinparam dpi 220
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A8A
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+}
+
+skinparam database {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+title Diagrama de Despliegue — Entornos Docker Compose (Desarrollo y Producción/Staging)
+
+node "Cliente Web\n(Chrome / Firefox / Edge · 360px–1920px)" as Client
+
+node "Host Docker — Desarrollo (compose.yaml · app_network)" as DevHost {
+  node "Contenedor app_frontend\n<<Node 26 Alpine>> :5173" as DevFE {
+    artifact "Vite 8 Dev Server\n+ SPA Vue 3.5\n(Proxy /api -> http://nginx)" as DevVite
+  }
+  node "Contenedor app_nginx\n<<Nginx Stable Alpine>> :8000->:80" as DevNginx {
+    artifact "default.conf\n(fastcgi_hide_header X-Powered-By)" as DevConf
+  }
+  node "Contenedor app_backend\n<<PHP 8.4-FPM Alpine>> :9000" as DevBE {
+    artifact "Laravel 13 API\n+ PHPUnit 12 / Pint" as DevLaravel
+  }
+  node "Contenedor app_db\n<<MySQL 8.4 LTS>> 127.0.0.1:3307->:3306" as DevDB {
+    database "proyecto_db\n(31 tablas)" as DB1
+    database "proyecto_db_testing\n(QA aislado)" as DB2
+  }
+}
+
+node "Host Docker — Producción / Staging (compose.prod.yaml · app_network_prod)" as ProdHost {
+  node "Contenedor app_nginx_prod\n<<Nginx Stable Alpine>> :8080->:80" as ProdNginx {
+    artifact "SPA Vue compilada (/dist)\n+ prod.conf (/api -> backend:9000)" as ProdStatic
+  }
+  node "Contenedor app_backend_prod\n<<PHP 8.4-FPM Alpine>> :9000" as ProdBE {
+    artifact "Laravel 13 API\nAPP_ENV=production\nAPP_DEBUG=false" as ProdLaravel
+  }
+  node "Contenedor app_db_prod\n<<MySQL 8.4 LTS>> :3306 (sin puerto host)" as ProdDB {
+    database "proyecto_db\n(volumen db_data_prod)" as DBProd
+  }
+}
+
+' Flujo Desarrollo
+Client --> DevVite : "HTTP :5173"
+DevVite --> DevConf : "HTTP interno /api/*"
+DevConf --> DevLaravel : "FastCGI :9000"
+DevLaravel --> DB1 : "PDO MySQL :3306"
+DevLaravel ..> DB2 : "PHPUnit (--env=testing)"
+
+' Flujo Producción / Staging
+Client --> ProdStatic : "HTTP :8080"
+ProdStatic --> ProdLaravel : "FastCGI :9000"
+ProdLaravel --> DBProd : "PDO MySQL :3306\n(red interna aislada)"
+@enduml

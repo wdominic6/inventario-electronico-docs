@@ -18,8 +18,9 @@ flowchart LR
         UC7["UC07: Gestionar transferencias con estados (Solicitar / Despachar / Recibir / Cancelar)"]
         UC8["UC08: Consultar stock y disponibilidad multi-sucursal en tiempo real"]
         UC9["UC09: Consultar alertas de stock mínimo con déficit prioritario"]
-        UC10["UC10: Consultar Dashboard gerencial, rotación y Kardex"]
-        UC11["UC11: Coordinar comunicación interna por hilos y roles"]
+        UC10["UC10: Consultar Dashboard gerencial y rotación de inventario (ABC)"]
+        UC11["UC11: Consultar Kardex e historial de movimientos"]
+        UC12["UC12: Coordinar comunicación interna por hilos y roles"]
     end
 
     Admin --> UC1
@@ -33,6 +34,7 @@ flowchart LR
     Admin --> UC9
     Admin --> UC10
     Admin --> UC11
+    Admin --> UC12
 
     Almacen --> UC1
     Almacen --> UC4
@@ -41,16 +43,20 @@ flowchart LR
     Almacen --> UC7
     Almacen --> UC8
     Almacen --> UC9
-    Almacen --> UC10
     Almacen --> UC11
+    Almacen --> UC12
 
     Ventas --> UC1
     Ventas --> UC8
     Ventas --> UC9
-    Ventas --> UC11
+    Ventas --> UC12
 ```
 
 ## Matriz de Actores y Alcance
-- **Administrador:** Acceso integral a seguridad (`UC02`), sucursales (`UC03`), reportes gerenciales (`UC10`), operación logística y comunicación interna (`UC11`).
-- **Personal de Almacén:** Gestión del catálogo técnico y ubicaciones (`UC04`, `UC05`), registro de movimientos ACID (`UC06`), ciclo de transferencias con estados (`UC07`), consulta de Kardex/alertas y coordinación con Ventas/Admin (`UC11`).
-- **Personal de Ventas:** Consulta de catálogo y disponibilidad cruzada en tiempo real (`UC08`), alertas de bajo stock (`UC09`) y comunicación interna con Almacén (`UC11`) para coordinar despachos sin requerir tabla de reservas.
+- **Administrador:** Acceso integral a seguridad (`UC02`), sucursales (`UC03`), reportes gerenciales y rotación ABC (`UC10`), Kardex (`UC11`), operación logística y comunicación interna (`UC12`).
+- **Personal de Almacén:** Gestión del catálogo técnico y ubicaciones (`UC04`, `UC05`), registro de movimientos ACID (`UC06`), ciclo de transferencias con estados (`UC07`), consulta de Kardex/historial (`UC11`), alertas (`UC09`) y coordinación con Ventas/Admin (`UC12`). *(Dashboard gerencial y Rotación ABC son exclusivos del Administrador).*
+- **Personal de Ventas:** Consulta de catálogo y disponibilidad cruzada en tiempo real (`UC08`), alertas de bajo stock (`UC09`) y comunicación interna con Almacén (`UC12`) para coordinar despachos sin requerir tabla de reservas.
+
+## Versión UML Formal (PlantUML / Render)
+- Fuente PlantUML: `puml/01_casos_de_uso.puml`
+- Imágenes listas para el informe: `render/01_casos_de_uso.png` y `render/01_casos_de_uso.svg`

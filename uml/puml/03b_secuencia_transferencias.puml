@@ -1,0 +1,59 @@
+@startuml 03b_secuencia_transferencias
+autonumber
+skinparam dpi 220
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+skinparam sequence {
+  ArrowColor #1E3A8A
+  ActorBorderColor #1D4ED8
+  ActorBackgroundColor #EFF6FF
+  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #F8FAFC
+  LifeLineBorderColor #64748B
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+
+title Diagrama de Secuencia — Ciclo de Estados en Transferencias entre Sucursales (H8)
+
+actor "Almacén\nSolicitante" as Sol
+actor "Admin /\nAprobador" as Apr
+actor "Almacén Destino\nReceptor" as Rec
+participant "TransferController\n+ StockTransactionService" as API
+database "MySQL 8.4\n(InnoDB)" as DB
+
+== Fase 1: Solicitud de Traslado ==
+Sol -> API : POST /api/transfers\n(sucursal origen, destino, items)
+API -> DB : INSERT transferencias\n(estado='Pendiente', estado_logistico='Sin Despachar')\n+ INSERT detalles_transferencia
+note over DB
+  No modifica stocks ni movimientos_kardex
+end note
+API --> Sol : HTTP 201 Created
+
+alt Cancelación antes del despacho
+  Sol -> API : POST /api/transfers/{id}/cancel
+  API -> DB : UPDATE transferencias SET estado='Cancelada'\nWHERE estado='Pendiente'
+  API --> Sol : HTTP 200 OK (Cancelada)
+else Flujo normal: Despacho y Recepción
+  == Fase 2: Aprobación y Despacho en Origen ==
+  Apr -> API : POST /api/transfers/{id}/dispatch
+  API -> DB : BEGIN TRANSACTION
+  API -> DB : SELECT * FROM stocks (origen) FOR UPDATE
+  API -> DB : UPDATE stocks origen (-cantidad_enviada)\n+ INSERT movimientos_kardex ('Traslado Saliente')
+  API -> DB : UPDATE transferencias\n(estado='Aprobada', estado_logistico='En Transito', fecha_despacho)
+  API -> DB : INSERT logs_auditoria + COMMIT
+  API --> Apr : HTTP 200 OK (En Transito)
+
+  == Fase 3: Recepción en Sucursal Destino ==
+  Rec -> API : POST /api/transfers/{id}/receive\n(cantidad_recibida, motivo_diferencia?)
+  API -> DB : BEGIN TRANSACTION
+  API -> DB : SELECT * FROM stocks (destino) FOR UPDATE
+  API -> DB : UPDATE/INSERT stocks destino (+cantidad_recibida)\n+ INSERT movimientos_kardex ('Traslado Entrante')
+  API -> DB : UPDATE detalles_transferencia (recibida, diferencia)\n+ UPDATE transferencias (estado_logistico='Recibida Completa' / 'Recibida Parcial')
+  API -> DB : INSERT logs_auditoria + COMMIT
+  API --> Rec : HTTP 200 OK (Recibida)
+end
+@enduml

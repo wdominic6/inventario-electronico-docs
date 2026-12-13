@@ -1,0 +1,91 @@
+@startuml 01_casos_de_uso
+left to right direction
+skinparam dpi 220
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+
+skinparam actor {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  FontColor #0F172A
+  ArrowColor #475569
+}
+
+title Diagrama de Casos de Uso — Sistema Web de Gestión Logística e Inventario (Grupo 6)
+
+actor "Administrador" as Admin
+actor "Personal de\nAlmacén" as Almacen
+actor "Personal de\nVentas" as Ventas
+
+rectangle "Sistema Web de Gestión Logística e Inventario (Laravel 13 + Sanctum 4.0 + Vue 3.5 + MySQL 8.4)" {
+  usecase "UC01: Autenticarse y\ngestionar sesión (Sanctum)" as UC01
+  usecase "UC02: Gestionar usuarios,\nroles y auditoría (RBAC)" as UC02
+  usecase "UC03: Gestionar sucursales" as UC03
+  usecase "UC04: Gestionar catálogo técnico,\ncategorías y ubicaciones" as UC04
+  usecase "UC05: Generar etiquetas de\ncódigo de barras (Code 128B)" as UC05
+  usecase "UC06: Registrar entradas y\nsalidas ACID (FOR UPDATE)" as UC06
+  usecase "UC07: Gestionar transferencias\ncon estados (H8)" as UC07
+  usecase "UC08: Consultar stock y disponibilidad\nmulti-sucursal en tiempo real" as UC08
+  usecase "UC09: Consultar alertas de stock\nmínimo con déficit prioritario" as UC09
+  usecase "UC10: Consultar Dashboard gerencial\ny rotación de inventario (ABC)" as UC10
+  usecase "UC11: Consultar Kardex e\nhistorial de movimientos" as UC11
+  usecase "UC12: Coordinar comunicación\ninterna por hilos y roles" as UC12
+}
+
+' Relaciones Administrador (acceso integral)
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC06
+Admin --> UC07
+Admin --> UC08
+Admin --> UC09
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+
+' Relaciones Personal de Almacén (sin UC02, UC03 ni UC10)
+Almacen --> UC01
+Almacen --> UC04
+Almacen --> UC06
+Almacen --> UC07
+Almacen --> UC08
+Almacen --> UC09
+Almacen --> UC11
+Almacen --> UC12
+
+' Relaciones Personal de Ventas (solo lectura operativa + comunicación)
+Ventas --> UC01
+Ventas --> UC08
+Ventas --> UC09
+Ventas --> UC12
+
+' Relaciones UML entre casos de uso
+UC05 .> UC04 : <<extend>>
+UC09 .> UC08 : <<extend>>
+
+legend right
+  |= Rol |= Alcance en API REST (RoleMiddleware) |
+  | Administrador | Acceso total (incluye RBAC, Sucursales, Dashboard y Rotación ABC) |
+  | Personal de Almacén | Catálogo, Ubicaciones, Movimientos ACID, Transferencias, Kardex, Alertas y Comunicación |
+  | Personal de Ventas | Consulta de Stock/Catálogo, Alertas de Bajo Stock y Comunicación Interna |
+endlegend
+@enduml

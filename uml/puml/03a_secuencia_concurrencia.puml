@@ -1,0 +1,62 @@
+@startuml 03a_secuencia_concurrencia
+autonumber
+skinparam dpi 220
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+skinparam sequence {
+  ArrowColor #1E3A8A
+  ActorBorderColor #1D4ED8
+  ActorBackgroundColor #EFF6FF
+  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #F8FAFC
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F1F5F9
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+
+title Diagrama de Secuencia — Control de Concurrencia Pesimista (SELECT ... FOR UPDATE)\nValidado por StockConcurrencyFeatureTest (RNF03)
+
+actor "Proceso / Cliente A\n(Almacén)" as C1
+actor "Proceso / Cliente B\n(Almacén)" as C2
+participant "MovementController\n(API REST)" as Ctrl
+participant "StockTransactionService\n(Laravel 13)" as Svc
+participant "AuditService" as Audit
+database "MySQL 8.4\n(InnoDB)" as DB
+
+par Solicitudes concurrentes sobre stock inicial = 10 (cada una solicita 6)
+  C1 -> Ctrl : POST /api/movements/exit\n{items: [{quantity: 6}]}
+  Ctrl -> Svc : registerExit(payloadA, userIdA)
+else
+  C2 -> Ctrl : POST /api/movements/exit\n{items: [{quantity: 6}]}
+  Ctrl -> Svc : registerExit(payloadB, userIdB)
+end
+
+Svc -> DB : BEGIN TRANSACTION (A)
+Svc -> DB : SELECT * FROM stocks WHERE ... FOR UPDATE (A)
+DB --> Svc : Fila bloqueada exclusivamente para A (cantidad = 10)
+
+Svc -> DB : BEGIN TRANSACTION (B)
+Svc -> DB : SELECT * FROM stocks WHERE ... FOR UPDATE (B)
+note right of DB
+  Transacción B queda en espera
+  hasta que A libere el row lock InnoDB
+end note
+
+Svc -> DB : UPDATE stocks SET cantidad = 4 (A)
+Svc -> DB : INSERT salidas_inventario, detalles_salida,\nmovimientos_kardex (A)
+Svc -> Audit : log("inventory.exit", "salidas_inventario", ...)
+Audit -> DB : INSERT logs_auditoria (A)
+Svc -> DB : COMMIT (A)
+Svc --> Ctrl : Resultado {new_stock: 4}
+Ctrl --> C1 : HTTP 201 Created (new_stock = 4)
+
+DB --> Svc : Fila liberada y leída por B (cantidad = 4)
+Svc -> Svc : Valida 4 < 6 (stock insuficiente)
+Svc -> DB : ROLLBACK (B)
+Svc --> Ctrl : ConflictHttpException("Stock insuficiente")
+Ctrl --> C2 : HTTP 409 Conflict ("Stock insuficiente")
+@enduml

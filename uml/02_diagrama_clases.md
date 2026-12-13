@@ -124,12 +124,14 @@ classDiagram
     }
 
     Rol "1" --> "*" Usuario : clasifica
-    Sucursal "1" --> "*" Usuario : asigna
-    Sucursal "1" --> "*" Ubicacion : organiza
+    Sucursal "0..1" --> "*" Usuario : asigna
+    Sucursal "1" *-- "*" Ubicacion : organiza
     Categoria "1" --> "*" Producto : agrupa
     Producto "1" --> "*" Stock : registra
     Sucursal "1" --> "*" Stock : mantiene
     Ubicacion "1" --> "*" Stock : ubica
+    Sucursal "1" --> "*" Transferencia : origen_destino
+    Usuario "1" --> "*" Transferencia : gestiona
     Usuario "1" --> "*" MensajeInterno : envia_o_recibe
     Sucursal "0..1" --> "*" MensajeInterno : contexto_sede
     Producto "0..1" --> "*" MensajeInterno : contexto_sku
@@ -137,3 +139,8 @@ classDiagram
     StockTransactionService ..> Stock : bloquea_FOR_UPDATE
     StockTransactionService ..> Transferencia : gestiona_estados
 ```
+
+## Versión UML Formal Completa (PlantUML / Render)
+Incluye también `Permiso`, `AuditLog`, `Atributo`, `Fabricante`, `UnidadMedida`, `DetalleTransferencia`, `MovimientoKardex` y `AuditService`:
+- Fuente PlantUML: `puml/02_clases_dominio.puml`
+- Imágenes listas para el informe: `render/02_clases_dominio.png` y `render/02_clases_dominio.svg`

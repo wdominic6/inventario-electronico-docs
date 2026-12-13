@@ -9,6 +9,8 @@
 
 ## 1. Diagrama Entidad-Relación Completo (Mermaid `erDiagram`)
 
+> **Nota:** El gráfico Mermaid resume las **28 tablas de dominio** y los atributos de las 10 entidades núcleo. El esquema íntegro de las **31 tablas** (incluyendo `personal_access_tokens`, `sessions` y `migrations`) con todos sus índices y restricciones `CHECK` se encuentra en `DER_v2_Logistica_Inventario.dbml` y `DER_v2_Logistica_Inventario.pdf`.
+
 ```mermaid
 erDiagram
     roles ||--o{ rol_permisos : "tiene"
@@ -199,7 +201,7 @@ erDiagram
 | 2 | Seguridad y Acceso | `permisos` | Catálogo de permisos granulares del sistema. |
 | 3 | Seguridad y Acceso | `rol_permisos` | Relación M:N entre `roles` y `permisos`. |
 | 4 | Seguridad y Acceso | `usuarios` | Cuentas autenticadas con `id_rol` y `id_sucursal` (FK). |
-| 5 | Seguridad y Acceso | `logs_auditoria` | Bitácora inmutable de acciones críticas (`datos_anteriores`/`datos_nuevos` JSON). |
+| 5 | Seguridad y Acceso | `logs_auditoria` | Bitácora inmutable de acciones críticas (`valores_anteriores`/`valores_nuevos` JSON). |
 | 6 | Seguridad y Acceso | `personal_access_tokens` | Tokens Bearer emitidos por **Laravel Sanctum 4.0**. |
 | 7 | Seguridad y Acceso | `sessions` | Sesiones administrativas del framework Laravel 13. |
 | 8 | Infraestructura Física | `sucursales` | Sedes/almacenes con `codigo` único (`SUC-PUN`, `SUC-JUL`, `SUC-AQP`). |
@@ -219,7 +221,7 @@ erDiagram
 | 22 | Movimientos Logísticos | `salidas_inventario` | Cabecera de salidas por venta, merma o uso interno. |
 | 23 | Movimientos Logísticos | `detalles_salida` | Líneas de despacho por producto y ubicación física. |
 | 24 | Movimientos Logísticos | `ajustes_inventario` | Cabecera de ajustes positivos/negativos por conteo físico. |
-| 25 | Movimientos Logísticos | `detalles_ajuste` | Registro de `cantidad_anterior`, `cantidad_nueva` y `diferencia`. |
+| 25 | Movimientos Logísticos | `detalles_ajuste` | Registro de `cantidad_ajustada` y `tipo_ajuste` (`Positivo` / `Negativo`). |
 | 26 | Movimientos Logísticos | `transferencias` | Ciclo completo de estados (`estado`, `estado_logistico`, aprobador, receptor y fechas). |
 | 27 | Movimientos Logísticos | `detalles_transferencia` | Cantidades `solicitada`, `enviada`, `recibida`, `diferencia` y `motivo_diferencia`. |
 | 28 | Trazabilidad Kardex | `tipos_movimiento` | Catálogo de tipos con `factor` (`+1` / `-1`). |
