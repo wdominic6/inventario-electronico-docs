@@ -11,10 +11,11 @@ Al redactar o revisar documentos en `informes/`, `uml/`, `prototipos/` o en la p
   - **Excluidos del alcance**: Comercio electrónico (tienda virtual para clientes finales / pasarelas de pago), facturación electrónica SUNAT, contabilidad/planillas, apps móviles nativas, órdenes de compra a proveedores y reservas previas de mercadería.
   - **Incluidos en el alcance**:
     1. Seguridad, Roles (`Administrador`, `Almacén`, `Ventas`) y Auditoría.
-    2. Catálogo Técnico (con especificaciones electrónicas: voltaje, resistencia, tolerancia, encapsulado) + Sucursales y Ubicaciones físicas (estante, nivel, casillero).
-    3. Movimientos Logísticos Transaccionales (Entradas por compras, Salidas por ventas/bajas y Traslados entre sucursales).
+    2. Catálogo Técnico (con especificaciones electrónicas: voltaje, resistencia, tolerancia, encapsulado) + etiquetado con código de barras (Code 128) + Sucursales y Ubicaciones físicas (estante, nivel, casillero).
+    3. Movimientos Logísticos Transaccionales (Entradas por compras, Salidas por ventas/bajas y Traslados entre sucursales con flujo de estados: `Pendiente`, `En tránsito`, `Recibida`).
     4. Consultas en Tiempo Real de disponibilidad cruzada entre sucursales.
-    5. Reportes Estratégicos (rotación ABC, Kardex) y Alertas de Bajo Stock (`min_stock`).
+    5. Reportes Estratégicos (Dashboard gerencial, rotación ABC, Kardex) y Alertas de Bajo Stock (`min_stock`), con exportación a CSV/Excel y PDF declarada como planificación futura.
+    6. Módulo de Comunicación Interna entre Roles (`Abierto`, `En proceso`, `Resuelto`) para coordinar consultas de stock, reposiciones y traslados.
 
 ## 2. Redacción Académica y Formato APA 7
 - **Voz gramatical**: Redacta siempre en **tercera persona impersonal** (ejemplo: *"Este antecedente proporcionará al proyecto..."*). Está prohibido usar primera persona (*"me proporciona"*, *"nosotros hicimos"*).
@@ -23,9 +24,9 @@ Al redactar o revisar documentos en `informes/`, `uml/`, `prototipos/` o en la p
   - Todos los antecedentes deben llevar cita en el texto: `(Part-DB, s. f.)`, `(Chávez Palomino, 2024)`, `(Lugmaña Llumiquinga, 2025)`, `(Lima Camizan, 2024)`.
   - La lista de referencias final debe incluir las 4 fuentes completas ordenadas alfabéticamente.
 
-## 3. Modelo de Proceso: Iterativo e Incremental
-- Se trata de **un solo modelo** (*el modelo iterativo e incremental*, en singular).
-- Se estructura en **3 iteraciones** alineadas con los hitos del sílabo:
-  - **Iteración 1 (Semanas 4–8)**: Ingeniería de requisitos, diseño arquitectónico, DER, prototipos y esqueleto Docker + autenticación y catálogo base.
-  - **Iteración 2 (Semanas 9–13)**: Construcción e integración de catálogo técnico, sucursales/ubicaciones, motor transaccional de entradas/salidas/traslados y consultas multi-sucursal.
-  - **Iteración 3 (Semanas 14–17)**: Reportes, alertas de stock mínimo, pruebas de concurrencia y validación integral para el despliegue final.
+## 3. Modelo de Proceso: Iterativo e Incremental (3 Sprints)
+- Se trata de **un solo modelo** (*el modelo iterativo e incremental basado en prácticas ágiles / Scrum adaptado*, en singular).
+- Se estructura en **3 Sprints** alineados con las semanas e hitos del sílabo (sin consignar fechas recientes de diciembre en la planificación):
+  - **Sprint 1 (Semanas 4–10)**: Ingeniería de requisitos, arquitectura cliente-servidor, DER en MySQL 8.4, diagramas UML, prototipos validados (Hito Semana 8), seguridad basada en roles con Sanctum 4.0, sucursales/ubicaciones y catálogo técnico.
+  - **Sprint 2 (Semanas 11–14)**: Motor transaccional ACID (entradas, salidas, bajas, Kardex y transferencias con flujo de estados), consultas multi-sucursal, alertas de stock mínimo, reportes (Dashboard, Kardex, rotación ABC), estabilización integral (Hito Semana 13), módulo de comunicación interna entre roles, etiquetado Code 128, pruebas de concurrencia y despliegue en entorno web de pruebas (Docker + Nginx).
+  - **Sprint 3 (Semanas 15–17)**: Validación operativa en campo mediante entrevistas a establecimientos del rubro, implementación de mejoras y ajustes priorizados a partir de los hallazgos obtenidos, documentación de planificación de exportaciones (CSV/Excel y PDF), pruebas de aceptación y entrega final (Hito Semana 17).
