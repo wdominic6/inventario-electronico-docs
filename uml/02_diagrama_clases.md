@@ -1,6 +1,6 @@
 # Diagrama de Clases de Dominio — Backend Laravel 13
 
-El modelo de dominio implementado en `backend/app/Models/` y los servicios de negocio reflejan la arquitectura real sobre **MySQL 8.4 (InnoDB)**, incluyendo las entidades del **Sprint 2** (`Transferencia` con estados logísticos) y del **Incremento** (`MensajeInterno`).
+El modelo de dominio implementado en `backend/app/Models/` y los servicios de negocio reflejan la arquitectura real sobre **MySQL 8.4 (InnoDB)**, incluyendo las entidades del **Sprint 2** (`Transferencia` con estados logísticos), del **Incremento** (`MensajeInterno`) y del **Sprint 3** (`Proveedor` referencial y `ReportAnalyticsService` para modelo ABC valorizado).
 
 ```mermaid
 classDiagram
@@ -123,6 +123,22 @@ classDiagram
         +receiveTransfer(int transferId, int userId)
     }
 
+    class Proveedor {
+        +int id_proveedor
+        +string razon_social
+        +string ruc
+        +string contacto
+        +string telefono
+        +string email
+        +string estado
+    }
+
+    class ReportAnalyticsService {
+        +computeRotationDataset(array filters)
+        +lowStockQuery(int branchId, string severity)
+        +kardexQuery(int productId, array filters)
+    }
+
     Rol "1" --> "*" Usuario : clasifica
     Sucursal "0..1" --> "*" Usuario : asigna
     Sucursal "1" *-- "*" Ubicacion : organiza
@@ -138,9 +154,11 @@ classDiagram
     MensajeInterno "0..1" --> "*" MensajeInterno : hilo_respuestas
     StockTransactionService ..> Stock : bloquea_FOR_UPDATE
     StockTransactionService ..> Transferencia : gestiona_estados
+    ReportAnalyticsService ..> Stock : alertas_salud
+    ReportAnalyticsService ..> Producto : abc_valorizado
 ```
 
 ## Versión UML Formal Completa (PlantUML / Render)
-Incluye también `Permiso`, `AuditLog`, `Atributo`, `Fabricante`, `UnidadMedida`, `DetalleTransferencia`, `MovimientoKardex` y `AuditService`:
+Incluye también `Permiso`, `AuditLog`, `Atributo`, `Fabricante`, `UnidadMedida`, `DetalleTransferencia`, `MovimientoKardex`, `Proveedor` y `AuditService`:
 - Fuente PlantUML: `puml/02_clases_dominio.puml`
 - Imágenes listas para el informe: `render/02_clases_dominio.png` y `render/02_clases_dominio.svg`

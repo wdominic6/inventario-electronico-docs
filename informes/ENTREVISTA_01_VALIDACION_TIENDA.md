@@ -108,6 +108,6 @@ La entrevista evidenció que el negocio opera de manera íntegramente manual por
 
 | Entrevistado(a) | Entrevistador (Grupo 6 – UNA Puno) |
 | :--- | :--- |
-| **Nombre:** Anónimo | **Nombre:** ______________________________________ |
-| **Cargo / Tienda:** Propietario – Operador integral (Puno, Jr. Ilo) | **Código / Rol:** _________________________________ |
+| **Nombre:** Anónimo | **Nombre:** Equipo Grupo 6 — Ingeniería de Software (UNA Puno) |
+| **Cargo / Tienda:** Propietario – Operador integral (Puno, Jr. Ilo) | **Código / Rol:** Equipo de validación de campo |
 | **Firma / Sello (opcional):** No consignado (participación anónima) | **Fecha:** 08 / 12 / 2026 |

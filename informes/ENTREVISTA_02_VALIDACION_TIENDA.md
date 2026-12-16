@@ -99,6 +99,6 @@ La entrevista aplicada en la tienda especializada *Universal* (catálogo superio
 
 | Participante de la tienda entrevistada | Entrevistador (Grupo 6 – UNA Puno) |
 | :--- | :--- |
-| **Nombre:** Anónimo | **Nombre:** ______________________________________ |
-| **Cargo / Tienda:** Administrador / Propietario — Universal (Jr. Lampa) | **Rol en proyecto:** _________________________________ |
+| **Nombre:** Anónimo | **Nombre:** Equipo Grupo 6 — Ingeniería de Software (UNA Puno) |
+| **Cargo / Tienda:** Administrador / Propietario — Universal (Jr. Lampa) | **Rol en proyecto:** Equipo de validación de campo |
 | **Firma / Sello (opcional):** No consignado | **Fecha y hora:** 08 / 12 / 2026 · 11 : 30 |

@@ -33,10 +33,10 @@ El Product Backlog consolidado recoge las historias de usuario priorizadas bajo 
 | **HU-13** | Flujo de estados en transferencias (`Pendiente`, `En tránsito`, `Recibida`, `Cancelada`) | `RF05`, `RNF03` | Almacén / Administrador | Must | Sprint 2 | **Completado** |
 | **HU-14** | Comunicación Interna entre roles con prioridad, hilo y estado | Incremento | Todos los usuarios | Should | Sprint 2 | **Completado** |
 | **HU-15** | Generación e impresión de etiquetas con código de barras Code 128 (`H10`) | `RF02` | Todos / Almacén | Should | Sprint 2 | **Completado** |
-| **HU-16** | Modelo ABC valorizado con Curva de Pareto (Lima Camizan, 2024) y KPIs de salud (Chávez Palomino, 2024) | `RF07` | Administrador | Must | Sprint 3 | *En planificación de cierre* |
-| **HU-17** | Exportación real de reportes (Inventario, Alertas, Kardex, Rotación ABC) en CSV/Excel y PDF | `RF07`, `RF03` | Todos según rol | Must | Sprint 3 | *En planificación de cierre* |
-| **HU-18** | Modo escáner de código de barras e impresión de etiquetas Code 128 en lote (Part-DB, s. f.) | `RF02`, `RF03`, `RF04` | Ventas / Almacén | Should | Sprint 3 | *En planificación de cierre* |
-| **HU-19** | Directorio referencial de proveedores y atajo contextual hacia Comunicación Interna | `RF04`, Incremento | Almacén / Ventas / Admin | Should | Sprint 3 | *En planificación de cierre* |
+| **HU-16** | Modelo ABC valorizado con Curva de Pareto (Lima Camizan, 2024) y KPIs de salud (Chávez Palomino, 2024) | `RF07` | Administrador | Must | Sprint 3 | **Completado** |
+| **HU-17** | Exportación real de reportes (Inventario, Alertas, Kardex, Rotación ABC) en CSV/Excel y PDF | `RF07`, `RF03` | Todos según rol | Must | Sprint 3 | **Completado** |
+| **HU-18** | Modo escáner de código de barras e impresión de etiquetas Code 128 en lote (Part-DB, s. f.) | `RF02`, `RF03`, `RF04` | Ventas / Almacén | Should | Sprint 3 | **Completado** |
+| **HU-19** | Directorio referencial de proveedores y atajo contextual hacia Comunicación Interna | `RF04`, Incremento | Almacén / Ventas / Admin | Should | Sprint 3 | **Completado** |
 
 ### 1.2 Especificación Detallada y Criterios de Aceptación (Sprints 1–2 Completados)
 
@@ -71,38 +71,49 @@ El Product Backlog consolidado recoge las historias de usuario priorizadas bajo 
 - **HU-15 (Etiquetado con Código de Barras Code 128 `H10`):** *Como* operador de almacén o ventas, *quiero* generar e imprimir etiquetas Code 128 desde el catálogo técnico con SKU y especificaciones eléctricas clave, *para* identificar gavetas y empaques en estantería.
   - **Criterios de aceptación:** Generador ISO/IEC 15417 (`src/utils/code128.js`) con 107 patrones y dígito verificador módulo 103, modal `EtiquetaProductoModal.vue` con botón por fila en `/catalogo` e impresión directa sin errores de compilación SFC.
 
+### 1.3 Especificación Detallada y Criterios de Aceptación (Sprint 3 — Completado)
+
+- **HU-16 (Modelo ABC Valorizado con Curva de Pareto y KPIs de Salud):** *Como* Administrador, *quiero* analizar la rotación de componentes según su valor monetario movilizado (`cantidad × costo_unitario`) mediante una clasificación ABC global sin sesgo de paginación y visualizar un Índice de Salud del Inventario en el Dashboard, *para* priorizar reposiciones de alto impacto económico (Lima Camizan, 2024; Chávez Palomino, 2024).
+  - **Criterios de aceptación:** `ReportAnalyticsService::computeRotationDataset` clasifica el universo completo (`criterion=value|quantity`), preserva `rank` y `abc_class` al paginar, devuelve `meta.abc_summary.pareto_top` para renderizar `CurvaParetoAbc.vue` (`80 %` / `95 %`), y `dashboard-summary` expone `stock_health_rate`, `critical_stockout_alerts`, `value_by_branch` y `value_by_category`.
+- **HU-17 (Exportación Real en CSV/Excel y PDF):** *Como* usuario autorizado según mi rol, *quiero* descargar las tablas de Stock, Alertas, Kardex y Rotación ABC en formato CSV compatible con Excel o imprimirlas en PDF limpio, *para* respaldar auditorías y compras.
+  - **Criterios de aceptación:** `ReportExportController` entrega descargas `text/csv` con cabecera UTF-8 BOM (`\xEF\xBB\xBF`), saneamiento contra inyección de fórmulas (`=`, `+`, `-`, `@`) y validación estricta `RoleMiddleware` (`403` para `ventas` en Kardex y Rotación); `src/utils/exportacion.js` genera reportes PDF imprimibles desde el navegador.
+- **HU-18 (Modo Escáner USB/HID y Etiquetas Code 128 en Lote):** *Como* personal de Ventas o Almacén, *quiero* escanear códigos de barras en buscador y movimientos con tecla rápida `F2` e imprimir planillas de etiquetas Code 128 en lote, *para* agilizar la atención en mostrador e identificación física (Part-DB, s. f.).
+  - **Criterios de aceptación:** Atajo `F2` + `Enter` selecciona o agrega productos en `BuscadorStockView.vue` y `MovimientoFormView.vue`; `EtiquetasLoteModal.vue` genera planillas configurables (copias y columnas) desde `/catalogo`.
+- **HU-19 (Directorio de Proveedores y Atajo Contextual `Coordinar`):** *Como* personal de Almacén, Ventas o Administrador, *quiero* consultar y gestionar proveedores en un directorio referencial reutilizando la tabla `proveedores` (vinculable en Entradas) e iniciar mensajes de coordinación desde Stock y Alertas, *para* agilizar reposiciones y atención de mostrador.
+  - **Criterios de aceptación:** `SupplierController` (`/api/suppliers`) con lectura general, escritura restringida a `admin,almacen`, baja lógica ante entradas históricas y soporte opcional de `supplier_id` en `POST /api/movements/entry`; vista `/proveedores` y botón `Coordinar` con pre-llenado hacia `/comunicaciones?compose=1`.
+
 > **Alcance excluido y limitación documentada:** El producto excluye tienda virtual (e-commerce), pasarelas de pago, facturación electrónica SUNAT, módulos contables/planillas, aplicaciones móviles nativas, ciclo formal de órdenes de compra a proveedores y reservas bloqueantes de inventario previas al pago. Asimismo, aunque existen las tablas `ajustes_inventario` y `detalles_ajuste` en el esquema de **31 tablas** en MySQL 8.4, las bajas operativas por deterioro o uso interno se canalizan mediante `POST /api/movements/exit` (`reason: 'damaged'` / `'internal_use'`), generando `Ajuste Negativo` en el Kardex.
 
 ---
 
-## 2. Matriz de Trazabilidad Consolidada (Cierre Sprint 2)
+## 2. Matriz de Trazabilidad Consolidada (Cierre Final — 3 Sprints)
 
 Correspondencia exigida por el Capítulo IV del Informe Técnico Final:  
 **Objetivo Específico → Requisito → Historia de Usuario → Sprint → Funcionalidad → Prueba → Resultado**
 
 | Objetivo Específico | Requisito | HU | Sprint | Funcionalidad / Módulo Implementado | Prueba(s) Asociada(s) | Resultado |
 | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
-| **OE1.** Levantar y especificar necesidades operativas mediante HU y modelado de requisitos. | `RF01`–`RF08`, `RNF01`–`RNF05` | `HU-01`–`HU-15` | Sprint 1–2 | Especificación de requisitos, Product Backlog consolidado, casos de uso y reglas de negocio. | Revisión cruzada de trazabilidad + `P01`–`P15` | **Cumplido** |
-| **OE2.** Formular arquitectura web (API REST) y modelo relacional modular y escalable. | `RNF05`, `RNF02`, `RF06` | `HU-03`, `HU-12` | Sprint 1–2 | Arquitectura desacoplada Laravel 13 API REST + Vue 3.5 SPA + Docker/Nginx y modelo relacional de **31 tablas** en MySQL 8.4 InnoDB (`DER v2` + `mensajes_internos`). | `P03`, `P11`, `P12` | **Cumplido** |
+| **OE1.** Levantar y especificar necesidades operativas mediante HU y modelado de requisitos. | `RF01`–`RF08`, `RNF01`–`RNF05` | `HU-01`–`HU-19` | Sprint 1–3 | Especificación de requisitos, Product Backlog consolidado, casos de uso, entrevistas de campo (`n=2`) y reglas de negocio. | Revisión cruzada + validación campo + `P01`–`P19` | **Cumplido** |
+| **OE2.** Formular arquitectura web (API REST) y modelo relacional modular y escalable. | `RNF05`, `RNF02`, `RF06` | `HU-03`, `HU-12` | Sprint 1–3 | Arquitectura desacoplada Laravel 13 API REST + Vue 3.5 SPA + Docker/Nginx y modelo relacional de **31 tablas** en MySQL 8.4 InnoDB (`DER v2` + UML finales). | `P03`, `P11`, `P12` | **Cumplido** |
 | **OE3.** Codificar e integrar catálogo técnico, registro transaccional de stock y consultas en tiempo real. | `RF01`, `RF08` | `HU-01`, `HU-02` | Sprint 1–2 | Autenticación Sanctum, RBAC (`admin`, `almacen`, `ventas`), CRUD usuarios y bitácora `logs_auditoria`. | `P01`, `P02` | **Cumplido** |
-| **OE3.** *(cont.)* | `RF02`, `RF06` | `HU-03`, `HU-04`, `HU-15` | Sprint 1–2 | Catálogo técnico con especificaciones JSON, costos decimales, sucursales, ubicaciones físicas y etiquetas Code 128 (`EtiquetaProductoModal`). | `P03`, `P04`, `P15` | **Cumplido** |
-| **OE3.** *(cont.)* | `RF04`, `RF05`, Incremento | `HU-05`–`HU-08`, `HU-13`, `HU-14` | Sprint 2 | Entradas, salidas, traslados atómicos, transferencias por estados (`H8`), Kardex, historial y Comunicación Interna entre roles. | `P05`, `P06`, `P10`, `P13`, `P14` | **Cumplido** |
-| **OE3.** *(cont.)* | `RF03`, `RF07` | `HU-09`, `HU-10`, `HU-11` | Sprint 2 | Buscador técnico multi-sucursal, matriz de disponibilidad, alertas por déficit, Dashboard gerencial y rotación ABC base. | `P08`, `P09`, `P10` | **Cumplido** |
-| **OE4.** Ejecutar pruebas técnicas (endpoints y concurrencia) con casos reales para garantizar calidad. | `RNF01`–`RNF04` | `HU-01`–`HU-15` | Sprint 2 | Suite PHPUnit 12 (**44 pruebas, 1 336 aserciones**), Laravel Pint (**161 archivos**), Postman/Newman, Oxlint/ESLint/Vite build (**118 módulos**), concurrencia `FOR UPDATE` y despliegue Nginx. | `P01`, `P07`, `P08`, `P11`–`P15` | **Cumplido** |
+| **OE3.** *(cont.)* | `RF02`, `RF06` | `HU-03`, `HU-04`, `HU-15`, `HU-18`, `HU-19` | Sprint 1–3 | Catálogo técnico JSON, costos decimales, sucursales, ubicaciones, proveedores referenciales, Code 128B individual/lote y modo escáner `F2`. | `P03`, `P04`, `P15`, `P18`, `P19` | **Cumplido** |
+| **OE3.** *(cont.)* | `RF04`, `RF05`, Incremento | `HU-05`–`HU-08`, `HU-13`, `HU-14`, `HU-19` | Sprint 2–3 | Entradas (con `supplier_id`), salidas ACID, traslados, transferencias por estados (`H8`), Kardex, Comunicación Interna y atajo `Coordinar`. | `P05`, `P06`, `P10`, `P13`, `P14`, `P19` | **Cumplido** |
+| **OE3.** *(cont.)* | `RF03`, `RF07` | `HU-09`, `HU-10`, `HU-11`, `HU-16`, `HU-17` | Sprint 2–3 | Buscador técnico multi-sucursal, matriz, alertas por déficit, Dashboard analítico (`stock_health_rate`), Modelo ABC valorizado con Curva de Pareto SVG y exportación CSV/PDF. | `P08`, `P09`, `P10`, `P16`, `P17` | **Cumplido** |
+| **OE4.** Ejecutar pruebas técnicas (endpoints y concurrencia) con casos reales para garantizar calidad. | `RNF01`–`RNF04` | `HU-01`–`HU-19` | Sprint 2–3 | Suite PHPUnit 12 (**48 pruebas, 2 133 aserciones**), Laravel Pint (**168 archivos**), Postman/Newman (**79 requests**), Oxlint/ESLint/Vite build (**126 módulos**), concurrencia `FOR UPDATE` y despliegue Nginx. | `P01`–`P19` | **Cumplido** |
 
-### 2.1 Resumen de Cumplimiento al Cierre del Sprint 2
+### 2.1 Resumen de Cumplimiento Final del Proyecto
 
-| Categoría | Base Sprint 1–2 | Completados Sprint 2 | Pendientes / Sprint 3 | Cobertura Base Sprint 1–2 |
+| Categoría | Total Planificado / Consolidado | Completados al Cierre (Sprint 3) | Pendientes | Cobertura Final |
 | :--- | :---: | :---: | :---: | :---: |
-| **Requisitos Funcionales (`RF01`–`RF08`)** | 8 | 8 | Refinamiento por entrevistas en Sprint 3 | **100 %** |
-| **Requisitos No Funcionales (`RNF01`–`RNF05`)** | 5 | 5 | Validación de aceptación en Sprint 3 | **100 %** |
-| **Historias de Usuario (`HU-01`–`HU-15` Sprint 1–2)** | 15 | 15 | `HU-16`–`HU-19` (derivadas de campo/antecedentes) | **100 % (15/15)** |
+| **Requisitos Funcionales (`RF01`–`RF08`)** | 8 | 8 | 0 | **100 %** |
+| **Requisitos No Funcionales (`RNF01`–`RNF05`)** | 5 | 5 | 0 | **100 %** |
+| **Historias de Usuario (`HU-01`–`HU-19` en 3 Sprints)** | 19 | 19 | 0 | **100 % (19/19)** |
 
 ---
 
-## 3. Tabla de Pruebas Finales del Software (`P01` – `P15`)
+## 3. Tabla de Pruebas Finales del Software (`P01` – `P19`)
 
-Evidencia consolidada para las Secciones **3.3 (Sprint 2)** y **4.2 Pruebas finales del software** del Informe Técnico Final, respaldada por ejecuciones automatizadas en **PHPUnit 12.5** sobre **MySQL 8.4**, análisis estático (**Laravel Pint**, **Oxlint**, **ESLint**) y despliegue en **Docker Compose + Nginx**.
+Evidencia consolidada para las Secciones **3.3** y **4.2 Pruebas finales del software** del Informe Técnico Final, respaldada por ejecuciones automatizadas en **PHPUnit 12.5** sobre **MySQL 8.4**, análisis estático (**Laravel Pint**, **Oxlint**, **ESLint**), **Postman / Newman** y despliegue en **Docker Compose + Nginx**.
 
 | ID | Requisito / Funcionalidad | Prueba Realizada | Resultado Esperado | Resultado Obtenido | Estado |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -121,15 +132,20 @@ Evidencia consolidada para las Secciones **3.3 (Sprint 2)** y **4.2 Pruebas fina
 | **P13** | `RF05`, `RNF03` · Flujo de estados en transferencias (`H8`) | `TransferWorkflowFeatureTest` (3 casos: ciclo `Pendiente → En tránsito → Recibida`, recepción parcial con `cantidad_diferencia`, cancelación y bloqueo `403` a `ventas`). | Stock descontado únicamente al despachar, acreditado al confirmar recepción y bloqueado ante accesos no autorizados. | 3/3 pruebas PHPUnit aprobadas; verificación HTTP `GET /api/transfers` (`200 OK`) y vista `/almacen/transferencias-estado` operativa. | **Cumple** |
 | **P14** | Incremento · Comunicación Interna entre roles | `CommunicationFeatureTest` (3 casos: creación por `ventas` + respuesta y cierre por `almacen`, bloqueo `403` entre roles no destinatarios, validación `422` en español). | Visibilidad estricta en `mensajes_internos`, respuestas cronológicas y actualización de estados (`abierto`, `en_proceso`, `resuelto`). | 3/3 pruebas PHPUnit aprobadas; endpoint `/api/communications/summary` verificado en vivo (`open=1, in_process=1, resolved=1, pending=2`). | **Cumple** |
 | **P15** | `RF02` · Etiquetado con código de barras Code 128 (`H10`) | Verificación algorítmica de `src/utils/code128.js` (107 patrones ISO/IEC 15417, dígito verificador módulo 103 y ancho múltiplo exacto) + compilación de `EtiquetaProductoModal.vue`. | Generación SVG determinística, válida según estándar Code 128B e imprimible desde `/catalogo`. | Verificado sin discrepancias algorítmicas y compilado limpio en `vite build` (`Frontend CI`). | **Cumple** |
+| **P16** | `RF07` · Modelo ABC valorizado global y KPIs de salud (`HU-16`) | `Sprint3EnhancementsFeatureTest::test_rotacion_calcula_modelo_abc_valorizado_global_sin_sesgo_de_paginacion` y `test_dashboard_summary_incluye_salud_de_stock_y_desglose_por_sede_y_categoria` + compilación de `CurvaParetoAbc.vue`. | Consistencia de `rank`, `abc_class` (`A/B/C`) y `cumulative_percent` al paginar; `stock_health_rate` y valorización por sede/categoría en `dashboard-summary`. | Pruebas PHPUnit aprobadas y Curva de Pareto SVG renderizada sobre valorización real (`S/ 35 921.30`, salud `96.1 %`). | **Cumple** |
+| **P17** | `RF07`, `RF03` · Exportación CSV UTF-8 BOM y PDF (`HU-17`) | `Sprint3EnhancementsFeatureTest::test_exportaciones_csv_entregan_bom_utf8_respetan_permisos_y_mitigan_inyeccion` y verificación de `src/utils/exportacion.js`. | Cabecera BOM (`\xEF\xBB\xBF`), prefijo de seguridad ante fórmulas (`=SUM(...)` → `'=SUM(...)`), `403` para `ventas` en Kardex/Rotación y PDF imprimible. | 4 endpoints CSV verificados en PHPUnit y Newman (`text/csv`, `200`/`403`) y descarga/impresión operativa en vistas SPA. | **Cumple** |
+| **P18** | `RF02`–`RF04` · Modo escáner `F2` y etiquetas en lote (`HU-18`) | Verificación estática (`Oxlint` 0 warnings/errors + `ESLint` 0 errores + `vite build` **126 módulos** en `Frontend CI` `49162266949`) y pruebas interactivas en `/consultas/stock`, `/almacen/entradas` y `EtiquetasLoteModal.vue`. | Búsqueda/adición rápida por código de barras/`SKU` + `Enter` con foco `F2` y compilación sin errores de planilla en lote. | Compilación limpia (`126 módulos`) y modales/búsquedas operativas verificadas en vivo. | **Cumple** |
+| **P19** | `RF04`, Incremento · Proveedores y atajo `Coordinar` (`HU-19`) | `Sprint3EnhancementsFeatureTest::test_crud_proveedores_y_vinculacion_con_entradas_de_inventario` + validación en vivo de `/proveedores` y navegación pre-llenada hacia `/comunicaciones?compose=1`. | Lectura para todos los roles, escritura solo `admin`/`almacen`, RUC único `422`, baja lógica si tiene entradas históricas y vínculo `supplier_id` en entradas. | Pruebas PHPUnit, Newman (`10 - Sprint 3`) y flujo UI `/proveedores` y `Coordinar` aprobados sin errores. | **Cumple** |
 
 ---
 
-## 4. Evidencias de Integración Continua (CI/CD — Cierre Sprint 2)
+## 4. Evidencias de Integración Continua y Verificación Final (CI/CD — Cierre Sprint 3)
 
-| Repositorio | Workflow | Run Verificado (`main`) | Resultado y Métricas Observadas |
+| Repositorio | Workflow / Evidencia | Run Verificado (`main`) | Resultado y Métricas Observadas |
 | :--- | :--- | :---: | :--- |
-| `inventario-electronico-backend` | **Backend CI** | [`49066763016`](https://github.com/wdominic6/inventario-electronico-backend/actions/runs/49066763016) | **PASS** — PHP 8.4 + MySQL 8.4: **44 passed (1 336 assertions)** + `Laravel Pint` **PASS (161 files)** (`PR #43`). |
-| `inventario-electronico-frontend` | **Frontend CI** | [`49066768886`](https://github.com/wdominic6/inventario-electronico-frontend/actions/runs/49066768886) | **PASS** — Node 24: `Oxlint` + `ESLint` + `Vite build` (**118 módulos**) en **23 s** (`PR #23`). |
-| `inventario-electronico-infra` | **Infra CI** | [`47712724216`](https://github.com/wdominic6/inventario-electronico-infra/actions/runs/47712724216) | **PASS** — Validación de `compose.yaml`, `compose.prod.yaml`, `nginx/default.conf` y `nginx/prod.conf` con `nginx -t` (`PR #7`). |
+| `inventario-electronico-backend` | **Backend CI** | [`49699932197`](https://github.com/wdominic6/inventario-electronico-backend/actions/runs/49699932197) | **PASS** (45 s) — PHP 8.4 + MySQL 8.4: **48 passed (2 133 assertions)** + `Laravel Pint` **PASS (168 files)** (`PR #44` + `PR #45`). |
+| `inventario-electronico-frontend` | **Frontend CI** | [`49162266949`](https://github.com/wdominic6/inventario-electronico-frontend/actions/runs/49162266949) | **PASS** (23 s) — Node 24: `Oxlint` + `ESLint` + `Vite build` (**126 módulos**) (`PR #24`). |
+| `inventario-electronico-infra` | **Infra CI** | [`47712724216`](https://github.com/wdominic6/inventario-electronico-infra/actions/runs/47712724216) | **PASS** (10 s) — Validación de `compose.yaml`, `compose.prod.yaml`, `nginx/default.conf` y `nginx/prod.conf` con `nginx -t` (`PR #7`). |
+| `backend/postman/evidencias/` | **Postman / Newman QA** | `postman-newman.log` | **79 / 79 requests** y **158 / 158 test-scripts** funcionales aprobados (12 carpetas `00`–`11`, promedio **745 ms**, mín. **140 ms**; 5 alertas en frío >2 s atribuibles al bind-mount Windows NTFS de desarrollo). |
 
 *(Nota operativa para ejecución local de pruebas en `backend`: las pruebas PHPUnit utilizan la base `proyecto_db_testing` definida para `APP_ENV=testing`; para refrescar datos previos de pruebas debe usarse únicamente `docker exec app_backend php artisan migrate:fresh --seed --env=testing` sin afectar la base principal `proyecto_db`).*
