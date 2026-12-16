@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Final Grupo 6 — Sistema Web de Gestión Logística e Inventario</title>
+  <style>
+    :root {
+      --bg-canvas: #070b14;
+      --bg-radial: #0f172a;
+      --surface: rgba(15, 23, 42, 0.88);
+      --surface-solid: #111b2e;
+      --surface-elevated: #17233b;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.11), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 6.66%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald));
+      transition: width 0.28s ease;
+    }
+
+    /* Presentation Stage */
+    .deck {
+      width: 100%;
+      height: calc(100vh - 50px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 20px 36px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      max-width: 1460px;
+      margin: 0 auto;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.25rem, 2.1vw, 1.72rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.18;
+    }
+
+    .slide-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .pill-blue { border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; background: rgba(30, 58, 138, 0.28); }
+    .pill-cyan { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; background: rgba(12, 74, 110, 0.28); }
+    .pill-emerald { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(6, 78, 59, 0.3); }
+    .pill-amber { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(120, 53, 15, 0.3); }
+    .pill-rose { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; background: rgba(136, 19, 55, 0.28); }
+    .pill-violet { border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd; background: rgba(76, 29, 149, 0.28); }
+
+    /* Flexible body containers */
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; flex: 1; }
+    .grid-2-wide-right { display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 16px; min-height: 0; flex: 1; }
+    .grid-2-wide-left { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; min-height: 0; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; min-height: 0; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; min-height: 0; }
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; flex: 1; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-accent-blue { border-top: 3px solid var(--blue); }
+    .card-accent-cyan { border-top: 3px solid var(--cyan); }
+    .card-accent-emerald { border-top: 3px solid var(--emerald); }
+    .card-accent-amber { border-top: 3px solid var(--amber); }
+    .card-accent-rose { border-top: 3px solid var(--rose); }
+    .card-accent-violet { border-top: 3px solid var(--violet); }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    p, li {
+      font-size: clamp(0.79rem, 1.02vw, 0.89rem);
+      line-height: 1.42;
+      color: var(--text-soft);
+    }
+
+    strong { color: var(--text-main); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #7dd3fc;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    ul.clean li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Diagram & Screenshot Frames */
+    .diagram-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .diagram-frame {
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .diagram-frame:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .diagram-frame.light-bg {
+      background: #ffffff;
+      padding: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .diagram-frame.dark-bg {
+      background: #0d1526;
+      padding: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .diagram-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .caption-bar {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    table.dark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.73rem, 0.92vw, 0.82rem);
+    }
+    table.dark-table th, table.dark-table td {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+    table.dark-table th {
+      background: rgba(30, 58, 138, 0.36);
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+    table.dark-table tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    /* Cover Slide (Slide 1) */
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 24px;
+      flex-shrink: 0;
+    }
+    .logo-badge {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .logo-badge img {
+      height: 58px;
+      width: auto;
+      display: block;
+    }
+    .univ-block {
+      text-align: center;
+      flex: 1;
+    }
+    .univ-block h2 {
+      font-size: clamp(1rem, 1.55vw, 1.3rem);
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+    .univ-block p {
+      font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .cover-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(1.65rem, 2.75vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(95deg, #ffffff 10%, #7dd3fc 65%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 12px;
+    }
+    .cover-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .mini-stat {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .mini-stat .lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .mini-stat .val {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Flow arrows on Slide 2 */
+    .flow-col { position: relative; }
+
+    /* KPI / Stat cards */
+    .kpi-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .kpi-card .num {
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+    .kpi-card .desc {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    /* Slide 7 Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      background: var(--surface-solid);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+    .tab-img {
+      display: none !important;
+    }
+    .tab-img.active {
+      display: block !important;
+    }
+
+    /* Likert Horizontal Bars (Slide 12) */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    /* Interactive Demo Checklist & Copy Buttons (Slide 14) */
+    .demo-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .demo-step:hover { background: rgba(30, 41, 59, 0.8); }
+    .demo-step input { margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+    .demo-step.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    .cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .btn-mini {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { background: rgba(59, 130, 246, 0.4); color: #ffffff; }
+
+    /* Bottom Footer Control Bar */
+    .control-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: rgba(7, 11, 20, 0.94);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 12px;
+      z-index: 55;
+      backdrop-filter: blur(10px);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-solid);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      background: var(--surface-elevated);
+    }
+    .ctrl-btn.active {
+      border-color: var(--cyan);
+      color: #7dd3fc;
+      background: rgba(12, 74, 110, 0.35);
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 62px;
+      text-align: center;
+    }
+
+    /* Overview Grid Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      padding: 24px 36px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .ov-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--cyan);
+      background: var(--surface-elevated);
+    }
+    .ov-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .ov-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .ov-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 12px;
+    }
+    .lightbox-stage img {
+      max-width: 94%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      transition: transform 0.2s ease;
+    }
+    .lightbox-stage.dark-lb img {
+      background: #0d1526;
+    }
+    .lightbox-stage.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .lightbox-stage.zoomed img {
+      max-width: none;
+      max-height: none;
+      width: 155%;
+      cursor: zoom-out;
+    }
+
+    /* Notes & Q&A Drawer */
+    .notes-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 50px;
+      width: min(440px, 92vw);
+      background: rgba(11, 18, 33, 0.97);
+      border-left: 1px solid var(--border-strong);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      padding: 18px 20px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+    }
+    .notes-drawer.open { display: flex; }
+    .notes-content {
+      flex: 1;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qa-item {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-solid);
+    }
+    .qa-item summary {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-item[open] summary {
+      border-bottom: 1px solid var(--border);
+      color: var(--cyan);
+    }
+    .qa-ans {
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-soft);
+    }
+
+    /* Print / Export to 16:9 PDF */
+    @media print {
+      @page {
+        size: 16in 9in;
+        margin: 0;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .progress-track, .control-bar, .modal-backdrop, .notes-drawer, .zoom-hint {
+        display: none !important;
+      }
+      .deck {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 16in !important;
+        height: 9in !important;
+        max-width: none !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 28px 44px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: PORTADA ==================== -->
+    <section class="slide active" data-slide="1" data-title="Portada Institucional" data-speaker="William" data-time="0:30">
+      <div class="cover-top">
+        <div class="logo-badge"><img src="assets/logo_una.png" alt="Escudo UNA Puno" /></div>
+        <div class="univ-block">
+          <h2>UNIVERSIDAD NACIONAL DEL ALTIPLANO — PUNO</h2>
+          <p>FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS</p>
+          <p style="color:#cbd5e1;">ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS</p>
+        </div>
+        <div class="logo-badge"><img src="assets/logo_epis.png" alt="Logo EPIS" /></div>
+      </div>
+
+      <div class="cover-main">
+        <div class="card card-accent-cyan" style="justify-content:center; padding: 20px 24px; height:100%;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="pill pill-cyan">EXPOSICIÓN TÉCNICA FINAL</span>
+            <span class="pill pill-blue">INGENIERÍA DE SOFTWARE · 2026-II</span>
+            <span class="pill pill-emerald">GRUPO 6</span>
+          </div>
+          <h1 class="hero-title">Sistema Web de Gestión Logística e Inventario de Productos Electrónicos</h1>
+          <p style="font-size:0.94rem; color:var(--text-soft); margin-bottom:8px;">
+            Plataforma desacoplada multi-sucursal con trazabilidad técnica EAV/JSON, control transaccional concurrente ACID, flujo de transferencias por estados, analítica ABC valorizada y comunicación interna entre roles.
+          </p>
+          <div class="cover-details-grid">
+            <div class="mini-stat">
+              <div class="lbl">Integrantes Activos (Grupo 6)</div>
+              <div class="val">• Quispe Cruz Anthony Junior<br>• Tito Monteagudo William Dominic<br>• Vilca Carpio Carlos Daniel</div>
+            </div>
+            <div class="mini-stat">
+              <div class="lbl">Docente &amp; Evaluación</div>
+              <div class="val">Ing. Marga Isabel Ingaluque Arapa<br><span style="color:var(--cyan);">15 Láminas (11 min) + Demo en Vivo (7 min)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-frame dark-bg" onclick="openLightbox('../prototipos/01_login.png', 'Pantalla de Inicio de Sesión — Laravel Sanctum 4.0 + RBAC', true)">
+            <img src="../prototipos/01_login.png" alt="Inicio de Sesión del Sistema" />
+            <span class="zoom-hint">Clic para ampliar</span>
+          </div>
+          <div class="caption-bar">Vista real del módulo de acceso autenticado (<code>/login</code>) sobre Docker + Nginx</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PROBLEMÁTICA ==================== -->
+    <section class="slide" data-slide="2" data-title="Problemática y Necesidad Operativa" data-speaker="Carlos" data-time="0:45">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo I · Fundamentación</div>
+          <h1 class="slide-title">Problemática y Necesidad Operativa en PYMEs Electrónicas</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-amber">Expositor: Carlos</span>
+          <span class="pill">0:45 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-3">
+          <article class="card card-accent-rose">
+            <div class="card-title">1. Situación Inicial Detectada <span class="pill pill-rose">Diagnóstico</span></div>
+            <ul class="clean">
+              <li><strong>Control manual fragmentado:</strong> uso de cuadernos u hojas Excel locales sin sincronización entre almacén y ventas.</li>
+              <li><strong>Alta especificidad técnica:</strong> componentes visualmente similares requieren validar <code>encapsulado</code>, <code>voltaje</code>, <code>tolerancia</code> y valor nominal.</li>
+              <li><strong>Desfase físico vs. lógico:</strong> saldos desactualizados generan búsquedas lentas en gavetas y errores de despacho.</li>
+              <li><strong>Sedes aisladas:</strong> imposibilidad de consultar existencias reales entre sucursales de forma concurrente.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-amber">
+            <div class="card-title">2. Afectados y Consecuencias <span class="pill pill-amber">Impacto</span></div>
+            <ul class="clean">
+              <li><strong>Personal de Almacén:</strong> pérdidas de tiempo buscando ítems en estanterías y confusión al preparar despachos.</li>
+              <li><strong>Personal de Ventas:</strong> incapacidad para confirmar stock inmediato en mostrador, provocando demoras y pérdida de ventas.</li>
+              <li><strong>Administradores / Gerentes:</strong> decisiones de compra sin alertas tempranas ni clasificación económica del inventario.</li>
+              <li><strong>Consecuencia directa:</strong> quiebres de stock (desabastecimiento), sobrestock inmovilizado y descoordinaciones internas.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-emerald">
+            <div class="card-title">3. Solución Implementada <span class="pill pill-emerald">Propuesta</span></div>
+            <ul class="clean">
+              <li><strong>Catálogo técnico estructurado:</strong> atributos electrónicos indexados + EAV/JSON, coordenadas (estante/nivel/casillero) y etiquetas <strong>Code 128B</strong>.</li>
+              <li><strong>Motor transaccional ACID:</strong> entradas, salidas y transferencias con bloqueo pesimista <code>FOR UPDATE</code> anti-sobregiro.</li>
+              <li><strong>Visibilidad multi-sucursal:</strong> buscador multicriterio con Modo Escáner <code>F2</code> y matriz por sede en tiempo real.</li>
+              <li><strong>Gestión e inteligencia:</strong> Dashboard de Salud %, Rotación ABC valorizada, exportación CSV/PDF e hilos entre roles.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between; padding:10px 16px; flex-shrink:0;">
+          <p><strong>Cadena de valor del problema resuelto:</strong> Registro manual aislado &amp; errores técnicos &rarr; Plataforma centralizada con integridad referencial MySQL 8.4 e interfaz SPA por roles.</p>
+          <span class="pill pill-cyan">Validado en 2 tiendas de Puno</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: OBJETIVOS Y ALCANCE ==================== -->
+    <section class="slide" data-slide="3" data-title="Objetivos y Alcance Real Logrado" data-speaker="Carlos" data-time="0:45">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo I · Requisitos y Alcance</div>
+          <h1 class="slide-title">Objetivos y Alcance Real Logrado</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-amber">Expositor: Carlos</span>
+          <span class="pill">0:45 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="card card-accent-blue" style="padding:10px 16px; flex-shrink:0;">
+          <p><strong>Objetivo General:</strong> Desarrollar un sistema web centralizado para la gestión logística y control de inventario de productos electrónicos en pymes, optimizando la trazabilidad técnica, entradas/salidas/transferencias y acceso concurrente multi-sucursal en tiempo real.</p>
+        </div>
+
+        <div class="grid-4" style="flex-shrink:0;">
+          <div class="card card-accent-cyan" style="padding:10px 12px;">
+            <div class="card-subtitle">OE1 · Requisitos</div>
+            <p>Levantamiento mediante <strong>19 HU</strong>, 14 Casos de Uso y validación operativa en campo (<code>n = 2</code>).</p>
+          </div>
+          <div class="card card-accent-blue" style="padding:10px 12px;">
+            <div class="card-subtitle">OE2 · Arquitectura</div>
+            <p>API REST desacoplada (Laravel 13) + SPA (Vue 3.5) + <strong>DER v2 (31 tablas MySQL 8.4)</strong>.</p>
+          </div>
+          <div class="card card-accent-emerald" style="padding:10px 12px;">
+            <div class="card-subtitle">OE3 · Construcción</div>
+            <p>Módulos core (RBAC, Catálogo, ACID, <code>H8</code>, ABC Pareto, CSV/PDF, Escáner <code>F2</code>, Proveedores e Hilos).</p>
+          </div>
+          <div class="card card-accent-violet" style="padding:10px 12px;">
+            <div class="card-subtitle">OE4 · Calidad</div>
+            <p>Suite PHPUnit 12 (<code>48/48</code>), Pint (<code>168</code>), Newman (<code>79/79</code>), concurrencia paralela y Docker Prod.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent-emerald">
+            <div class="card-title">Incluido en el Producto Final (100 % Cumplido) <span class="pill pill-emerald">8 RF + 5 RNF + Inc.</span></div>
+            <ul class="clean">
+              <li><code>RF01 / RF08</code> Seguridad Sanctum, RBAC (Admin/Almacén/Ventas) y bitácora <code>logs_auditoria</code>.</li>
+              <li><code>RF02 / RF06</code> Catálogo EAV/JSON, Code 128B individual/lote, Escáner <code>F2</code>, Sucursales y Proveedores.</li>
+              <li><code>RF03 / RF04 / RF05</code> Buscador multi-sucursal, Kardex ACID <code>FOR UPDATE</code> y Transferencias <code>H8</code>.</li>
+              <li><code>RF07 + Inc.</code> Alertas, Dashboard Salud %, ABC Pareto valorizado, CSV BOM/PDF y Comunicación Interna.</li>
+            </ul>
+          </div>
+          <div class="card card-accent-rose">
+            <div class="card-title">Exclusiones del Alcance (Justificadas Técnicamente) <span class="pill pill-rose">Fuera de Alcance</span></div>
+            <ul class="clean">
+              <li><strong>E-commerce / Pasarelas de pago:</strong> enfoque estricto en operación logística interna, no venta pública.</li>
+              <li><strong>Facturación electrónica SUNAT / Contabilidad / RR. HH.:</strong> fuera del dominio de control de inventarios.</li>
+              <li><strong>Apps móviles nativas / Migración legada:</strong> cubierto mediante SPA responsiva (360–1920 px) y 43 SKUs semilla.</li>
+              <li><strong>Órdenes de compra formales y Reservas bloqueantes (<code>H7</code>):</strong> entrevistas confirmaron ventas directas; mitigado con <em>Comunicación Interna</em> y directorio referencial de proveedores.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ANTECEDENTES ==================== -->
+    <section class="slide" data-slide="4" data-title="Antecedentes y su Aplicación en el Software" data-speaker="William" data-time="1:00">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo I y III · Fundamentación Científica (APA 7)</div>
+          <h1 class="slide-title">Antecedentes y su Aplicación Directa en el Software</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-blue">Expositor: William</span>
+          <span class="pill">1:00 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2x2">
+          <article class="card card-accent-blue">
+            <div class="card-title">1. Lima Camizan (2024) — USAT <span class="pill pill-blue">ABC &amp; Rigor Relacional</span></div>
+            <p><strong>Aporte de la tesis:</strong> Modelo de clasificación ABC y normalización rigurosa + pruebas de concurrencia en transacciones de stock.</p>
+            <p><strong>Implementación verificable en el sistema:</strong> <code>ReportAnalyticsService</code> calcula clasificación global <code>A/B/C</code> valorizada (<code>cantidad &times; costo_unitario</code>) con Curva de Pareto SVG (80 % / 95 %) sin sesgo de paginación y bloqueo <code>SELECT ... FOR UPDATE</code>.</p>
+          </article>
+
+          <article class="card card-accent-cyan">
+            <div class="card-title">2. Part-DB (s. f.) — Open Source v2.17 <span class="pill pill-cyan">Electrónica &amp; Code 128B</span></div>
+            <p><strong>Aporte de referencia:</strong> Catálogo especializado de partes electrónicas (categorías, fabricantes, ubicaciones) y etiquetado con código de barras.</p>
+            <p><strong>Implementación verificable en el sistema:</strong> Modelo híbrido <code>productos + EAV/JSON</code>, coordenadas <code>estante/nivel/casillero</code>, generador nativo SVG ISO/IEC 15417 (<code>code128.js</code>) individual/en lote y captura rápida Modo Escáner <code>F2</code>.</p>
+          </article>
+
+          <article class="card card-accent-emerald">
+            <div class="card-title">3. Chávez Palomino (2024) — UNAC <span class="pill pill-emerald">Scrum &amp; KPIs Gerenciales</span></div>
+            <p><strong>Aporte de la tesis:</strong> Control de inventario bajo marco Scrum con stack PHP + MySQL y enfoque cuantitativo en exactitud/rotación.</p>
+            <p><strong>Implementación verificable en el sistema:</strong> Ejecución iterativa en 3 Sprints sobre PHP 8.4 / Laravel 13 + MySQL 8.4 LTS, sumando en Dashboard el <strong>Índice de Salud de Inventario (%)</strong> y valorización por sucursal/categoría.</p>
+          </article>
+
+          <article class="card card-accent-violet">
+            <div class="card-title">4. Lugmaña Llumiquinga (2025) — UTPL <span class="pill pill-violet">SPA + API REST + Postman</span></div>
+            <p><strong>Aporte de la tesis:</strong> Plataforma web responsiva para inventario electrónico basada en servicios RESTful desacoplados y validación en Postman.</p>
+            <p><strong>Implementación verificable en el sistema:</strong> SPA Vue.js 3.5 desacoplada vía JSON sobre API Laravel Sanctum 4.0, validada con colección automatizada <strong>Postman/Newman de 12 carpetas y 79 solicitudes</strong> (0 fallos).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SCRUM 3 SPRINTS ==================== -->
+    <section class="slide" data-slide="5" data-title="Proceso Scrum Adaptado (3 Sprints)" data-speaker="William" data-time="0:45">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo III · Proceso de Desarrollo</div>
+          <h1 class="slide-title">Desarrollo Iterativo e Incremental mediante Scrum (3 Sprints)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-blue">Expositor: William</span>
+          <span class="pill">0:45 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-3">
+          <article class="card card-accent-blue">
+            <div class="card-title">SPRINT 1 <span class="pill pill-blue">Sem. 4–10 · HU-01–04</span></div>
+            <p class="card-subtitle">Fundamentos, Arquitectura y Maestros</p>
+            <ul class="clean">
+              <li>Especificación de requisitos, <code>Product Backlog</code> y modelado base UML + DER en MySQL 8.4 LTS.</li>
+              <li>Infraestructura Docker (<code>compose.yaml</code>) con PHP 8.4, Laravel 13, MySQL 8.4 y Vue 3.5.</li>
+              <li>Autenticación <strong>Sanctum 4.0</strong>, RBAC por rol, bitácora <code>logs_auditoria</code> y gestión de sucursales/ubicaciones.</li>
+              <li>Catálogo técnico de <strong>43 componentes electrónicos</strong> con atributos EAV/JSON.</li>
+            </ul>
+            <div style="margin-top:auto;"><span class="pill pill-emerald">Incremento: Núcleo Autenticado y Catálogo</span></div>
+          </article>
+
+          <article class="card card-accent-cyan">
+            <div class="card-title">SPRINT 2 <span class="pill pill-cyan">Sem. 11–14 · HU-05–15</span></div>
+            <p class="card-subtitle">Motor ACID, Transferencias H8 e Incremento</p>
+            <ul class="clean">
+              <li>Entradas/salidas/traslados con <code>lockForUpdate()</code>, prueba paralela <code>StockConcurrencyFeatureTest</code> y Kardex.</li>
+              <li>Transferencias por estados <strong>H8</strong> (<code>Pendiente &rarr; En tránsito &rarr; Recibida/Parcial | Cancelada</code>).</li>
+              <li>Resolución de <strong>12 defectos C1–C12</strong> en frontend y correcciones A1–A9 en consultas/alertas.</li>
+              <li>Incremento <strong>Comunicación Interna</strong> (migración 31), etiquetas <strong>Code 128B</strong> y despliegue <code>compose.prod.yaml (:8080)</code>.</li>
+            </ul>
+            <div style="margin-top:auto;"><span class="pill pill-emerald">Incremento: Sistema Integrado en Producción</span></div>
+          </article>
+
+          <article class="card card-accent-emerald">
+            <div class="card-title">SPRINT 3 <span class="pill pill-emerald">Sem. 15–17 · HU-16–19</span></div>
+            <p class="card-subtitle">Validación en Campo, Analítica ABC y Cierre</p>
+            <ul class="clean">
+              <li>Validación en 2 comercios reales de Puno (<code>08/12/2026</code>) alcanzando <strong>4.38 / 5.00</strong>.</li>
+              <li><strong>Modelo ABC valorizado global</strong> + Curva de Pareto SVG + Índice de Salud % en Dashboard.</li>
+              <li>Exportación real <strong>CSV UTF-8 BOM</strong> (anti-inyección) y vistas imprimibles <strong>PDF</strong>.</li>
+              <li>Modo Escáner <code>F2</code>, etiquetas en lote, directorio <strong>Proveedores</strong>, atajo <code>Coordinar</code> y cierre QA/Docs.</li>
+            </ul>
+            <div style="margin-top:auto;"><span class="pill pill-emerald">Incremento: Producto Validado (19/19 HU)</span></div>
+          </article>
+        </div>
+
+        <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between; padding:10px 16px; flex-shrink:0;">
+          <p><strong>Reorganización y continuidad:</strong> Tras la salida de un integrante en noviembre, se reestructuraron 4 sprints preliminares en <strong>3 Sprints alineados al sílabo</strong> y se reasignaron Consultas, Reportes y Estabilización Frontend al Líder Técnico sin recortar el alcance (<code>19/19 HU</code> completas).</p>
+          <span class="pill pill-emerald">100 % Cumplimiento</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: ARQUITECTURA ==================== -->
+    <section class="slide" data-slide="6" data-title="Arquitectura de Software y Stack Real" data-speaker="Anthony" data-time="0:50">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II · Diseño Final</div>
+          <h1 class="slide-title">Arquitectura Cliente-Servidor Desacoplada y Stack Real</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-violet">Expositor: Anthony</span>
+          <span class="pill">0:50 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2-wide-right">
+          <div style="display:flex; flex-direction:column; gap:10px; min-height:0;">
+            <div class="card card-accent-cyan">
+              <div class="card-title">Capa de Presentación (SPA) <span class="pill pill-cyan">Vue 3.5 + Vite 8</span></div>
+              <p><strong>Vue.js ^3.5.42</strong>, <strong>Pinia ^4.0.3</strong> (5 setup stores) y <strong>Vue Router ^5.3.1</strong> con guardas de rol. Genera SVG nativos de <strong>Code 128B</strong> y <strong>Curva de Pareto</strong> sin librerías externas pesadas (<code>126 módulos</code> compilados).</p>
+            </div>
+            <div class="card card-accent-blue">
+              <div class="card-title">API REST &amp; Seguridad <span class="pill pill-blue">Laravel 13 + Sanctum 4.0</span></div>
+              <p><strong>PHP 8.4-FPM</strong> con partición estricta entre <code>api_transaccional.php</code> y <code>api_consultas.php</code>. Autenticación por <em>Bearer Token</em>, <code>RoleMiddleware</code>, <em>FormRequests</em> en español y <em>JsonResources</em>.</p>
+            </div>
+            <div class="card card-accent-emerald">
+              <div class="card-title">Persistencia &amp; Gateway <span class="pill pill-emerald">MySQL 8.4 + Nginx</span></div>
+              <p><strong>MySQL 8.4 LTS (InnoDB)</strong> con base productiva (<code>proyecto_db</code>) y base aislada de pruebas (<code>proyecto_db_testing</code>); proxy inverso <strong>Nginx Alpine</strong> con cabeceras endurecidas y FastCGI <code>:9000</code>.</p>
+            </div>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="diagram-frame light-bg" onclick="openLightbox('../uml/render/04_componentes.png', 'Diagrama de Componentes Final — Arquitectura Cliente-Servidor Desacoplada', false)">
+              <img src="../uml/render/04_componentes.png" alt="Diagrama de Componentes Final" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Diagrama de Componentes final actualizado al Sprint 3 (<code>04_componentes.png</code>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: DER V2 Y CLASES ==================== -->
+    <section class="slide" data-slide="7" data-title="Modelo de Datos (DER v2) y Diseño de Clases" data-speaker="Anthony" data-time="0:50">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II · Datos y Dominio</div>
+          <h1 class="slide-title">Modelo Relacional (<code>DER v2</code>) y Diseño de Clases</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-violet">Expositor: Anthony</span>
+          <span class="pill">0:50 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2-wide-right">
+          <div style="display:flex; flex-direction:column; gap:10px; min-height:0;">
+            <div class="card card-accent-cyan">
+              <div class="card-title">Esquema Relacional Normalizado <span class="pill pill-cyan">31 Tablas InnoDB</span></div>
+              <ul class="clean">
+                <li><strong>28 tablas de dominio + 3 técnicas:</strong> <code>personal_access_tokens</code>, <code>sessions</code> y <code>migrations</code> (32 migraciones ejecutadas).</li>
+                <li><strong>Catálogo híbrido EAV/JSON:</strong> <code>productos</code>, <code>categorias</code>, <code>atributos</code>, <code>producto_atributo_valores</code> (con <code>CHECK</code> de valor único) y <code>proveedores</code>.</li>
+                <li><strong>Trazabilidad completa:</strong> <code>movimientos_kardex</code>, <code>transferencias</code> / <code>detalles_transferencia</code> (<code>H8</code>), <code>logs_auditoria</code> y <code>mensajes_internos</code> (migración 31).</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-blue">
+              <div class="card-title">Capa de Servicios y Patrones <span class="pill pill-blue">6 Paquetes UML</span></div>
+              <ul class="clean">
+                <li><code>StockTransactionService</code>: centraliza entradas, salidas, traslados e instanciación de bloqueo <code>FOR UPDATE</code>.</li>
+                <li><code>ReportAnalyticsService</code>: unifica KPIs de salud, valorización y clasificación ABC global sin sesgo de página.</li>
+                <li><code>AuditService</code> + <strong>State Machine</strong> (<code>TransferController</code>) + <strong>Query Scopes</strong> (<code>MensajeInterno::scopeVisibleFor</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="tab-bar">
+              <button type="button" class="tab-btn active" onclick="switchSlide7Tab('clases', this)">Diagrama de Clases (<code>02_clases_dominio.png</code>)</button>
+              <button type="button" class="tab-btn" onclick="switchSlide7Tab('der', this)">Esquema DER v2 (31 Tablas)</button>
+            </div>
+            <div class="diagram-frame light-bg" id="slide7Frame" onclick="openSlide7Lightbox()">
+              <img id="s7ImgClases" class="tab-img active" src="../uml/render/02_clases_dominio.png" alt="Diagrama de Clases de Dominio" />
+              <img id="s7ImgDer" class="tab-img" src="../uml/render/DER_v2_Logistica_Inventario.png" alt="Diagrama Entidad Relación DER v2" />
+              <span class="zoom-hint">Clic para zoom</span>
+            </div>
+            <div class="caption-bar" id="slide7Caption">Vista activa: Diagrama de Clases de Dominio en 6 paquetes funcionales</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: CONCURRENCIA Y H8 ==================== -->
+    <section class="slide" data-slide="8" data-title="Concurrencia ACID y Transferencias H8" data-speaker="William" data-time="1:00">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II · Comportamiento Dinámico</div>
+          <h1 class="slide-title">Concurrencia Pesimista ACID y Flujo de Transferencias (<code>H8</code>)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-blue">Expositor: William</span>
+          <span class="pill">1:00 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:0 0 auto;">
+          <div class="card card-accent-rose" style="padding:10px 14px;">
+            <div class="card-title">Control de Concurrencia (<code>SELECT ... FOR UPDATE</code>) <span class="pill pill-rose">RNF03</span></div>
+            <p>Ordenamiento determinista por <code>(id_producto, id_ubicacion)</code> para evitar <em>deadlocks</em>. Si dos procesos piden simultáneamente 6 unidades sobre stock 10: el primero confirma saldo <strong>4</strong> y el segundo ejecuta <em>rollback</em> con <strong>HTTP 409 Conflict</strong>.</p>
+          </div>
+          <div class="card card-accent-cyan" style="padding:10px 14px;">
+            <div class="card-title">Máquina de Estados en Transferencias (<code>H8</code>) <span class="pill pill-cyan">RF05</span></div>
+            <p><code>Pendiente</code> (no altera saldo; cancelable) &rarr; <code>En tránsito</code> (descuenta origen con bloqueo + asiento <em>Traslado Saliente</em>) &rarr; <code>Recibida Completa / Parcial</code> (acredita destino + calcula <code>cantidad_diferencia</code>).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="diagram-panel">
+            <div class="diagram-frame light-bg" onclick="openLightbox('../uml/render/03a_secuencia_concurrencia.png', 'Diagrama de Secuencia — Control de Concurrencia Pesimista FOR UPDATE', false)">
+              <img src="../uml/render/03a_secuencia_concurrencia.png" alt="Secuencia Concurrencia FOR UPDATE" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Secuencia ACID paralela verificada en <code>StockConcurrencyFeatureTest</code></div>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="diagram-frame light-bg" onclick="openLightbox('../uml/render/03b_secuencia_transferencias.png', 'Diagrama de Secuencia — Flujo Multi-etapa de Transferencias H8', false)">
+              <img src="../uml/render/03b_secuencia_transferencias.png" alt="Secuencia Transferencias H8" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Ciclo completo Solicitud &rarr; Despacho &rarr; Recepción Parcial/Total</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: INCREMENTO Y ETIQUETAS ==================== -->
+    <section class="slide" data-slide="9" data-title="Comunicación Interna y Etiquetas Code 128B" data-speaker="Carlos" data-time="0:45">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II y III · Incremento Funcional</div>
+          <h1 class="slide-title">Comunicación Interna entre Roles y Etiquetado Code 128B</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-amber">Expositor: Carlos</span>
+          <span class="pill">0:45 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:0 0 auto;">
+          <div class="card card-accent-violet" style="padding:10px 14px;">
+            <div class="card-title">Comunicación Interna por Hilos (<code>HU-14, HU-19</code>) <span class="pill pill-violet">V6 = 5.00/5</span></div>
+            <p>Mensajería estructurada con rol destino, prioridad (<code>Normal</code>, <code>Alta</code>, <code>Urgente</code>), vínculo opcional a sede/producto, seguimiento <code>Abierto &rarr; En proceso &rarr; Resuelto</code>, contador rojo en vivo en barra lateral y atajo contextual <strong>Coordinar</strong>.</p>
+          </div>
+          <div class="card card-accent-emerald" style="padding:10px 14px;">
+            <div class="card-title">Etiquetas SVG Code 128B &amp; Escáner <code>F2</code> (<code>HU-15, HU-18</code>) <span class="pill pill-emerald">V7 = 4.50/5</span></div>
+            <p>Generador vectorial puro ISO/IEC 15417 en <code>src/utils/code128.js</code> (107 patrones + dígito mod 103) sin librerías externas, impresión individual o <strong>en lote multipágina</strong> y captura inmediata USB/HID con tecla rápida <code>F2</code>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="diagram-panel">
+            <div class="diagram-frame dark-bg" onclick="openLightbox('../prototipos/12_comunicacion_interna.png', 'Módulo de Comunicación Interna entre Roles — Hilos y Prioridades', true)">
+              <img src="../prototipos/12_comunicacion_interna.png" alt="Comunicación Interna" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Hilos entre Ventas, Almacén y Administración (<code>/comunicaciones</code>)</div>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="diagram-frame dark-bg" onclick="openLightbox('../prototipos/04_etiquetas_code128_lote.png', 'Generador de Etiquetas Código de Barras Code 128B SVG', true)">
+              <img src="../prototipos/04_etiquetas_code128_lote.png" alt="Etiquetas Code 128B" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Modal Code 128B SVG ISO/IEC 15417 individual y planilla en lote (<code>/catalogo</code>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: DASHBOARD Y ABC PARETO ==================== -->
+    <section class="slide" data-slide="10" data-title="Analítica: Dashboard y Modelo ABC Pareto" data-speaker="William" data-time="0:50">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II y IV · Inteligencia Logística</div>
+          <h1 class="slide-title">Analítica Gerencial: Dashboard y Modelo ABC Valorizado</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-blue">Expositor: William</span>
+          <span class="pill">0:50 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-4" style="flex-shrink:0;">
+          <div class="card card-accent-blue" style="padding:8px 12px;">
+            <div class="card-subtitle">Valorización Real</div>
+            <p style="font-size:1.1rem; font-weight:800; color:#fff;">S/ 35 921.30</p>
+            <p style="font-size:0.72rem;">43 SKUs activos en 3 sedes</p>
+          </div>
+          <div class="card card-accent-emerald" style="padding:8px 12px;">
+            <div class="card-subtitle">Salud de Inventario</div>
+            <p style="font-size:1.1rem; font-weight:800; color:#6ee7b7;">96.1 %</p>
+            <p style="font-size:0.72rem;">Alertas ordenadas por déficit</p>
+          </div>
+          <div class="card card-accent-cyan" style="padding:8px 12px;">
+            <div class="card-subtitle">Modelo ABC Global</div>
+            <p style="font-size:1.1rem; font-weight:800; color:#7dd3fc;">A &le;80% · B &le;95%</p>
+            <p style="font-size:0.72rem;">Valorizado <code>cant. &times; costo</code> en BD</p>
+          </div>
+          <div class="card card-accent-amber" style="padding:8px 12px;">
+            <div class="card-subtitle">Exportación Segura</div>
+            <p style="font-size:1.1rem; font-weight:800; color:#fcd34d;">CSV BOM + PDF</p>
+            <p style="font-size:0.72rem;">Saneado anti-fórmulas y RBAC</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="diagram-panel">
+            <div class="diagram-frame dark-bg" onclick="openLightbox('../prototipos/02_dashboard_gerencial.png', 'Dashboard Gerencial — Índice de Salud 96.1 % y Valorización por Sede y Categoría', true)">
+              <img src="../prototipos/02_dashboard_gerencial.png" alt="Dashboard Gerencial" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Dashboard Ejecutivo con desgloses por sucursal y top categorías (<code>/reportes/dashboard</code>)</div>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="diagram-frame dark-bg" onclick="openLightbox('../prototipos/08_rotacion_abc_pareto.png', 'Reporte de Rotación ABC Valorizada y Curva de Pareto SVG', true)">
+              <img src="../prototipos/08_rotacion_abc_pareto.png" alt="Rotación ABC y Curva de Pareto" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Curva de Pareto SVG y clasificación global valorizada sin sesgo de paginación (<code>/reportes/rotacion</code>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: CALIDAD Y PRUEBAS ==================== -->
+    <section class="slide" data-slide="11" data-title="Calidad Técnica y Pruebas Automatizadas" data-speaker="Anthony" data-time="0:50">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo IV · Verificación Técnica</div>
+          <h1 class="slide-title">Calidad Técnica, Evidencias QA y Matriz de Pruebas (<code>P01–P19</code>)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-violet">Expositor: Anthony</span>
+          <span class="pill">0:50 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="kpi-grid-6">
+          <div class="kpi-card">
+            <div class="num">48 / 48 PASS</div>
+            <div class="desc"><strong>PHPUnit 12.5 (2 133 aserciones)</strong> sobre MySQL 8.4 real (<code>42.56s</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num">168 archivos</div>
+            <div class="desc"><strong>Laravel Pint v1.27</strong> estilo PSR/Laravel sin advertencias</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num">79 / 79 OK</div>
+            <div class="desc"><strong>Postman / Newman</strong> (12 carpetas, 158 scripts, prom. <code>745 ms</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num">FOR UPDATE</div>
+            <div class="desc"><strong>StockConcurrencyFeatureTest:</strong> procesos paralelos reales sin sobregiro (<code>409</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num">126 módulos</div>
+            <div class="desc"><strong>Oxlint + ESLint (0 errores)</strong> + compilación limpia Vite 8 (<code>23s</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num">3 / 3 CI Verde</div>
+            <div class="desc"><strong>GitHub Actions:</strong> Backend CI, Frontend CI e Infra CI (<code>nginx -t</code>)</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:10px 14px; flex:1; overflow:auto;">
+          <div class="card-title">Cobertura Consolidada de Verificación Integrada (<code>P01–P19 · 100 % Cumple</code>)</div>
+          <table class="dark-table">
+            <thead>
+              <tr>
+                <th>Rango</th>
+                <th>Módulo / Requisito Cubierto</th>
+                <th>Instrumento de Prueba</th>
+                <th>Resultado Verificado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P01–P04</strong></td>
+                <td>Autenticación Sanctum, RBAC 401/403, Usuarios/Auditoría, Sucursales y Catálogo 43 SKUs</td>
+                <td><code>Auth</code>, <code>UserAudit</code>, <code>BranchLocation</code>, <code>CatalogFeatureTest</code> + Newman 01–03, 06</td>
+                <td><span class="pill pill-emerald">Cumple (100 %)</span></td>
+              </tr>
+              <tr>
+                <td><strong>P05–P07</strong></td>
+                <td>Entradas/Salidas ACID, Traslados inmediatos y <strong>Concurrencia Paralela</strong></td>
+                <td><code>MovementTransactionFeatureTest</code> + <code>StockConcurrencyFeatureTest</code></td>
+                <td><span class="pill pill-emerald">Saldo 4 + 409 Conflict</span></td>
+              </tr>
+              <tr>
+                <td><strong>P08–P12</strong></td>
+                <td>Buscador <code>&lt;2.0s</code>, Dashboard Salud %, Kardex, Oxlint/ESLint/Vite y Docker/Nginx Prod</td>
+                <td><code>ReportsFeatureTest</code> (14 casos), Frontend CI + Infra CI</td>
+                <td><span class="pill pill-emerald">3 CI en Verde</span></td>
+              </tr>
+              <tr>
+                <td><strong>P13–P19</strong></td>
+                <td>Transferencias <code>H8</code>, Comunicación Interna, Code 128B lote, ABC Valorizado, CSV/PDF, Escáner <code>F2</code> y Proveedores</td>
+                <td><code>TransferWorkflow</code>, <code>Communication</code>, <code>Sprint3EnhancementsFeatureTest</code> + Newman 08–10</td>
+                <td><span class="pill pill-emerald">Cumple (79/79 API)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: VALIDACIÓN CAMPO ==================== -->
+    <section class="slide" data-slide="12" data-title="Validación Operativa en Campo (n = 2)" data-speaker="Carlos" data-time="0:50">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo IV · Validación con Usuarios Reales</div>
+          <h1 class="slide-title">Validación Operativa en Campo (<code>n = 2</code>, Puno — <code>08/12/2026</code>)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-amber">Expositor: Carlos</span>
+          <span class="pill">0:50 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2-wide-right">
+          <div style="display:flex; flex-direction:column; gap:10px; min-height:0;">
+            <div class="card card-accent-blue">
+              <div class="card-title">Establecimientos Evaluados <span class="pill pill-blue">Promedio 4.38 / 5.00</span></div>
+              <ul class="clean">
+                <li><strong>Tienda #1 (Jr. Ilo, Puno):</strong> comercio eléctrico/ferretería (<code>&lt; 200 SKUs</code>), control manual en cuaderno. Priorizó alertas de stock mínimo y orden de filas/columnas.</li>
+                <li><strong>Tienda #2 (<em>Universal</em>, Jr. Lampa):</strong> tienda especializada en electrónica (<code>&gt; 1 000 SKUs</code>), código de barras al <strong>100 %</strong> de ítems y exportación por sucursal.</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-emerald" style="flex:1;">
+              <div class="card-title">Impacto Directo en Mejoras del Sprint 3 <span class="pill pill-emerald">M3.1–M3.4</span></div>
+              <ul class="clean">
+                <li><strong>M3.1 Exportación CSV/PDF (100 % consenso P7):</strong> implementada en Stock, Alertas, Kardex y Rotación.</li>
+                <li><strong>M3.2 ABC Valorizado + Pareto (V5=4.00):</strong> corregido de conteo simple a valorización monetaria real.</li>
+                <li><strong>M3.3 Modo Escáner <code>F2</code> + Lote Code 128B (P6):</strong> clave para tiendas con <code>&gt; 1 000 SKUs</code>.</li>
+                <li><strong>M3.4 Proveedores referenciales + botón <code>Coordinar</code> (P8–P9):</strong> sin añadir órdenes formales ni reservas bloqueantes.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-accent-cyan" style="justify-content:space-between;">
+            <div class="card-title">Evaluación Cuantitativa Likert (Escala 1 a 5) <span class="pill pill-emerald">87.5 % Aceptación</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="bar-row"><span>V1 · Interfaz clara</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>4.00</strong></div>
+              <div class="bar-row"><span>V2 · Atributos técnicos</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><strong>4.50</strong></div>
+              <div class="bar-row"><span>V3 · Búsqueda &amp; matriz</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><strong>4.50</strong></div>
+              <div class="bar-row"><span>V4 · Trazabilidad ACID</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><strong>4.50</strong></div>
+              <div class="bar-row"><span>V5 · Alertas &amp; Rotación</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>4.00</strong></div>
+              <div class="bar-row"><span>V6 · Comunicación Int.</span><div class="bar-track"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,var(--emerald),var(--cyan))"></div></div><strong style="color:#6ee7b7;">5.00</strong></div>
+              <div class="bar-row"><span>V7 · Etiquetas Code 128</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><strong>4.50</strong></div>
+              <div class="bar-row"><span>V8 · Cobertura pyme</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>4.00</strong></div>
+            </div>
+            <p style="font-size:0.72rem; color:var(--text-muted);">*Nota metodológica: el participante #1 asignó 6 en V6 para destacar el módulo; normalizado al tope 5 de la escala.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: DESPLIEGUE DOCKER ==================== -->
+    <section class="slide" data-slide="13" data-title="Despliegue Reproducible (Docker + Nginx)" data-speaker="Anthony" data-time="0:40">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Capítulo II y III · Infraestructura</div>
+          <h1 class="slide-title">Despliegue Reproducible Multicontenedor (Docker Compose + Nginx)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-violet">Expositor: Anthony</span>
+          <span class="pill">0:40 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-2-wide-left">
+          <div class="card card-accent-blue">
+            <div class="card-title">Comparativa de Entornos Versionados (<code>inventario-electronico-infra</code>)</div>
+            <table class="dark-table">
+              <thead>
+                <tr>
+                  <th>Aspecto</th>
+                  <th>Desarrollo (<code>compose.yaml</code>)</th>
+                  <th>Staging / Prod (<code>compose.prod.yaml</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Puertos</strong></td>
+                  <td><code>:5173</code> (Vite) &amp; <code>:8000</code> (Nginx API)</td>
+                  <td>Punto único <code>:8080</code> (SPA estática + API)</td>
+                </tr>
+                <tr>
+                  <td><strong>Frontend</strong></td>
+                  <td>Servidor dev Node 26 con recarga HMR</td>
+                  <td>Build optimizado <code>frontend/dist</code> servido por Nginx</td>
+                </tr>
+                <tr>
+                  <td><strong>Backend PHP</strong></td>
+                  <td><code>APP_DEBUG=true</code> + volumen local + QA</td>
+                  <td><code>APP_ENV=production</code>, <code>APP_DEBUG=false</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Base de Datos</strong></td>
+                  <td>MySQL 8.4 expuesto en <code>127.0.0.1:3307</code></td>
+                  <td>Red privada aislada sin puerto público al host</td>
+                </tr>
+                <tr>
+                  <td><strong>Seguridad HTTP</strong></td>
+                  <td>Proxy estándar + Sanctum CORS</td>
+                  <td><code>X-Frame-Options: DENY</code>, <code>nosniff</code>, sin <code>X-Powered-By</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Verificación CI</strong></td>
+                  <td><code>Infra CI run 47712724216</code></td>
+                  <td><code>nginx -t</code> PASS + HTTP 200 en <code>/</code> y <code>/up</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="diagram-frame light-bg" onclick="openLightbox('../uml/render/05_despliegue_docker.png', 'Diagrama de Despliegue Multicontenedor — Desarrollo y Producción', false)">
+              <img src="../uml/render/05_despliegue_docker.png" alt="Diagrama de Despliegue Docker" />
+              <span class="zoom-hint">Clic para ampliar</span>
+            </div>
+            <div class="caption-bar">Topología verificada de contenedores (<code>05_despliegue_docker.png</code>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: TRANSICIÓN DEMO EN VIVO ==================== -->
+    <section class="slide" data-slide="14" data-title="Demostración en Vivo del Sistema (3 Actos)" data-speaker="Todos" data-time="7:00">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Sustentación Práctica · 7 Minutos</div>
+          <h1 class="slide-title">Demostración en Vivo del Sistema (Flujo Continuo entre Roles)</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-emerald">Expositores: Todos</span>
+          <span class="pill pill-cyan">7:00 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-3">
+          <article class="card card-accent-cyan">
+            <div class="card-title">Acto 1 · Personal de Ventas <span class="pill pill-cyan">2:00 · Carlos</span></div>
+            <div style="display:flex; flex-direction:column; gap:6px; overflow:auto;">
+              <label class="demo-step"><input type="checkbox" /><span><strong>RBAC:</strong> mostrar menú filtrado (sin Almacén/Admin/ABC).</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Escáner <code>F2</code>:</strong> abrir <code>/consultas/stock</code>, pulsar <code>F2</code> y buscar <code>ESP32</code> / <code>RES-CF-10K</code>.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Matriz + CSV:</strong> activar <em>Solo disponible</em> y exportar CSV Excel.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Coordinar:</strong> desde Alertas pulsar <code>Coordinar</code> y enviar hilo prioridad <em>Alta</em> a Almacén.</span></label>
+            </div>
+          </article>
+
+          <article class="card card-accent-amber">
+            <div class="card-title">Acto 2 · Personal de Almacén <span class="pill pill-amber">2:30 · Anthony</span></div>
+            <div style="display:flex; flex-direction:column; gap:6px; overflow:auto;">
+              <label class="demo-step"><input type="checkbox" /><span><strong>Hilo vivo:</strong> señalar badge numérico rojo, responder y pasar estado a <code>En proceso</code> / <code>Resuelto</code>.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Entrada ACID:</strong> en <code>/almacen/entradas</code> elegir Proveedor + <code>F2</code> SKU + registrar ingreso.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Transferencia H8:</strong> crear <code>Pendiente</code> &rarr; <code>Despachar</code> (descuenta origen) &rarr; <code>Recibir</code>.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Code 128B:</strong> en <code>/catalogo</code> abrir <em>Imprimir etiquetas (Lote)</em>.</span></label>
+            </div>
+          </article>
+
+          <article class="card card-accent-violet">
+            <div class="card-title">Acto 3 · Administrador <span class="pill pill-violet">2:30 · William</span></div>
+            <div style="display:flex; flex-direction:column; gap:6px; overflow:auto;">
+              <label class="demo-step"><input type="checkbox" /><span><strong>Dashboard:</strong> explicar KPIs, Salud <code>96.1 %</code> y valorización por sede.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Rotación ABC:</strong> alternar <em>Valorizado (S/)</em> vs. <em>Volumen</em>, Curva Pareto SVG y Exportar CSV/PDF.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Kardex:</strong> verificar asientos recién creados en Acto 2.</span></label>
+              <label class="demo-step"><input type="checkbox" /><span><strong>Auditoría:</strong> cerrar en <code>/usuarios/auditoria</code> mostrando toda la secuencia trazada.</span></label>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3" style="flex:0 0 auto;">
+          <div class="cred-row">
+            <div><strong style="font-size:0.78rem;">Ventas:</strong> <code>ventas@inventario.test</code></div>
+            <button type="button" class="btn-mini" onclick="copyText('ventas@inventario.test', this)">Copiar</button>
+          </div>
+          <div class="cred-row">
+            <div><strong style="font-size:0.78rem;">Almacén:</strong> <code>almacen@inventario.test</code></div>
+            <button type="button" class="btn-mini" onclick="copyText('almacen@inventario.test', this)">Copiar</button>
+          </div>
+          <div class="cred-row">
+            <div><strong style="font-size:0.78rem;">Admin:</strong> <code>admin@inventario.test</code></div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn-mini" onclick="copyText('Admin#2026', this)">Clave Admin</button>
+              <a class="btn-mini" href="http://localhost:5173" target="_blank" rel="noopener">Abrir :5173</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: CONCLUSIONES Y CIERRE ==================== -->
+    <section class="slide" data-slide="15" data-title="Conclusiones y Trabajo Futuro" data-speaker="William" data-time="0:40">
+      <header class="slide-header">
+        <div>
+          <div class="slide-kicker">Cierre Académico y Prospectiva</div>
+          <h1 class="slide-title">Conclusiones Verificadas y Líneas de Trabajo Futuro</h1>
+        </div>
+        <div class="slide-meta-pills">
+          <span class="pill pill-blue">Expositor: William</span>
+          <span class="pill">0:40 min</span>
+        </div>
+      </header>
+      <div class="slide-body">
+        <div class="grid-4" style="flex-shrink:0;">
+          <div class="kpi-card" style="border-left-color:var(--blue);"><div class="num">19 / 19 (100 %)</div><div class="desc">Historias de Usuario completadas</div></div>
+          <div class="kpi-card" style="border-left-color:var(--cyan);"><div class="num">8 RF + Inc.</div><div class="desc">Requisitos funcionales y Comunicación</div></div>
+          <div class="kpi-card" style="border-left-color:var(--emerald);"><div class="num">48 PHPUnit / 79 API</div><div class="desc">Verificación ACID, RBAC y Lint</div></div>
+          <div class="kpi-card" style="border-left-color:var(--amber);"><div class="num">4.38 / 5.00</div><div class="desc">Validación operativa en campo (87.5 %)</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent-emerald">
+            <div class="card-title">Conclusiones Basadas en Evidencia</div>
+            <ul class="clean">
+              <li>Se implementó al <strong>100 %</strong> la plataforma web logística multi-sucursal sobre Laravel 13, Sanctum 4.0, Vue 3.5 y MySQL 8.4 LTS.</li>
+              <li>El bloqueo pesimista <code>FOR UPDATE</code> garantizó consistencia ACID sin sobregiros ante procesos paralelos concurrentes.</li>
+              <li>Scrum en 3 Sprints absorbió la reorganización del equipo e integró mejoras directas de los antecedentes (ABC Pareto, Code 128B, Salud %).</li>
+              <li>El producto está empaquetado de forma reproducible en Docker/Nginx con pipelines CI en verde y trazabilidad documental completa.</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent-cyan">
+            <div class="card-title">Trabajo Futuro Recomendado</div>
+            <ul class="clean">
+              <li><strong>Toma física y conteo cíclico:</strong> habilitar interfaz CRUD dedicada sobre las tablas normalizadas <code>ajustes_inventario</code> y <code>detalles_ajuste</code>.</li>
+              <li><strong>Impresión térmica directa:</strong> añadir salida nativa ESC/POS y ZPL para impresoras de etiquetas (50&times;25 mm).</li>
+              <li><strong>Alertas push en tiempo real:</strong> incorporar Laravel Reverb (WebSockets) para notificaciones instantáneas en mostrador y almacén.</li>
+            </ul>
+            <div style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border);">
+              <div>
+                <div style="font-weight:700; color:#fff; font-size:0.95rem;">¡Muchas gracias por su atención!</div>
+                <div style="font-size:0.76rem; color:var(--text-muted);">Grupo 6 · Quispe Cruz · Tito Monteagudo · Vilca Carpio — UNA Puno 2026</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <div class="logo-badge" style="padding:4px 7px;"><img src="assets/logo_una.png" alt="UNA Puno" style="height:36px;" /></div>
+                <div class="logo-badge" style="padding:4px 7px;"><img src="assets/logo_epis.png" alt="EPIS" style="height:36px;" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM CONTROL BAR ==================== -->
+  <footer class="control-bar">
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="btnPrev" title="Anterior (Flecha Izquierda)">&larr; Anterior</button>
+      <span class="slide-counter" id="slideCounter">01 / 15</span>
+      <button type="button" class="ctrl-btn" id="btnNext" title="Siguiente (Flecha Derecha / Espacio)">Siguiente &rarr;</button>
+      <span class="pill pill-cyan" id="speakerPill">Expositor: William</span>
+      <span class="pill" id="timePill">0:30 min</span>
+    </div>
+
+    <div class="ctrl-group">
+      <button type="button" class="ctrl-btn" id="btnTimer" title="Iniciar / Pausar cronómetro 18:00">&#9201; 18:00</button>
+      <button type="button" class="ctrl-btn" id="btnTimerReset" title="Reiniciar cronómetro">&#8634;</button>
+      <button type="button" class="ctrl-btn" id="btnOverview" title="Vista cuadrícula (G)">Cuadrícula (G)</button>
+      <button type="button" class="ctrl-btn" id="btnNotes" title="Notas del expositor y Banco de 10 preguntas (N)">Notas &amp; Q&amp;A (N)</button>
+      <button type="button" class="ctrl-btn" id="btnFullscreen" title="Pantalla completa (F)">Fullscreen (F)</button>
+      <button type="button" class="ctrl-btn" id="btnPrint" title="Imprimir / Exportar PDF 16:9 (P)">PDF (P)</button>
+    </div>
+  </footer>
+
+  <!-- ==================== OVERVIEW MODAL ==================== -->
+  <div class="modal-backdrop" id="overviewModal">
+    <div class="modal-head">
+      <div>
+        <div class="slide-kicker">Mapa de Navegación Rápida</div>
+        <h2 style="font-size:1.25rem;">Las 15 Diapositivas — Exposición Grupo 6</h2>
+      </div>
+      <button type="button" class="ctrl-btn" onclick="toggleOverview(false)">Cerrar (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal-head" style="margin-bottom:6px;">
+      <div>
+        <div class="slide-kicker">Vista Detallada para Jurado</div>
+        <h2 id="lightboxTitle" style="font-size:1.05rem;">Diagrama</h2>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="btnZoomToggle" onclick="toggleLightboxZoom()">Zoom 155%</button>
+        <button type="button" class="ctrl-btn" onclick="closeLightbox()">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="Vista ampliada" onclick="toggleLightboxZoom()" />
+    </div>
+  </div>
+
+  <!-- ==================== NOTES & JURY Q&A DRAWER ==================== -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:10px;">
+      <div>
+        <div class="slide-kicker">Guion &amp; Defensa Oral</div>
+        <strong style="font-size:0.96rem;">Soporte al Expositor</strong>
+      </div>
+      <button type="button" class="ctrl-btn" onclick="toggleNotes(false)">Cerrar (N)</button>
+    </div>
+    <div class="tab-bar" style="margin-top:10px;">
+      <button type="button" class="tab-btn active" id="tabNotesBtn" onclick="switchNotesTab('slide')">Guion de Lámina</button>
+      <button type="button" class="tab-btn" id="tabQaBtn" onclick="switchNotesTab('qa')">10 Preguntas del Jurado</button>
+    </div>
+    <div class="notes-content" id="notesBody"></div>
+  </aside>
+
+  <script>
+    const SLIDE_NOTES = {
+      1: "William (0:30): Presentar formalmente al Grupo 6 (Anthony Quispe, William Tito, Carlos Vilca), el tema del sistema y anunciar la estructura: 11 minutos de síntesis técnica en 15 láminas + 7 minutos de demostración en vivo.",
+      2: "Carlos (0:45): Explicar por qué una PYME electrónica no puede usar un Excel genérico: voltaje, encapsulado SMD/THT, tolerancia y ubicación física en gavetas, sumado al desfase entre sucursales.",
+      3: "Carlos (0:45): Destacar los 4 objetivos específicos, el 100 % de cobertura de los 8 RF + 5 RNF + Comunicación Interna, y justificar brevemente qué quedó fuera de alcance (e-commerce, SUNAT, reservas bloqueantes).",
+      4: "William (1:00): Enfatizar ante la docente que los 4 antecedentes APA 7 no fueron relleno teórico: Lima Camizan inspiró el ABC valorizado y FOR UPDATE; Part-DB el Code 128B + escáner; Chávez Palomino los KPIs de salud; y Lugmaña la arquitectura SPA/REST validada en Postman.",
+      5: "William (0:45): Recorrer los 3 Sprints (Sem. 4–10, 11–14 y 15–17) destacando la consolidación del equipo tras el retiro de un integrante sin recortar ni una sola historia de usuario (19/19).",
+      6: "Anthony (0:50): Explicar la arquitectura desacoplada Vue 3.5 + Laravel 13 + MySQL 8.4 + Nginx, destacando la partición entre rutas transaccionales y analíticas. Clic en el diagrama si el jurado pide ver puertos.",
+      7: "Anthony (0:50): Mostrar las 31 tablas normalizadas del DER v2 y usar el botón de pestaña para alternar entre Clases de Dominio y DER v2 (clicable para hacer zoom a 155 %).",
+      8: "William (1:00): Explicar el orden determinista de bloqueo FOR UPDATE contra deadlocks y el resultado de StockConcurrencyFeatureTest (HTTP 409 Conflict). Resaltar que en H8 el stock recién se descuenta al despachar.",
+      9: "Carlos (0:45): Mostrar cómo Comunicación Interna sustituye reservas bloqueantes y cómo Code 128B (SVG puro mod 103) + Modo Escáner F2 operan desde navegador sin dependencias externas.",
+      10: "William (0:50): Destacar los KPIs reales del Dashboard (S/ 35 921.30 y Salud 96.1 %), el cálculo ABC global en servidor sin sesgo de página y la exportación segura CSV BOM (prefijo ' anti-fórmulas).",
+      11: "Anthony (0:50): Mostrar la solvencia de pruebas: 48 PHPUnit (2 133 aserciones), Pint 168 archivos, 79/79 Postman/Newman, 126 módulos Vite y los 3 pipelines CI de GitHub Actions en verde.",
+      12: "Carlos (0:50): Resumir la validación del 08/12/2026 en Jr. Ilo y tienda Universal (Jr. Lampa, >1 000 SKUs): promedio 4.38/5.00, 100 % consenso en CSV/PDF y materialización de M3.1–M3.4 en el Sprint 3.",
+      13: "Anthony (0:40): Comparar entorno de desarrollo (:5173/:8000) vs. staging/producción (:8080 en compose.prod.yaml con APP_DEBUG=false, MySQL sin puerto público y cabeceras endurecidas).",
+      14: "Todos (7:00): Transición a demostración en vivo sobre localhost:5173 / :8080. Seguir el orden Ventas (2:00) -> Almacén (2:30) -> Administrador (2:30). Los botones 'Copiar' facilitan el login rápido.",
+      15: "William (0:40): Cerrar resumiendo 100 % de cumplimiento (19/19 HU, 8/8 RF, 5/5 RNF, 4/4 OE) y las 3 líneas de evolución futura (conteo cíclico en ajustes_inventario, ESC/POS, Reverb)."
+    };
+
+    const JURY_QA = [
+      {
+        q: "1. ¿Cómo garantizan que dos sucursales o usuarios concurrentes no dejen el stock en negativo?",
+        a: "Todas las salidas y despachos se envuelven en transacciones ACID (DB::transaction) sobre MySQL 8.4 InnoDB usando bloqueo pesimista a nivel de fila (SELECT ... FOR UPDATE / lockForUpdate()) con ordenamiento determinista de ítems y sedes para prevenir deadlocks. Si el saldo bloqueado es menor a lo solicitado, se ejecuta rollback y se retorna HTTP 409 Conflict (verificado en StockConcurrencyFeatureTest)."
+      },
+      {
+        q: "2. ¿Por qué cambiaron de PostgreSQL / JWT (previstos al inicio) a MySQL 8.4 LTS y Laravel Sanctum 4.0?",
+        a: "MySQL 8.4 LTS con InnoDB cubre el bloqueo pesimista FOR UPDATE, restricciones CHECK nativas y menor huella en Docker; Laravel Sanctum 4.0 es el mecanismo oficial nativo de Laravel 13 para emitir y revocar Bearer Tokens (personal_access_tokens) con cierre de sesión real en base de datos."
+      },
+      {
+        q: "3. ¿Cómo aplicaron concretamente los antecedentes citados en el software y no solo en teoría?",
+        a: "Lima Camizan (2024): clasificación ABC global valorizada (cantidad × costo_unitario), umbrales 80 %/95 %, Curva de Pareto SVG y bloqueo FOR UPDATE. Part-DB (s. f.): ficha técnica EAV/JSON, Code 128B y escáner F2. Chávez Palomino (2024): stack PHP/MySQL + Scrum + Salud %. Lugmaña (2025): SPA/API REST probada con Postman (79 requests)."
+      },
+      {
+        q: "4. ¿Por qué el módulo de Comunicación Interna evitó implementar reservas bloqueantes (H7)?",
+        a: "Las entrevistas de campo confirmaron que una tienda opera al contado/letra sin reservas y la otra solo coordina encargos ocasionales con almacén. Mantener las reservas bloqueantes fuera de alcance evitó acoplar bloqueos temporales de stock y se resolvió con Comunicación Interna y el botón Coordinar."
+      },
+      {
+        q: "5. ¿Qué tablas existen en el DER v2 y cuáles están parcialmente cubiertas?",
+        a: "El esquema tiene 31 tablas en MySQL 8.4 (28 de dominio + personal_access_tokens, sessions y migrations). Las bajas por deterioro usan salidas_inventario + Ajuste Negativo en movimientos_kardex sin CRUD separado sobre ajustes_inventario/detalles_ajuste; y proveedores se expuso como directorio referencial sin Órdenes de Compra formales."
+      },
+      {
+        q: "6. ¿Dónde se valida la seguridad de roles: solo en el menú de Vue o también en el servidor?",
+        a: "En ambos niveles. Vue Router (protect / protegerRutaEquipo) oculta menús y redirige a /sin-acceso, mientras la seguridad real se impone en Laravel mediante auth:sanctum y RoleMiddleware en api_transaccional.php y api_consultas.php, devolviendo HTTP 401 o 403 ante peticiones directas."
+      },
+      {
+        q: "7. ¿Por qué reorganizaron de 4 sprints a 3 sprints y cómo afectó el retiro de un integrante?",
+        a: "Tras el retiro de Quispe Huaman Franklin Victor en noviembre, el equipo activo de 3 integrantes consolidó 3 Sprints alineados al sílabo (Sem. 4–10, 11–14, 15–17), reasignando al Líder Técnico Consultas, Reportes y estabilización Frontend sin recortar funcionalidades."
+      },
+      {
+        q: "8. ¿Qué aportaron las entrevistas de validación en campo del Sprint 3?",
+        a: "Participaron dos comercios de Puno (Jr. Ilo y Universal en Jr. Lampa), logrando 4.38/5.00 (87.5 %). Evidenciaron consenso del 100 % en exportar CSV/PDF, uso de barras en >1 000 SKUs (escáner + lote) y directorio referencial de proveedores, todo implementado en Sprint 3."
+      },
+      {
+        q: "9. ¿Cómo garantizan la seguridad al exportar archivos CSV hacia Excel?",
+        a: "ReportExportController emite respuestas streamed con UTF-8 BOM (\\xEF\\xBB\\xBF) para correcta lectura de tildes/eñes en Excel, aplica los permisos RoleMiddleware (403 a ventas en Kardex/ABC) y antepone ' a celdas que inicien con =, +, - o @ contra inyección de fórmulas (CSV Injection)."
+      },
+      {
+        q: "10. ¿Qué métricas reales respaldan la estabilidad del sistema?",
+        a: "PHPUnit 12 con 48 pruebas y 2 133 aserciones sobre MySQL 8.4, Laravel Pint en 168 archivos PASS, colección Postman/Newman con 79 solicitudes (158 scripts PASS), Oxlint/ESLint con 0 errores, Vite build de 126 módulos y los 3 CI en verde."
+      }
+    ];
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let currentNotesTab = 'slide';
+    let slide7Mode = 'clases';
+
+    // Timer state (18:00 countdown)
+    let timerSeconds = 18 * 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const btn = document.getElementById('btnTimer');
+      btn.textContent = `${timerInterval ? '⏸' : '⏱'} ${formatTime(timerSeconds)}`;
+      btn.classList.toggle('active', Boolean(timerInterval));
+    }
+
+    document.getElementById('btnTimer').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) timerSeconds -= 1;
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    });
+
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 18 * 60;
+      updateTimerUI();
+    });
+
+    function goToSlide(idx, updateHash = true) {
+      currentIndex = (idx + totalSlides) % totalSlides;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+      const active = slides[currentIndex];
+      const numStr = String(currentIndex + 1).padStart(2, '0');
+      document.getElementById('slideCounter').textContent = `${numStr} / ${totalSlides}`;
+      document.getElementById('speakerPill').textContent = `Expositor: ${active.dataset.speaker}`;
+      document.getElementById('timePill').textContent = `${active.dataset.time} min`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+      if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+      renderOverviewCards();
+      renderNotesBody();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => goToSlide(currentIndex - 1));
+    document.getElementById('btnNext').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Overview Grid
+    function renderOverviewCards() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = slides.map((s, i) => `
+        <button type="button" class="ov-card ${i === currentIndex ? 'current' : ''}" onclick="goToSlide(${i}); toggleOverview(false);">
+          <span class="ov-num">LÁMINA ${String(i + 1).padStart(2, '0')} · ${s.dataset.time} min</span>
+          <span class="ov-title">${s.dataset.title}</span>
+          <span class="ov-meta">Expositor: ${s.dataset.speaker}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleOverview(force) {
+      const modal = document.getElementById('overviewModal');
+      const nextState = typeof force === 'boolean' ? force : !modal.classList.contains('open');
+      modal.classList.toggle('open', nextState);
+      document.getElementById('btnOverview').classList.toggle('active', nextState);
+    }
+    document.getElementById('btnOverview').addEventListener('click', () => toggleOverview());
+
+    // Slide 7 Interactive Tab
+    function switchSlide7Tab(mode, btn) {
+      slide7Mode = mode;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const imgClases = document.getElementById('s7ImgClases');
+      const imgDer = document.getElementById('s7ImgDer');
+      const frame = document.getElementById('slide7Frame');
+      const cap = document.getElementById('slide7Caption');
+      if (mode === 'der') {
+        imgClases.classList.remove('active');
+        imgDer.classList.add('active');
+        frame.className = 'diagram-frame dark-bg';
+        cap.textContent = 'Vista activa: Modelo Entidad-Relación DER v2 (31 tablas en MySQL 8.4 LTS InnoDB)';
+      } else {
+        imgDer.classList.remove('active');
+        imgClases.classList.add('active');
+        frame.className = 'diagram-frame light-bg';
+        cap.textContent = 'Vista activa: Diagrama de Clases de Dominio en 6 paquetes funcionales';
+      }
+    }
+
+    function openSlide7Lightbox() {
+      if (slide7Mode === 'der') {
+        const src = document.getElementById('s7ImgDer').getAttribute('src');
+        openLightbox(src, 'Diagrama Entidad-Relación DER v2 — 31 Tablas en MySQL 8.4 InnoDB', true);
+      } else {
+        const src = document.getElementById('s7ImgClases').getAttribute('src');
+        openLightbox(src, 'Diagrama de Clases de Dominio Final — 6 Paquetes UML', false);
+      }
+    }
+
+    // Lightbox with Zoom
+    function openLightbox(src, title, darkBg = false) {
+      const modal = document.getElementById('lightboxModal');
+      const stage = document.getElementById('lightboxStage');
+      const img = document.getElementById('lightboxImg');
+      document.getElementById('lightboxTitle').textContent = title;
+      img.src = src;
+      stage.classList.remove('zoomed');
+      stage.classList.toggle('dark-lb', darkBg);
+      document.getElementById('btnZoomToggle').textContent = 'Zoom 155%';
+      modal.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    function toggleLightboxZoom() {
+      const stage = document.getElementById('lightboxStage');
+      const zoomed = stage.classList.toggle('zoomed');
+      document.getElementById('btnZoomToggle').textContent = zoomed ? 'Ajustar 100%' : 'Zoom 155%';
+    }
+
+    // Notes & Q&A Drawer
+    function switchNotesTab(tab) {
+      currentNotesTab = tab;
+      document.getElementById('tabNotesBtn').classList.toggle('active', tab === 'slide');
+      document.getElementById('tabQaBtn').classList.toggle('active', tab === 'qa');
+      renderNotesBody();
+    }
+
+    function renderNotesBody() {
+      const body = document.getElementById('notesBody');
+      if (currentNotesTab === 'slide') {
+        const n = currentIndex + 1;
+        const active = slides[currentIndex];
+        body.innerHTML = `
+          <div class="card card-accent-cyan" style="flex-shrink:0;">
+            <div class="card-subtitle">Lámina ${String(n).padStart(2, '0')} · ${active.dataset.speaker} (${active.dataset.time} min)</div>
+            <div style="font-weight:700; color:#fff;">${active.dataset.title}</div>
+            <p style="margin-top:4px;">${SLIDE_NOTES[n]}</p>
+          </div>
+          <div class="card" style="flex-shrink:0;">
+            <div class="card-subtitle">Atajos Rápidos</div>
+            <p><code>&rarr;</code> / <code>Espacio</code> Avanzar &nbsp;·&nbsp; <code>&larr;</code> Retroceder<br>
+            <code>G</code> Cuadrícula &nbsp;·&nbsp; <code>N</code> Notas/Q&amp;A &nbsp;·&nbsp; <code>F</code> Fullscreen &nbsp;·&nbsp; <code>P</code> PDF</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = JURY_QA.map(item => `
+          <details class="qa-item">
+            <summary>${item.q}</summary>
+            <div class="qa-ans">${item.a}</div>
+          </details>
+        `).join('');
+      }
+    }
+
+    function toggleNotes(force) {
+      const drawer = document.getElementById('notesDrawer');
+      const nextState = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', nextState);
+      document.getElementById('btnNotes').classList.toggle('active', nextState);
+    }
+    document.getElementById('btnNotes').addEventListener('click', () => toggleNotes());
+
+    // Demo checklist interaction & copy helper
+    document.querySelectorAll('.demo-step input').forEach(cb => {
+      cb.addEventListener('change', () => cb.closest('.demo-step').classList.toggle('done', cb.checked));
+    });
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copiado ✓';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
+      }
+    }
+
+    // Fullscreen & Print
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const lbOpen = document.getElementById('lightboxModal').classList.contains('open');
+      const ovOpen = document.getElementById('overviewModal').classList.contains('open');
+
+      if (e.key === 'Escape') {
+        if (lbOpen) return closeLightbox();
+        if (ovOpen) return toggleOverview(false);
+        if (document.getElementById('notesDrawer').classList.contains('open')) return toggleNotes(false);
+      }
+      if (lbOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      } else if (e.key === 'Home') {
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides - 1);
+      } else if (e.key.toLowerCase() === 'g' || e.key.toLowerCase() === 'o') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('btnFullscreen').click();
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        window.print();
+      }
+    });
+
+    // Init from URL hash
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    const startIdx = hashMatch ? Math.min(totalSlides - 1, Math.max(0, parseInt(hashMatch[1], 10) - 1)) : 0;
+    goToSlide(startIdx, false);
+  </script>
+</body>
+</html>
