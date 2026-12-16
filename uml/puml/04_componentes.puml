@@ -30,9 +30,9 @@ title Diagrama de Componentes — Arquitectura Cliente-Servidor Desacoplada (Gru
 
 package "Frontend SPA (Vue 3.5 + Pinia 4 + Vue Router 5)" {
   component "Módulo Auth & RBAC\n(Login, Guards, Sidebar)" as FE_Auth
-  component "Módulo Catálogo\n& Etiquetas Code 128B" as FE_Cat
-  component "Módulo Almacén\n& Transferencias (H8)" as FE_Alm
-  component "Módulo Consultas,\nAlertas y Reportes" as FE_Rep
+  component "Módulo Catálogo, Proveedores\n& Etiquetas Code 128B / Lote" as FE_Cat
+  component "Módulo Almacén, Modo Escáner\n& Transferencias (H8)" as FE_Alm
+  component "Módulo Consultas, Pareto ABC\n& Exportación CSV/PDF" as FE_Rep
   component "Módulo Comunicación\nInterna (Incremento)" as FE_Com
   component "Cliente HTTP\n(services/api.js)" as FE_HTTP
 
@@ -53,17 +53,21 @@ interface "FastCGI (:9000)" as I_FCGI
 
 package "Backend API REST (Laravel 13 + PHP 8.4)" {
   component "Seguridad\n(Sanctum 4.0 + RoleMiddleware)" as BE_Sec
-  component "Rutas Transaccionales\n(api_transaccional.php)" as BE_Trans
-  component "Rutas Consultas y Reportes\n(api_consultas.php)" as BE_Cons
+  component "Rutas Transaccionales\n(api_transaccional.php + SupplierController)" as BE_Trans
+  component "Rutas Consultas y Reportes\n(api_consultas.php + ReportExportController)" as BE_Cons
   component "StockTransactionService\n(ACID + lockForUpdate)" as BE_Svc
+  component "ReportAnalyticsService\n(ABC Valorizado & KPIs Salud)" as BE_Analytics
   component "AuditService\n(Trazabilidad)" as BE_Audit
   component "Modelos Eloquent\n(ORM / Query Builder)" as BE_Models
 
   BE_Sec --> BE_Trans
   BE_Sec --> BE_Cons
   BE_Trans --> BE_Svc
+  BE_Trans --> BE_Audit
   BE_Trans --> BE_Models
+  BE_Cons --> BE_Analytics
   BE_Cons --> BE_Models
+  BE_Analytics --> BE_Models
   BE_Svc --> BE_Audit
   BE_Svc --> BE_Models
   BE_Audit --> BE_Models
