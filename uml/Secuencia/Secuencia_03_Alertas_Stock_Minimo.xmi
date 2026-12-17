@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xmi:XMI xmlns:uml="http://schema.omg.org/spec/UML/2.0" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+	<xmi:Documentation exporter="Visual Paradigm" exporterVersion="7.0.2">
+		<xmi:Extension extender="Visual Paradigm">
+			<nickname exportedFromDifferentName="false" />
+		</xmi:Extension>
+	</xmi:Documentation>
+	<xmi:Extension extender="Visual Paradigm">
+		<projectProperties>
+			<projectProperty name="author" value="Architect" />
+		</projectProperties>
+	</xmi:Extension>
+	<uml:Model xmi:id="model_1" name="ProjectModel" visibility="public" />
+</xmi:XMI>

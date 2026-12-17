@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1465 860" width="1465" height="860">
+<defs>
+  <style>
+    .title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+    .sub { font: 400 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .lf-st { font: italic 10.5px "Segoe UI", Arial, sans-serif; fill: #dbeafe; text-anchor: middle; }
+    .lf-nm { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+    .msg { font: 600 11.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+    .frag-op { font: 700 11.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+    .frag-gd { font: 700 11.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+  </style>
+  <marker id="arr-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#0369a1" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1465" height="860" fill="#ffffff"/>
+<text x="32" y="38" class="title">Diagrama de Secuencia 1: Autenticacion y Emision de Token Bearer (Sanctum 4.0)</text>
+<text x="32" y="60" class="sub">Flujo real: LoginView.vue → AuthController (throttle:20,1) → MySQL 8.4 → Sanctum 4.0 + AuditService</text>
+<rect x="36" y="371" width="1393" height="344" rx="6" fill="#1d4ed8" fill-opacity="0.06" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="120" y1="163" x2="120" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="22.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="120" y="129" class="lf-st">«actor»</text>
+<text x="120" y="149" class="lf-nm">Usuario</text>
+<rect x="114" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="365" y1="163" x2="365" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="267.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="365" y="129" class="lf-st">«Vue 3.5»</text>
+<text x="365" y="149" class="lf-nm">LoginView</text>
+<rect x="359" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="610" y1="163" x2="610" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="512.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="610" y="129" class="lf-st">«Laravel 13»</text>
+<text x="610" y="149" class="lf-nm">AuthController</text>
+<rect x="604" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="855" y1="163" x2="855" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="757.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="855" y="129" class="lf-st">«auth»</text>
+<text x="855" y="149" class="lf-nm">Sanctum 4.0</text>
+<rect x="849" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="1100" y1="163" x2="1100" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="1002.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1100" y="129" class="lf-st">«service»</text>
+<text x="1100" y="149" class="lf-nm">AuditService</text>
+<rect x="1094" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="1345" y1="163" x2="1345" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="1247.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1345" y="129" class="lf-st">«InnoDB»</text>
+<text x="1345" y="149" class="lf-nm">MySQL 8.4</text>
+<rect x="1339" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<polygon points="36,371 90,371 100,383 90,395 36,395" fill="#1d4ed8"/>
+<text x="48" y="387" class="frag-op">alt</text>
+<rect x="104" y="374" width="512.4" height="19" rx="4" fill="#ffffff" opacity="0.96"/>
+<text x="110" y="387" class="frag-gd">[credenciales invalidas / cuenta inactiva]  vs  [usuario valido y activo]</text>
+<line x1="126" y1="193" x2="359" y2="193" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="134.0" y="171" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="242.5" y="185" class="msg">1: ingresarCredenciales(email, password)</text>
+<line x1="371" y1="251" x2="604" y2="251" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="379.0" y="229" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="487.5" y="243" class="msg">2: POST /api/auth/login (throttle:20,1)</text>
+<line x1="616" y1="309" x2="1339" y2="309" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="823.25" y="287" width="308.5" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="977.5" y="301" class="msg">3: SELECT usuarios JOIN roles WHERE email = ?</text>
+<line x1="1339" y1="367" x2="616" y2="367" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="849.25" y="345" width="256.5" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="977.5" y="359" class="msg">4: Usuario (hash bcrypt, estado, rol)</text>
+<line x1="604" y1="425" x2="371" y2="425" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="379.0" y="403" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="487.5" y="417" class="msg">5: [error] 401/403 JSON (Credenciales / Inactiva)</text>
+<line x1="616" y1="483" x2="849" y2="483" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="624.0" y="461" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="732.5" y="475" class="msg">6: [valido] createToken('api-token', +8h)</text>
+<line x1="849" y1="541" x2="616" y2="541" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="624.0" y="519" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="732.5" y="533" class="msg">7: plainTextToken (personal_access_tokens)</text>
+<line x1="616" y1="599" x2="1094" y2="599" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="730.0" y="577" width="250.0" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="855.0" y="591" class="msg">8: log('auth.login', id_usuario, ip)</text>
+<line x1="604" y1="657" x2="371" y2="657" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="379.0" y="635" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="487.5" y="649" class="msg">9: 200 OK { token, user, role }</text>
+<line x1="359" y1="715" x2="126" y2="715" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="134.0" y="693" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="242.5" y="707" class="msg">10: guardar token en Pinia y redirigir por rol</text>
+</svg>

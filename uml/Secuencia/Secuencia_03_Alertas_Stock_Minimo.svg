@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 860" width="1220" height="860">
+<defs>
+  <style>
+    .title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+    .sub { font: 400 12.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .lf-st { font: italic 10.5px "Segoe UI", Arial, sans-serif; fill: #dbeafe; text-anchor: middle; }
+    .lf-nm { font: 700 12.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+    .msg { font: 600 11.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+    .frag-op { font: 700 11.5px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+    .frag-gd { font: 700 11.5px "Segoe UI", Arial, sans-serif; fill: #1e293b; }
+  </style>
+  <marker id="arr-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#0369a1" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1220" height="860" fill="#ffffff"/>
+<text x="32" y="38" class="title">Diagrama de Secuencia 3: Consulta y Priorizacion de Alertas de Stock Minimo</text>
+<text x="32" y="60" class="sub">Flujo real: AlertasStockView.vue → AlertController (sucursales activas) → MySQL 8.4 → LowStockResource</text>
+<rect x="36" y="371" width="1148" height="112" rx="6" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.8"/>
+<line x1="120" y1="163" x2="120" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="22.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="120" y="129" class="lf-st">«actor»</text>
+<text x="120" y="149" class="lf-nm">Admin/Almacen/Ventas</text>
+<rect x="114" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="365" y1="163" x2="365" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="267.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="365" y="129" class="lf-st">«Vue 3.5»</text>
+<text x="365" y="149" class="lf-nm">AlertasStockView</text>
+<rect x="359" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="610" y1="163" x2="610" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="512.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="610" y="129" class="lf-st">«Sanctum+RBAC»</text>
+<text x="610" y="149" class="lf-nm">AlertController</text>
+<rect x="604" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="855" y1="163" x2="855" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="757.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="855" y="129" class="lf-st">«resource»</text>
+<text x="855" y="149" class="lf-nm">LowStockResource</text>
+<rect x="849" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<line x1="1100" y1="163" x2="1100" y2="825" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,5"/>
+<rect x="1002.0" y="111" width="196" height="52" rx="7" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1100" y="129" class="lf-st">«InnoDB»</text>
+<text x="1100" y="149" class="lf-nm">MySQL 8.4</text>
+<rect x="1094" y="177" width="12" height="628" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<polygon points="36,371 90,371 100,383 90,395 36,395" fill="#b45309"/>
+<text x="48" y="387" class="frag-op">opt</text>
+<rect x="104" y="374" width="505.59999999999997" height="19" rx="4" fill="#ffffff" opacity="0.96"/>
+<text x="110" y="387" class="frag-gd">[branch_id proporcionado] filtrar alertas por sucursal activa especifica</text>
+<line x1="126" y1="193" x2="359" y2="193" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="134.0" y="171" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="242.5" y="185" class="msg">1: abrirModuloAlertas(branch_id?, severity?)</text>
+<line x1="371" y1="251" x2="604" y2="251" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="379.0" y="229" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="487.5" y="243" class="msg">2: GET /api/alerts/low-stock?branch_id=&amp;severity=</text>
+<path d="M 616 301 L 656 301 L 656 323 L 616 323" fill="none" stroke="#0f172a" stroke-width="1.7" marker-end="url(#arr-sync)"/>
+<rect x="662" y="299" width="215.5" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="668" y="313" style="font:600 11.5px Segoe UI,Arial,sans-serif;fill:#0f172a;">3: validar LowStockAlertRequest</text>
+<line x1="616" y1="367" x2="1094" y2="367" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="678.0" y="345" width="354.0" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="855.0" y="359" class="msg">4: SELECT productos JOIN sucursales(estado='activa')</text>
+<line x1="616" y1="425" x2="1094" y2="425" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="684.5" y="403" width="341.0" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="855.0" y="417" class="msg">5: [opt] WHERE sucursales.id_sucursal = :branch_id</text>
+<line x1="1094" y1="483" x2="616" y2="483" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="674.75" y="461" width="360.5" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="855.0" y="475" class="msg">6: filas WHERE stock &lt;= stock_minimo ORDER BY deficit</text>
+<line x1="616" y1="541" x2="849" y2="541" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-sync)"/>
+<rect x="624.0" y="519" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="732.5" y="533" class="msg">7: transformar coleccion (deficit, critical|warning)</text>
+<line x1="849" y1="599" x2="616" y2="599" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="624.0" y="577" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="732.5" y="591" class="msg">8: JSON paginado { data[], meta }</text>
+<line x1="604" y1="657" x2="371" y2="657" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="401.5" y="635" width="172.0" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="487.5" y="649" class="msg">9: 200 OK { data, meta }</text>
+<line x1="359" y1="715" x2="126" y2="715" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-ret)"/>
+<rect x="134.0" y="693" width="217" height="19" rx="4" fill="#ffffff" opacity="0.95"/>
+<text x="242.5" y="707" class="msg">10: renderizar tabla priorizada y KPIs de alertas</text>
+</svg>

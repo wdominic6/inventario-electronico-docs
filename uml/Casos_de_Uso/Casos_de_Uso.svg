@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1180" width="1650" height="1180">
+<defs>
+  <style>
+    .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .pkg { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #1e3a8a; }
+    .uc-text { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+    .actor-text { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+    .rel-text { font: italic 11px "Segoe UI", Arial, sans-serif; fill: #334155; text-anchor: middle; }
+  </style>
+  <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#475569" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect width="1650" height="1180" fill="#f8fafc"/>
+<text x="40" y="42" class="title">Diagrama de Casos de Uso — Sistema de Gestion Logistica e Inventario (UML 2.5)</text>
+<text x="40" y="64" class="subtitle">Proyecto Grupo 6 (UNA Puno) · Stack real: Vue 3.5 + Laravel 13 + Sanctum 4.0 + MySQL 8.4 InnoDB</text>
+<rect x="260" y="88" width="1130" height="1055" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+<text x="282" y="114" class="pkg">«system» Sistema Web de Gestion Logistica e Inventario de Productos Electronicos</text>
+<rect x="285" y="132" width="520" height="175" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="299" y="156" class="pkg">M1. Seguridad y Administracion (RF01, RF08)</text>
+<rect x="830" y="132" width="535" height="175" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="844" y="156" class="pkg">M2. Catalogo e Infraestructura (RF02)</text>
+<rect x="285" y="330" width="1080" height="255" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="299" y="354" class="pkg">M3. Operaciones de Almacen y Transferencias ACID (RF03, RF04, H8)</text>
+<rect x="285" y="610" width="520" height="240" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="299" y="634" class="pkg">M4. Consultas, Disponibilidad y Alertas (RF05, RF06)</text>
+<rect x="830" y="610" width="535" height="240" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="844" y="634" class="pkg">M5. Reportes Gerenciales y Exportaciones (RF07)</text>
+<rect x="285" y="875" width="1080" height="240" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="299" y="899" class="pkg">M6. Comunicacion Interna y Trazabilidad (Incremento / Auditoria)</text>
+<ellipse cx="415" cy="200" rx="115" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="415" y="197" class="uc-text">RF01: Autenticarse y</text>
+<text x="415" y="213" class="uc-text">Gestionar Sesion</text>
+<ellipse cx="675" cy="200" rx="115" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="675" y="197" class="uc-text">RF08: Gestionar Usuarios,</text>
+<text x="675" y="213" class="uc-text">Roles y Auditoria</text>
+<ellipse cx="545" cy="272" rx="120" ry="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="545" y="269" class="uc-text">Registrar Bitacora</text>
+<text x="545" y="285" class="uc-text">de Auditoria</text>
+<ellipse cx="965" cy="200" rx="115" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="965" y="197" class="uc-text">RF02: Gestionar Catalogo</text>
+<text x="965" y="213" class="uc-text">Tecnico y Proveedores</text>
+<ellipse cx="1230" cy="200" rx="115" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1230" y="197" class="uc-text">Generar Etiquetas</text>
+<text x="1230" y="213" class="uc-text">Code 128B</text>
+<ellipse cx="1095" cy="272" rx="125" ry="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1095" y="269" class="uc-text">RF06: Administrar Sucursales</text>
+<text x="1095" y="285" class="uc-text">y Ubicaciones</text>
+<ellipse cx="455" cy="415" rx="130" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="455" y="412" class="uc-text">RF04: Registrar Entradas</text>
+<text x="455" y="428" class="uc-text">y Salidas ACID</text>
+<ellipse cx="815" cy="415" rx="135" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="815" y="412" class="uc-text">RF05: Gestionar Traslados</text>
+<text x="815" y="428" class="uc-text">y Transferencias (H8)</text>
+<ellipse cx="635" cy="520" rx="145" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="635" y="517" class="uc-text">Validar Bloqueo Pesimista</text>
+<text x="635" y="533" class="uc-text">SELECT ... FOR UPDATE</text>
+<ellipse cx="545" cy="725" rx="135" ry="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="545" y="722" class="uc-text">RF03: Consultar Stock y</text>
+<text x="545" y="738" class="uc-text">Disponibilidad Multi-Sucursal</text>
+<ellipse cx="975" cy="705" rx="130" ry="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="975" y="702" class="uc-text">RF07: Consultar Alertas,</text>
+<text x="975" y="718" class="uc-text">Dashboard, Kardex y Rotacion</text>
+<ellipse cx="1230" cy="785" rx="115" ry="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1230" y="782" class="uc-text">Exportar Reportes</text>
+<text x="1230" y="798" class="uc-text">CSV y PDF</text>
+<ellipse cx="815" cy="975" rx="165" ry="32" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="815" y="972" class="uc-text">INC: Coordinar Comunicacion</text>
+<text x="815" y="988" class="uc-text">Interna por Hilos</text>
+<circle cx="120" cy="204" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="218" x2="120" y2="252" stroke="#0f172a" stroke-width="2"/>
+<line x1="100" y1="230" x2="140" y2="230" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="252" x2="104" y2="274" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="252" x2="136" y2="274" stroke="#0f172a" stroke-width="2"/>
+<text x="120" y="294" class="actor-text">Administrador</text>
+<text x="120" y="310" class="rel-text">(rol: admin)</text>
+<circle cx="120" cy="504" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="518" x2="120" y2="552" stroke="#0f172a" stroke-width="2"/>
+<line x1="100" y1="530" x2="140" y2="530" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="552" x2="104" y2="574" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="552" x2="136" y2="574" stroke="#0f172a" stroke-width="2"/>
+<text x="120" y="594" class="actor-text">Personal de Almacen</text>
+<text x="120" y="610" class="rel-text">(rol: almacen)</text>
+<circle cx="120" cy="804" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="818" x2="120" y2="852" stroke="#0f172a" stroke-width="2"/>
+<line x1="100" y1="830" x2="140" y2="830" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="852" x2="104" y2="874" stroke="#0f172a" stroke-width="2"/>
+<line x1="120" y1="852" x2="136" y2="874" stroke="#0f172a" stroke-width="2"/>
+<text x="120" y="894" class="actor-text">Personal de Ventas</text>
+<text x="120" y="910" class="rel-text">(rol: ventas)</text>
+<circle cx="1520" cy="444" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="458" x2="1520" y2="492" stroke="#0f172a" stroke-width="2"/>
+<line x1="1500" y1="470" x2="1540" y2="470" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="492" x2="1504" y2="514" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="492" x2="1536" y2="514" stroke="#0f172a" stroke-width="2"/>
+<text x="1520" y="534" class="actor-text">MySQL 8.4 InnoDB</text>
+<text x="1520" y="550" class="rel-text">«actor secundario»</text>
+<circle cx="1520" cy="184" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="198" x2="1520" y2="232" stroke="#0f172a" stroke-width="2"/>
+<line x1="1500" y1="210" x2="1540" y2="210" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="232" x2="1504" y2="254" stroke="#0f172a" stroke-width="2"/>
+<line x1="1520" y1="232" x2="1536" y2="254" stroke="#0f172a" stroke-width="2"/>
+<text x="1520" y="274" class="actor-text">Laravel Sanctum 4.0</text>
+<text x="1520" y="290" class="rel-text">«actor secundario»</text>
+<line x1="146" y1="240" x2="300" y2="200" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="850" y2="200" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="410" y2="725" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="325" y2="415" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="680" y2="415" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="970" y2="272" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="845" y2="705" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="560" y2="200" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="240" x2="650" y2="975" stroke="#1d4ed8" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="300" y2="200" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="850" y2="200" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="410" y2="725" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="325" y2="415" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="680" y2="415" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="970" y2="272" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="845" y2="705" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="540" x2="650" y2="975" stroke="#047857" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="840" x2="300" y2="200" stroke="#b45309" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="840" x2="410" y2="725" stroke="#b45309" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="840" x2="845" y2="705" stroke="#b45309" stroke-width="1.25" opacity="0.65"/>
+<line x1="146" y1="840" x2="650" y2="975" stroke="#b45309" stroke-width="1.25" opacity="0.65"/>
+<line x1="1494" y1="220" x2="530" y2="200" stroke="#64748b" stroke-width="1.25" opacity="0.65"/>
+<line x1="1494" y1="480" x2="780" y2="520" stroke="#64748b" stroke-width="1.25" opacity="0.65"/>
+<line x1="1494" y1="480" x2="665" y2="272" stroke="#64748b" stroke-width="1.25" opacity="0.65"/>
+<line x1="585" y1="415" x2="490" y2="520" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="501.5" y="457.5" width="72" height="16" rx="4" fill="#ffffff"/>
+<text x="537.5" y="469.5" class="rel-text">«include»</text>
+<line x1="680" y1="415" x2="780" y2="520" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="694.0" y="457.5" width="72" height="16" rx="4" fill="#ffffff"/>
+<text x="730.0" y="469.5" class="rel-text">«include»</text>
+<line x1="560" y1="200" x2="665" y2="272" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="576.5" y="226.0" width="72" height="16" rx="4" fill="#ffffff"/>
+<text x="612.5" y="238.0" class="rel-text">«include»</text>
+<line x1="1115" y1="200" x2="1080" y2="200" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="1061.5" y="190.0" width="72" height="16" rx="4" fill="#ffffff"/>
+<text x="1097.5" y="202.0" class="rel-text">«extend»</text>
+<line x1="1115" y1="785" x2="1105" y2="705" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="1074.0" y="735.0" width="72" height="16" rx="4" fill="#ffffff"/>
+<text x="1110.0" y="747.0" class="rel-text">«extend»</text>
+</svg>
