@@ -1,5 +1,7 @@
 # Diagrama de Clases de Dominio — Backend Laravel 13
 
+![Diagrama de Clases de Dominio y Servicios (Visual Paradigm)](./02_clases.png)
+
 El modelo de dominio implementado en `backend/app/Models/` y los servicios de negocio reflejan la arquitectura real sobre **MySQL 8.4 (InnoDB)**, incluyendo las entidades del **Sprint 2** (`Transferencia` con estados logísticos), del **Incremento** (`MensajeInterno`) y del **Sprint 3** (`Proveedor` referencial y `ReportAnalyticsService` para modelo ABC valorizado).
 
 ```mermaid
