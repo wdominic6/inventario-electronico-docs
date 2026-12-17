@@ -1,5 +1,7 @@
 # Diagrama de Componentes y Despliegue — Arquitectura Docker (Grupo 6)
 
+![Diagrama de Componentes y Arquitectura (Visual Paradigm)](./04_componentes.png)
+
 Describe la arquitectura real orquestada desde `inventario-electronico-infra/compose.yaml` y la partición modular del backend y frontend.
 
 ```mermaid

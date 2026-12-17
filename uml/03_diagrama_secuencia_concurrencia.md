@@ -1,5 +1,7 @@
 # Diagrama de Secuencia — Concurrencia `SELECT ... FOR UPDATE` y Flujo de Transferencias
 
+![Diagrama de Secuencia — Traslado ACID con lockForUpdate (Visual Paradigm)](./03_secuencia_traslado_acid.png)
+
 ## 1. Control de Concurrencia Pesimista en Salidas Simultáneas (MySQL 8.4 InnoDB)
 Refleja el comportamiento validado mediante `StockConcurrencyFeatureTest` (dos procesos PHP paralelos compitiendo por el mismo registro de `stocks`):
 

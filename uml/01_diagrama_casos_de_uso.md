@@ -1,5 +1,7 @@
 # Diagrama de Casos de Uso — Sistema de Gestión Logística e Inventario (Grupo 6)
 
+![Diagrama de Casos de Uso (Visual Paradigm)](./01_casos_de_uso.png)
+
 El siguiente diagrama representa las funcionalidades implementadas en el sistema web (Laravel 13 + Sanctum 4.0 + Vue 3.5 + MySQL 8.4), incorporando el ciclo de estados de transferencias (`H8`), el módulo incremental de **Comunicación Interna** entre roles y las mejoras del **Sprint 3** (exportación CSV/PDF, modelo ABC valorizado con Curva de Pareto, modo escáner, etiquetas en lote y directorio de proveedores).
 
 ```mermaid
