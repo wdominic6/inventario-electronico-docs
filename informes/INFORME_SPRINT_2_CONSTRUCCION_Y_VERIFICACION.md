@@ -64,9 +64,9 @@ Durante el análisis operativo y técnico previo a la construcción y estabiliza
 
 ## d) Decisiones y Ajustes de Diseño del Sprint
 
-1. **Base de datos y modelado (`DER v2` de 31 tablas y UML finales):**
-   - Se incorporó la migración `2026_12_08_000001_create_mensajes_internos_table.php` y el seeder `ComunicacionesSeeder.php`, llevando la base `proyecto_db` en **MySQL 8.4 LTS (InnoDB)** a **31 tablas** (28 tablas de dominio + `personal_access_tokens` + `sessions` + `migrations`).
-   - Se actualizó el Diagrama Entidad-Relación (`docs/uml/DER_v2_Logistica_Inventario.md`, `.dbml`, `.pdf`) y los cuatro diagramas UML finales en `docs/uml/` (`01_diagrama_casos_de_uso.md`, `02_diagrama_clases.md`, `03_diagrama_secuencia_concurrencia.md` y `04_diagrama_componentes.md`).
+1. **Base de datos y modelado (`DER` de 30 tablas + `migrations` = 31 físicas y UML finales):**
+   - Se incorporó la migración `2026_12_08_000001_create_mensajes_internos_table.php` y el seeder `ComunicacionesSeeder.php`, completando en **MySQL 8.4 LTS (InnoDB)** **30 tablas definidas por migraciones (modeladas en el DER) + 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4**.
+   - Se actualizaron el Diagrama Entidad-Relación (`docs/uml/DER/05_DER.*`) y los diagramas UML finales en `docs/uml/` (`Casos_de_Uso/`, `Clases/`, `Secuencia/`, `Componentes/` y el proyecto nativo `Diagramas_finales.vpp`).
    - Para el módulo de transferencias por estados se reutilizaron las tablas `transferencias` y `detalles_transferencia` ya existentes en el esquema (configurando `$timestamps = false` en los modelos Eloquent `Transferencia` y `DetalleTransferencia`), evitando migraciones innecesarias y preservando la compatibilidad total con `POST /api/movements/transfer`.
 
 2. **Capa Backend (Laravel 13 + Sanctum 4.0):**
@@ -89,7 +89,7 @@ Durante el análisis operativo y técnico previo a la construcción y estabiliza
 | Integrante | Rol en el Sprint 2 | Aportes Verificados en Repositorios |
 | :--- | :--- | :--- |
 | **Tito Monteagudo William Dominic** | Líder Técnico · Backend Transaccional · Frontend Ventas/Reportes/Comunicación y Estabilización · Infraestructura | Implementación de `CommunicationController`, `TransferController`, extensión ACID de `StockTransactionService`, `CommunicationFeatureTest` y `TransferWorkflowFeatureTest` (`backend PR #43`); estabilización integral frontend `C1`–`C12` (`frontend PR #22`); vistas `ComunicacionesView`, `TransferenciasEstadoView`, `code128.js` y `EtiquetaProductoModal` (`frontend PR #23`); perfil de despliegue `infra#2` (`infra PR #7`). |
-| **Quispe Cruz Anthony Junior** | Backend BD/Consultas · QA (PHPUnit, Pint, Postman) · Modelado DER/UML | Correcciones `A1`–`A9` en consultas/reportes/alertas; migración `2026_12_08_000001_create_mensajes_internos_table.php` y `ComunicacionesSeeder.php` (`backend PR #40`); evidencias QA PHPUnit/Pint/concurrencia/Postman (`backend PR #41`); actualización de **DER v2** (`31 tablas` en formato DBML/MD/PDF) y 4 diagramas UML (`docs PR #20`). |
+| **Quispe Cruz Anthony Junior** | Backend BD/Consultas · QA (PHPUnit, Pint, Postman) · Modelado DER/UML | Correcciones `A1`–`A9` en consultas/reportes/alertas; migración `2026_12_08_000001_create_mensajes_internos_table.php` y `ComunicacionesSeeder.php` (`backend PR #40`); evidencias QA PHPUnit/Pint/concurrencia/Postman (`backend PR #41`); actualización de **DER** (`30 tablas` de esquema + `1` `migrations` = `31` tablas físicas) y diagramas UML (`docs PR #20`). |
 | **Vilca Carpio Carlos Daniel** | Frontend Base (UI/UX, Catálogo y Almacén) · Documentación de Usuario y Prototipos | Base inicial de vistas y servicios de catálogo, movimientos y barra lateral (`frontend PR #12`); elaboración del instrumento de validación operativa y apoyo en capturas/documentación de usuario. |
 
 ---
@@ -158,4 +158,4 @@ Al cierre del Sprint 2 se dispone de un sistema web cliente-servidor **íntegram
 | `wdominic6/inventario-electronico-backend` | `PR #40`, `PR #41`, `PR #42`, `PR #43` (`672c53b`) | `Backend CI` **PASS** (`49066763016`) | `44 tests` (1 336 assertions) + `Pint 161 files` |
 | `wdominic6/inventario-electronico-frontend` | `PR #22` (`8063531`), `PR #23` (`06752a6`) | `Frontend CI` **PASS** (`49066768886`) | `Oxlint` + `ESLint` + `Vite build` (118 módulos) |
 | `wdominic6/inventario-electronico-infra` | `PR #7` (`ee6e290`) | `Infra CI` **PASS** (`47712724216`) | `compose.prod.yaml` + `nginx/prod.conf` (`nginx -t`) |
-| `wdominic6/inventario-electronico-docs` | `PR #19`, `PR #20`, `PR #21` (`0f8512e`) | — | DER v2 (31 tablas), 4 diagramas UML, backlog e informes |
+| `wdominic6/inventario-electronico-docs` | `PR #19`, `PR #20`, `PR #21` (`0f8512e`) | — | DER (30 tablas + `migrations` = 31 físicas), diagramas UML, backlog e informes |

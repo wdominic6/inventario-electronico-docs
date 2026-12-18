@@ -134,7 +134,7 @@ Las migraciones `2026_11_08_060706_create_transferencias_table.php` y `2026_11_0
 
 ## 4. Actualización del DER v2 (`docs#11` / `PR #9`) y Diagramas UML (`docs#12`)
 
-1. **DER v2 completo (31 tablas reales en MySQL 8.4 InnoDB):**
+1. **DER completo (30 tablas definidas por migraciones + 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4 InnoDB):**
    - Actualizar el diagrama del `PR #9` (actualmente desactualizado desde el 09/11) para reflejar las **30 tablas existentes** (incluyendo `codigo`, `costo_unitario`, `precio_unitario`, `stock_minimos`, `usuarios.id_sucursal`, `logs_auditoria`) más la nueva tabla **`mensajes_internos`** con sus 3 FKs (`usuarios`, `sucursales`, `productos`) y su relación autorreferencial (`id_mensaje_padre`).
 2. **Verificación visual en DBeaver:**
    - Conectarse desde DBeaver a `127.0.0.1:3307`, base de datos `proyecto_db`, usuario `equipo_user` (`allowPublicKeyRetrieval=true`, `useSSL=false`), desplegar **Tables** y abrir la pestaña **ER Diagram** para contrastar visualmente las 31 tablas y todas las llaves foráneas.

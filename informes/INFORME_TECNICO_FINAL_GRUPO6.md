@@ -150,9 +150,9 @@ El Product Backlog consolidado integró diecinueve historias de usuario prioriza
 
 ### 1.6. Modelado de requisitos
 
-El modelado de requisitos consolidó catorce casos de uso (`UC01`–`UC14`) que cubren la totalidad de funciones operativas y gerenciales entre los tres actores del sistema (**Administrador**, **Personal de Almacén** y **Personal de Ventas**), actualizados al cierre del Sprint 3 en [01_diagrama_casos_de_uso.md](../uml/01_diagrama_casos_de_uso.md).
+El modelado de requisitos consolidó los requisitos funcionales `RF01`–`RF08` y el Incremento de Comunicación Interna que cubren la totalidad de funciones operativas y gerenciales entre los tres actores del sistema (**Administrador**, **Personal de Almacén** y **Personal de Ventas**), modelados en [01_Casos_de_Uso.svg](../uml/Casos_de_Uso/01_Casos_de_Uso.svg).
 
-![Diagrama de Casos de Uso Final del Sistema](../uml/render/01_casos_de_uso.png)
+![Diagrama de Casos de Uso Final del Sistema (RF01–RF08 e Incremento)](../uml/Casos_de_Uso/01_Casos_de_Uso.png)
 
 #### Especificación detallada de los casos de uso más relevantes
 
@@ -178,15 +178,15 @@ Al concluir el proceso iterativo e incremental, el producto quedó organizado ba
 1. **Capa de Presentación (`app_frontend`):** aplicación de página única (*SPA*) desarrollada en **Vue.js 3.5** (`vue ^3.5.42`), **Pinia 4** (`^4.0.3`), **Vue Router 5** (`^5.3.1`) y **Vite 8** (`^8.2.2`), encargada de la interacción por roles, captura por escáner `F2`, generación vectorial SVG de etiquetas **Code 128B** (individual y en lote), renderizado SVG de la **Curva de Pareto ABC** y generación de vistas imprimibles en **PDF**.
 2. **Gateway HTTP y Proxy Inverso (`app_nginx` / `app_nginx_prod`):** servidor **Nginx Alpine** que en el entorno de desarrollo (`compose.yaml`, puerto `:8000`) enruta `/api/*` mediante FastCGI hacia PHP-FPM (`:9000`), y en el entorno de pruebas/producción (`compose.prod.yaml`, puerto `:8080`) sirve directamente el empaquetado estático optimizado `frontend/dist` y las rutas API bajo cabeceras de seguridad endurecidas (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` y supresión de `X-Powered-By`).
 3. **Núcleo de Servicios API REST (`app_backend`):** aplicación **Laravel 13** (`^13.17`) sobre **PHP 8.4-FPM**, autenticada mediante **Laravel Sanctum 4.0** (*Bearer Token*) y organizada mediante partición estricta entre `routes/api_transaccional.php` (autenticación, catálogo, sucursales, ubicaciones, proveedores, movimientos ACID, transferencias por estados, comunicaciones, usuarios y auditoría) y `routes/api_consultas.php` (buscador multi-sucursal, disponibilidad cruzada, alertas, Dashboard gerencial, rotación ABC, Kardex y exportaciones CSV UTF-8 BOM).
-4. **Capa de Persistencia (`app_db`):** servidor **MySQL 8.4 LTS** con motor transaccional **InnoDB**, que aloja la base productiva `proyecto_db` (**31 tablas**) y la base aislada `proyecto_db_testing` destinada exclusivamente a pruebas automatizadas **PHPUnit 12**.
+4. **Capa de Persistencia (`app_db`):** servidor **MySQL 8.4 LTS** con motor transaccional **InnoDB**, que aloja la base productiva `proyecto_db` (**30 tablas definidas por migraciones —modeladas en el DER— + 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4**) y la base aislada `proyecto_db_testing` destinada exclusivamente a pruebas automatizadas **PHPUnit 12**.
 
 ![Diagrama de Despliegue Multicontenedor Docker y Nginx](../uml/render/05_despliegue_docker.png)
 
 ### 2.2. Diseño de clases
 
-El diseño orientado a objetos del backend articula diecinueve entidades principales y servicios de dominio agrupados en seis paquetes funcionales ([02_diagrama_clases.md](../uml/02_diagrama_clases.md)), combinando modelos Eloquent, *FormRequests* de validación en español, *JsonResources* y servicios transaccionales y analíticos dedicados.
+El diseño orientado a objetos del backend articula los **16 modelos Eloquent reales y 3 servicios de dominio** agrupados en seis paquetes funcionales ([02_Diagrama_de_Clases.svg](../uml/Clases/02_Diagrama_de_Clases.svg)), combinando modelos Eloquent, *FormRequests* de validación en español, *JsonResources* y servicios transaccionales y analíticos dedicados.
 
-![Diagrama de Clases de Dominio Final (Backend Laravel 13)](../uml/render/02_clases_dominio.png)
+![Diagrama de Clases de Dominio y Servicios Final (Backend Laravel 13)](../uml/Clases/02_Diagrama_de_Clases.png)
 
 #### Correspondencia de paquetes, clases, relaciones y requisitos
 
@@ -201,25 +201,29 @@ El diseño orientado a objetos del backend articula diecinueve entidades princip
 
 ### 2.3. Diseño de interacción
 
-Para validar el comportamiento dinámico de las operaciones concurrentes, multi-etapa y de seguridad, se elaboraron tres diagramas de secuencia formales ([03_diagrama_secuencia_concurrencia.md](../uml/03_diagrama_secuencia_concurrencia.md)):
+Para validar el comportamiento dinámico de las operaciones concurrentes, transferencias multi-etapa, seguridad y alertas operativas, se elaboraron **cuatro diagramas de secuencia formales** en Visual Paradigm (`docs/uml/Secuencia/`):
 
-1. **Control de concurrencia pesimista en salidas simultáneas (`SELECT ... FOR UPDATE`):** muestra dos clientes o procesos paralelos solicitando `6` unidades cada uno sobre un saldo inicial de `10` unidades. InnoDB serializa la fila en `stocks`: el proceso A confirma la transacción dejando saldo `4` y registrando el asiento en `salidas_inventario`, `detalles_salida`, `movimientos_kardex` y `logs_auditoria`; al liberarse el bloqueo, el proceso B lee `4 < 6`, ejecuta *rollback* y recibe HTTP `409 Conflict`.
+1. **Traslado de inventario ACID con bloqueo pesimista (`SELECT ... FOR UPDATE`):** muestra el flujo entre Almacenista, `:MovimientoFormView`, `:MovementController`, `:StockTransactionService`, `:AuditService` y `:MySQL_InnoDB`. Tras bloquear la fila origen en `stocks` con `FOR UPDATE`, el bloque *alt* evalúa dos ramas: si `stock_origen >= cantidad` actualiza origen (−) y destino (+), registra el doble asiento en `movimientos_kardex`, ejecuta `COMMIT`, audita y responde HTTP `201 Created`; si el saldo es insuficiente ejecuta *rollback* y retorna HTTP `409 Conflict`.
 
-![Diagrama de Secuencia — Control de Concurrencia Pesimista FOR UPDATE](../uml/render/03a_secuencia_concurrencia.png)
+![Diagrama de Secuencia — Traslado de Inventario ACID con SELECT ... FOR UPDATE](../uml/Secuencia/03_02_Secuencia_Traslado_ACID_lockForUpdate.png)
 
-2. **Ciclo multi-etapa de transferencias entre sucursales (`H8`):** describe la secuencia completa entre Solicitante, Aprobador y Receptor a través de `TransferController` y `StockTransactionService`. La creación en estado `Pendiente` no altera `stocks`; el despacho descuenta la sede origen con `lockForUpdate()` (`Traslado Saliente`); y la recepción acredita las unidades recibidas en destino (`Traslado Entrante`), calculando mermas cuando exista diferencia.
+2. **Ciclo multi-etapa de transferencias entre sucursales (`H8`):** describe la secuencia completa entre Almacenista, `:TransferenciasEstadoView`, `:TransferController`, `:StockTransactionService` y `:MySQL_InnoDB`. La creación en estado `Pendiente` no altera `stocks`; dentro del bloque *alt*, el despacho descuenta la sede origen con `FOR UPDATE` (`En Transito`) y la recepción acredita en destino (`Recibida Completa | Parcial`), o bien se cancela sin alterar existencias.
 
-![Diagrama de Secuencia — Flujo de Transferencias con Estados (H8)](../uml/render/03b_secuencia_transferencias.png)
+![Diagrama de Secuencia — Flujo de Transferencias con Estados (H8)](../uml/Secuencia/03_03_Secuencia_Transferencias_Estados_H8.png)
 
-3. **Autenticación con Laravel Sanctum 4.0 y autorización RBAC:** detalla el intercambio de credenciales en `/api/auth/login`, la emisión del *Bearer Token*, el filtrado mediante `auth:sanctum` + `RoleMiddleware` (`401`/`403`) y la revocación del token al invocar `/api/auth/logout`.
+3. **Autenticación con Laravel Sanctum 4.0 y emisión de token Bearer:** detalla el intercambio de credenciales en `/api/auth/login` (`throttle:20,1`), la consulta en `:MySQL_InnoDB`, y el bloque *alt* que separa el acceso válido (emisión de *Bearer Token* en `:SanctumAuth`, auditoría en `:AuditService` y HTTP `200 OK`) de las respuestas `401 / 403 JSON Error`.
 
-![Diagrama de Secuencia — Autenticación Sanctum 4.0 y RBAC](../uml/render/03c_secuencia_autenticacion.png)
+![Diagrama de Secuencia — Autenticación y Emisión de Token Bearer (Sanctum 4.0)](../uml/Secuencia/03_01_Secuencia_Autenticacion_Sanctum.png)
+
+4. **Consulta y priorización de alertas de stock mínimo:** describe la interacción entre Usuario, `:AlertasStockView`, `:AlertController`, `:LowStockResource` y `:MySQL_InnoDB` al invocar `GET /api/alerts/low-stock`, filtrando sucursales activas (`sucursales.estado = 'activa'`), aplicando el bloque *opt* por `branch_id` y devolviendo la colección paginada priorizada (`critical | warning`).
+
+![Diagrama de Secuencia — Consulta y Priorización de Alertas de Stock Mínimo](../uml/Secuencia/03_04_Secuencia_Alertas_Stock_Minimo.png)
 
 ### 2.4. Diseño basado en componentes
 
-La arquitectura modular del sistema separa claramente los submódulos de la SPA Vue, el proxy inverso Nginx, los controladores y servicios del backend Laravel y las bases de datos MySQL ([04_diagrama_componentes.md](../uml/04_diagrama_componentes.md)), exponiendo interfaces explícitas provistas y requeridas.
+La arquitectura modular lógica del sistema (UML 2.5) separa claramente las tres capas de componentes (`Capa_Presentacion_SPA`, `Capa_Aplicacion_Backend` y `Capa_Persistencia`) interconectadas mediante cuatro interfaces explícitas *ball-and-socket* (`IAuthAPI`, `IInventarioAPI`, `IReportesAPI` e `IPersistenciaDatos`, ver [04_Diagrama_de_Componentes.svg](../uml/Componentes/04_Diagrama_de_Componentes.svg)).
 
-![Diagrama de Componentes Final — Arquitectura Cliente-Servidor](../uml/render/04_componentes.png)
+![Diagrama de Componentes Final — Arquitectura Lógica UML 2.5](../uml/Componentes/04_Diagrama_de_Componentes.png)
 
 | Componente | Responsabilidad Principal | Interfaz Provista / Requerida |
 | :--- | :--- | :--- |
@@ -245,13 +249,13 @@ En el diseño e implementación del software se aplicaron efectivamente seis pat
 
 ### 2.6. Diseño de datos
 
-El modelo relacional definitivo se documentó en el **DER v2** ([DER_v2_Logistica_Inventario.md](../uml/DER_v2_Logistica_Inventario.md), [DER_v2_Logistica_Inventario.dbml](../uml/DER_v2_Logistica_Inventario.dbml) y [DER_v2_Logistica_Inventario.pdf](../uml/DER_v2_Logistica_Inventario.pdf)), implementado en **MySQL 8.4 LTS (InnoDB)** con **31 tablas** (**28** tablas de dominio más **3** tablas técnicas de soporte del framework).
+El modelo relacional definitivo se documentó en el **DER** ([05_DER.svg](../uml/DER/05_DER.svg) y [05_DER.pdf](../uml/DER/05_DER.pdf)), implementado en **MySQL 8.4 LTS (InnoDB)** con **30 tablas definidas por migraciones (modeladas en el DER) + 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4** (28 tablas de dominio y pivote, 2 tablas de infraestructura con migración explícita —`sessions` y `personal_access_tokens`— y 1 tabla interna `migrations`).
 
-![Diagrama Entidad-Relación Final DER v2 (31 Tablas en MySQL 8.4 InnoDB)](../uml/render/DER_v2_Logistica_Inventario.png)
+![Diagrama Entidad-Relación Final — DER (30 Tablas de Esquema en MySQL 8.4 InnoDB)](../uml/DER/05_DER.png)
 
-#### Inventario consolidado de las 31 tablas e integridad física
+#### Inventario consolidado de las 30 tablas de esquema (+ 1 tabla interna `migrations` = 31 tablas físicas)
 
-| Dominio Funcional | Tablas Incluidas (`31` totales) | Restricciones e Integridad Clave Implementada |
+| Dominio Funcional | Tablas Incluidas (`30` en DER + `1` `migrations` = `31` físicas) | Restricciones e Integridad Clave Implementada |
 | :--- | :--- | :--- |
 | **Seguridad, RBAC y Auditoría (`7`)** | `roles`, `permisos`, `rol_permisos`, `usuarios`, `logs_auditoria`, `personal_access_tokens`, `sessions` | `usuarios.email` UNIQUE; FK `usuarios.id_sucursal` nullable (`ON DELETE SET NULL`); JSON `valores_anteriores`/`valores_nuevos` en `logs_auditoria`. |
 | **Infraestructura Física (`2`)** | `sucursales`, `ubicaciones` | `sucursales.codigo` y `ubicaciones.codigo` UNIQUE; FK compuesta hacia sucursal; protección `409 Conflict` en API ante borrado con stock. |
@@ -364,7 +368,7 @@ Los registros detallados constan en [INFORME_SPRINT_2_CONSTRUCCION_Y_VERIFICACIO
 - **a) Objetivo del Sprint:** ejecutar la validación operativa en campo con establecimientos reales del rubro en Puno, materializar las mejoras priorizadas a partir de dicha validación y de los antecedentes clave, y completar las evidencias QA, diagramas UML definitivos y entregables finales.
 - **b) Funcionalidades o historias de usuario desarrolladas:** `HU-16` (Modelo ABC valorizado global + Curva de Pareto SVG + Índice de Salud y desgloses en Dashboard), `HU-17` (Exportación real CSV UTF-8 BOM y PDF imprimible), `HU-18` (Modo Escáner USB/HID `F2` e impresión de etiquetas Code 128 en lote) y `HU-19` (Directorio referencial de proveedores y atajo `Coordinar`).
 - **c) Análisis de las funcionalidades del Sprint:** la tabulación de las dos entrevistas ([VALIDACION_CAMPO_Y_ANTECEDENTES_SPRINT3.md](./VALIDACION_CAMPO_Y_ANTECEDENTES_SPRINT3.md)) reveló consenso del **100 %** en exportar reportes hacia Excel/CSV y PDF (`P7`), uso de código de barras en el `100 %` de los más de `1 000 SKUs` de la tienda *Universal* (`P6`) demandando escáner e impresión en lote, necesidad de coordinar proveedores desde un directorio simple (`P9`) y oportunidad prioritaria (`V5 = 4.00`) de corregir el modelo ABC para clasificar por **valor monetario movilizado (`cantidad × costo_unitario`) sobre todo el universo filtrado** según Lima Camizan (2024).
-- **d) Decisiones y ajustes de diseño del Sprint:** se preservó intacto el `DER v2` de **31 tablas** (cero migraciones nuevas) exponiendo la tabla `proveedores` mediante `SupplierController` (`/api/suppliers`, con baja lógica si registra entradas históricas) y aceptando `supplier_id` opcional en entradas; se creó `ReportAnalyticsService` para unificar la clasificación ABC global en servidor y KPIs de salud (`stock_health_rate`, `value_by_branch`, `value_by_category`); se creó `ReportExportController` entregando CSV UTF-8 BOM (`\xEF\xBB\xBF`) con saneamiento anti-inyección de fórmulas; y se construyeron `CurvaParetoAbc.vue`, `EtiquetasLoteModal.vue` y `utils/exportacion.js` en frontend sin añadir dependencias npm externas.
+- **d) Decisiones y ajustes de diseño del Sprint:** se preservó intacto el DER de **30 tablas definidas por migraciones** (+ 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4, cero migraciones nuevas) exponiendo la tabla `proveedores` mediante `SupplierController` (`/api/suppliers`, con baja lógica si registra entradas históricas) y aceptando `supplier_id` opcional en entradas; se creó `ReportAnalyticsService` para unificar la clasificación ABC global en servidor y KPIs de salud (`stock_health_rate`, `value_by_branch`, `value_by_category`); se creó `ReportExportController` entregando CSV UTF-8 BOM (`\xEF\xBB\xBF`) con saneamiento anti-inyección de fórmulas; y se construyeron `CurvaParetoAbc.vue`, `EtiquetasLoteModal.vue` y `utils/exportacion.js` en frontend sin añadir dependencias npm externas.
 - **e) Implementación realizada:** William desarrolló `backend PR #44` (`f9cee3d`), `frontend PR #24` (`25c6492`), la ampliación de la colección Postman a 79 solicitudes y regeneración de evidencias QA (`backend PR #45`, `124e2de`), la actualización de diagramas UML y renders PNG/SVG (`docs/uml/`), las 13 capturas del sistema en producción local (`docs/prototipos/`), el Manual de Usuario, el Guion de Exposición y el presente Informe Técnico Final consolidando la labor previa de Anthony y Carlos.
 - **f) Pruebas realizadas:** `Sprint3EnhancementsFeatureTest` (4 pruebas integradas), alcanzando **48 pruebas aprobadas (2 133 aserciones)** en `Backend CI` (`run 49699932197`); `Laravel Pint` PASS sobre **168 archivos**; `Frontend CI` (`run 49162266949`) con `Oxlint` (`0` warnings/errors), `ESLint` (`0` errores) y `vite build` (**126 módulos**); y **Postman/Newman** con **79 / 79 solicitudes funcionales aprobadas** (promedio `745 ms`).
 - **g) Incremento funcional obtenido:** sistema web completo y validado, con analítica gerencial ABC valorizada y Curva de Pareto SVG, exportación multi-formato segura, soporte para lectores de códigos de barras (`F2`) y etiquetado masivo, coordinación contextual entre roles y documentación académica integral.
@@ -481,7 +485,7 @@ A partir de las respuestas abiertas (`P6`–`P9`) y del contraste directo con lo
 | Objetivo Específico | Requisito(s) | HU | Sprint | Funcionalidad / Módulo Implementado | Prueba(s) | Resultado |
 | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
 | **OE1.** Levantar y especificar necesidades operativas mediante HU, UML y validación de campo. | `RF01`–`RF08`, `RNF01`–`RNF05` | `HU-01`–`HU-19` | 1–3 | Especificación de requisitos, Product Backlog, 14 casos de uso, entrevistas `n=2` y reglas de negocio. | Revisión cruzada + validación campo + `P01`–`P19` | **Cumplido (100 %)** |
-| **OE2.** Formular arquitectura web API REST y DER modular escalable. | `RNF05`, `RNF02`, `RF06` | `HU-03`, `HU-12` | 1–3 | Arquitectura Laravel 13 + Vue 3.5 + Docker/Nginx y **DER v2** normalizado de **31 tablas** en MySQL 8.4 InnoDB. | `P03`, `P11`, `P12` | **Cumplido (100 %)** |
+| **OE2.** Formular arquitectura web API REST y DER modular escalable. | `RNF05`, `RNF02`, `RF06` | `HU-03`, `HU-12` | 1–3 | Arquitectura Laravel 13 + Vue 3.5 + Docker/Nginx y **DER** normalizado de **30 tablas definidas por migraciones** (+ 1 tabla interna `migrations` = 31 tablas físicas en MySQL 8.4 InnoDB). | `P03`, `P11`, `P12` | **Cumplido (100 %)** |
 | **OE3.** Codificar e integrar catálogo técnico, motor ACID, consultas, analítica y comunicación. | `RF01`–`RF08`, Inc. | `HU-01`–`HU-19` | 1–3 | Sanctum/RBAC, catálogo Code 128B individual/lote, proveedores, movimientos `FOR UPDATE`, transferencias `H8`, buscador/escáner, Dashboard/ABC Pareto, exportación CSV/PDF y Comunicación Interna. | `P01`–`P06`, `P08`–`P10`, `P13`–`P19` | **Cumplido (100 %)** |
 | **OE4.** Ejecutar pruebas técnicas (endpoints y concurrencia) y validación operativa. | `RNF01`–`RNF04` | `HU-01`–`HU-19` | 2–3 | PHPUnit 12 (**48 pruebas, 2 133 aserciones**), `FOR UPDATE` paralelo, Pint (**168 archivos**), Newman (**79 requests**), Oxlint/ESLint/Vite (**126 módulos**) e Infra CI. | `P01`–`P19` | **Cumplido (100 %)** |
 
