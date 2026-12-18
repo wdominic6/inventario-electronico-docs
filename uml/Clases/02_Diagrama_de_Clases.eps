@@ -1,0 +1,5412 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (Apache XML Graphics Commons: EPS Generator for Java2D)
+%%CreationDate: 2026-12-17T19:53:10
+%%Pages: (atend)
+%%BoundingBox: 0 0 1782 2174
+%%LanguageLevel: 3
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset (Apache XML Graphics Std ProcSet) 1.2 0
+%%Version: 1.2 0
+%%Copyright: (Copyright 2001-2003,2010 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+%%Title: (Basic set of procedures used by the XML Graphics project \(Batik and FOP\))
+/bd{bind def}bind def
+/ld{load def}bd
+/GR/grestore ld
+/GS/gsave ld
+/RM/rmoveto ld
+/C/curveto ld
+/t/show ld
+/L/lineto ld
+/ML/setmiterlimit ld
+/CT/concat ld
+/f/fill ld
+/N/newpath ld
+/S/stroke ld
+/CC/setcmykcolor ld
+/A/ashow ld
+/cp/closepath ld
+/RC/setrgbcolor ld
+/LJ/setlinejoin ld
+/GC/setgray ld
+/LW/setlinewidth ld
+/M/moveto ld
+/re {4 2 roll M
+1 index 0 rlineto
+0 exch rlineto
+neg 0 rlineto
+cp } bd
+/_ctm matrix def
+/_tm matrix def
+/BT { _ctm currentmatrix pop matrix _tm copy pop 0 0 moveto } bd
+/ET { _ctm setmatrix } bd
+/iTm { _ctm setmatrix _tm concat } bd
+/Tm { _tm astore pop iTm 0 0 moveto } bd
+/ux 0.0 def
+/uy 0.0 def
+/F {
+  /Tp exch def
+  /Tf exch def
+  Tf findfont Tp scalefont setfont
+  /cf Tf def  /cs Tp def
+} bd
+/ULS {currentpoint /uy exch def /ux exch def} bd
+/ULE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add moveto  Tcx uy To add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/OLE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs add moveto Tcx uy To add cs add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/SOE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs 10 mul 26 idiv add moveto Tcx uy To add cs 10 mul 26 idiv add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/QT {
+/Y22 exch store
+/X22 exch store
+/Y21 exch store
+/X21 exch store
+currentpoint
+/Y21 load 2 mul add 3 div exch
+/X21 load 2 mul add 3 div exch
+/X21 load 2 mul /X22 load add 3 div
+/Y21 load 2 mul /Y22 load add 3 div
+/X22 load /Y22 load curveto
+} bd
+/SSPD {
+dup length /d exch dict def
+{
+/v exch def
+/k exch def
+currentpagedevice k known {
+/cpdv currentpagedevice k get def
+v cpdv ne {
+/upd false def
+/nullv v type /nulltype eq def
+/nullcpdv cpdv type /nulltype eq def
+nullv nullcpdv or
+{
+/upd true def
+} {
+/sametype v type cpdv type eq def
+sametype {
+v type /arraytype eq {
+/vlen v length def
+/cpdvlen cpdv length def
+vlen cpdvlen eq {
+0 1 vlen 1 sub {
+/i exch def
+/obj v i get def
+/cpdobj cpdv i get def
+obj cpdobj ne {
+/upd true def
+exit
+} if
+} for
+} {
+/upd true def
+} ifelse
+} {
+v type /dicttype eq {
+v {
+/dv exch def
+/dk exch def
+/cpddv cpdv dk get def
+dv cpddv ne {
+/upd true def
+exit
+} if
+} forall
+} {
+/upd true def
+} ifelse
+} ifelse
+} if
+} ifelse
+upd true eq {
+d k v put
+} if
+} if
+} if
+} forall
+d length 0 gt {
+d setpagedevice
+} if
+} bd
+/RE { % /NewFontName [NewEncodingArray] /FontName RE -
+  findfont dup length dict begin
+  {
+    1 index /FID ne
+    {def} {pop pop} ifelse
+  } forall
+  /Encoding exch def
+  /FontName 1 index def
+  currentdict definefont pop
+  end
+} bind def
+%%EndResource
+%%BeginResource: procset (Apache XML Graphics EPS ProcSet) 1.0 0
+%%Version: 1.0 0
+%%Copyright: (Copyright 2002-2003 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+%%Title: (EPS procedures used by the Apache XML Graphics project \(Batik and FOP\))
+/BeginEPSF { %def
+/b4_Inc_state save def         % Save state for cleanup
+/dict_count countdictstack def % Count objects on dict stack
+/op_count count 1 sub def      % Count objects on operand stack
+userdict begin                 % Push userdict on dict stack
+/showpage { } def              % Redefine showpage, { } = null proc
+0 setgray 0 setlinecap         % Prepare graphics state
+1 setlinewidth 0 setlinejoin
+10 setmiterlimit [ ] 0 setdash newpath
+/languagelevel where           % If level not equal to 1 then
+{pop languagelevel             % set strokeadjust and
+1 ne                           % overprint to their defaults.
+{false setstrokeadjust false setoverprint
+} if
+} if
+} bd
+/EndEPSF { %def
+count op_count sub {pop} repeat            % Clean up stacks
+countdictstack dict_count sub {end} repeat
+b4_Inc_state restore
+} bd
+%%EndResource
+%FOPBeginFontDict
+%%IncludeResource: font Courier-Oblique
+%%IncludeResource: font Courier-BoldOblique
+%%IncludeResource: font Courier-Bold
+%%IncludeResource: font ZapfDingbats
+%%IncludeResource: font Symbol
+%%IncludeResource: font Helvetica
+%%IncludeResource: font Helvetica-Oblique
+%%IncludeResource: font Helvetica-Bold
+%%IncludeResource: font Helvetica-BoldOblique
+%%IncludeResource: font Times-Roman
+%%IncludeResource: font Times-Italic
+%%IncludeResource: font Times-Bold
+%%IncludeResource: font Times-BoldItalic
+%%IncludeResource: font Courier
+%FOPEndFontDict
+%%BeginResource: encoding WinAnsiEncoding
+/WinAnsiEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle
+/parenleft /parenright /asterisk /plus /comma
+/hyphen /period /slash /zero /one
+/two /three /four /five /six
+/seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at
+/A /B /C /D /E
+/F /G /H /I /J
+/K /L /M /N /O
+/P /Q /R /S /T
+/U /V /W /X /Y
+/Z /bracketleft /backslash /bracketright /asciicircum
+/underscore /quoteleft /a /b /c
+/d /e /f /g /h
+/i /j /k /l /m
+/n /o /p /q /r
+/s /t /u /v /w
+/x /y /z /braceleft /bar
+/braceright /asciitilde /bullet /Euro /bullet
+/quotesinglbase /florin /quotedblbase /ellipsis /dagger
+/daggerdbl /circumflex /perthousand /Scaron /guilsinglleft
+/OE /bullet /Zcaron /bullet /bullet
+/quoteleft /quoteright /quotedblleft /quotedblright /bullet
+/endash /emdash /asciitilde /trademark /scaron
+/guilsinglright /oe /bullet /zcaron /Ydieresis
+/space /exclamdown /cent /sterling /currency
+/yen /brokenbar /section /dieresis /copyright
+/ordfeminine /guillemotleft /logicalnot /sfthyphen /registered
+/macron /degree /plusminus /twosuperior /threesuperior
+/acute /mu /paragraph /middot /cedilla
+/onesuperior /ordmasculine /guillemotright /onequarter /onehalf
+/threequarters /questiondown /Agrave /Aacute /Acircumflex
+/Atilde /Adieresis /Aring /AE /Ccedilla
+/Egrave /Eacute /Ecircumflex /Edieresis /Igrave
+/Iacute /Icircumflex /Idieresis /Eth /Ntilde
+/Ograve /Oacute /Ocircumflex /Otilde /Odieresis
+/multiply /Oslash /Ugrave /Uacute /Ucircumflex
+/Udieresis /Yacute /Thorn /germandbls /agrave
+/aacute /acircumflex /atilde /adieresis /aring
+/ae /ccedilla /egrave /eacute /ecircumflex
+/edieresis /igrave /iacute /icircumflex /idieresis
+/eth /ntilde /ograve /oacute /ocircumflex
+/otilde /odieresis /divide /oslash /ugrave
+/uacute /ucircumflex /udieresis /yacute /thorn
+/ydieresis
+] def
+%%EndResource
+%FOPBeginFontReencode
+/Courier-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Oblique exch definefont pop
+/Courier-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-BoldOblique exch definefont pop
+/Courier-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Bold exch definefont pop
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica exch definefont pop
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Oblique exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Bold exch definefont pop
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-BoldOblique exch definefont pop
+/Times-Roman findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Roman exch definefont pop
+/Times-Italic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Italic exch definefont pop
+/Times-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Bold exch definefont pop
+/Times-BoldItalic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-BoldItalic exch definefont pop
+/Courier findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier exch definefont pop
+%FOPEndFontReencode
+%%EndProlog
+%%Page: 1 1
+%%PageBoundingBox: 0 0 1782 2174
+%%BeginPageSetup
+[0.75 0 0 -0.75017 0 2174] CT
+%%EndPageSetup
+GS
+1 GC
+N
+0 0 2376 2898 re
+f
+GR
+GS
+[1 0 0 1 1232 2452] CT
+0.478 0.812 0.961 RC
+N
+0 0 227 20 re
+f
+GR
+GS
+[1 0 0 1 1232 2452] CT
+0.478 0.812 0.961 RC
+N
+0 20 1139 421 re
+f
+GR
+GS
+[1 0 0 1 1232 2452] CT
+1 LJ
+N
+0 20 M
+1139 20 L
+1139 441 L
+0 441 L
+0 0 L
+227 0 L
+227 20 L
+S
+GR
+GS
+[1 0 0 1 1232 2472] CT
+newpath
+0 0 M
+0 422 L
+1140 422 L
+1140 0 L
+cp
+clip
+BT
+1 0 0 -1 544 12 Tm
+/Helvetica 11 F
+(Seguridad)
+[7.33698 6.11603 6.11597 6.11603 3.66302 2.44196 6.11603 6.11597
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 1442 1830] CT
+0.478 0.812 0.961 RC
+N
+0 0 149 20 re
+f
+GR
+GS
+[1 0 0 1 1442 1830] CT
+0.478 0.812 0.961 RC
+N
+0 20 749 413 re
+f
+GR
+GS
+[1 0 0 1 1442 1830] CT
+1 LJ
+N
+0 20 M
+749 20 L
+749 433 L
+0 433 L
+0 0 L
+149 0 L
+149 20 L
+S
+GR
+GS
+[1 0 0 1 1442 1850] CT
+newpath
+0 0 M
+0 414 L
+750 414 L
+750 0 L
+cp
+clip
+BT
+1 0 0 -1 339 12 Tm
+/Helvetica 11 F
+(Infraestructura)
+[3.05801 6.116 3.05798 3.66299 6.116 6.11603 5.5 3.05798
+3.66299 6.116 5.5 3.05801 6.116 3.66299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 692 632] CT
+0.478 0.812 0.961 RC
+N
+0 0 143 20 re
+f
+GR
+GS
+[1 0 0 1 692 632] CT
+0.478 0.812 0.961 RC
+N
+0 20 719 741 re
+f
+GR
+GS
+[1 0 0 1 692 632] CT
+1 LJ
+N
+0 20 M
+719 20 L
+719 761 L
+0 761 L
+0 0 L
+143 0 L
+143 20 L
+S
+GR
+GS
+[1 0 0 1 692 652] CT
+newpath
+0 0 M
+0 742 L
+720 742 L
+720 0 L
+cp
+clip
+BT
+1 0 0 -1 337 12 Tm
+/Helvetica 11 F
+(Catalogo)
+[7.94199 6.11603 3.05798 6.116 2.44202 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1442 664] CT
+0.478 0.812 0.961 RC
+N
+0 0 101 20 re
+f
+GR
+GS
+[1 0 0 1 1442 664] CT
+0.478 0.812 0.961 RC
+N
+0 20 509 889 re
+f
+GR
+GS
+[1 0 0 1 1442 664] CT
+1 LJ
+N
+0 20 M
+509 20 L
+509 909 L
+0 909 L
+0 0 L
+101 0 L
+101 20 L
+S
+GR
+GS
+[1 0 0 1 1442 684] CT
+newpath
+0 0 M
+0 890 L
+510 890 L
+510 0 L
+cp
+clip
+BT
+1 0 0 -1 230 12 Tm
+/Helvetica 11 F
+(Inventario)
+[3.058 6.116 5.5 6.11601 6.116 3.05798 6.11603 3.66299
+2.44199 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2 1937] CT
+0.478 0.812 0.961 RC
+N
+0 0 59 20 re
+f
+GR
+GS
+[1 0 0 1 2 1937] CT
+0.478 0.812 0.961 RC
+N
+0 20 299 335 re
+f
+GR
+GS
+[1 0 0 1 2 1937] CT
+1 LJ
+N
+0 20 M
+299 20 L
+299 355 L
+0 355 L
+0 0 L
+59 0 L
+59 20 L
+S
+GR
+GS
+[1 0 0 1 2 1957] CT
+newpath
+0 0 M
+0 336 L
+300 336 L
+300 0 L
+cp
+clip
+BT
+1 0 0 -1 108 12 Tm
+/Helvetica 11 F
+(Comunicaciones)
+[7.942 6.116 9.16301 6.116 6.116 2.442 5.5 6.116
+5.5 2.442 6.116 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 212 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 173 20 re
+f
+GR
+GS
+[1 0 0 1 212 2] CT
+0.478 0.812 0.961 RC
+N
+0 20 869 411 re
+f
+GR
+GS
+[1 0 0 1 212 2] CT
+1 LJ
+N
+0 20 M
+869 20 L
+869 431 L
+0 431 L
+0 0 L
+173 0 L
+173 20 L
+S
+GR
+GS
+[1 0 0 1 212 22] CT
+newpath
+0 0 M
+0 412 L
+870 412 L
+870 0 L
+cp
+clip
+BT
+1 0 0 -1 413 12 Tm
+/Helvetica 11 F
+(Services)
+[7.33701 6.116 3.66299 5.5 2.44202 5.5 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2723] CT
+0.478 0.812 0.961 RC
+N
+0 0 154 102 re
+f
+GR
+GS
+[1 0 0 1 1515 2723] CT
+1 LJ
+N
+0 0 154 102 re
+S
+GR
+GS
+[1 0 0 1 1515 2723] CT
+N
+-7 -7 M
+-7 113 L
+165 113 L
+165 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+154 15 L
+S
+GR
+GS
+[1 0 0 1 1515 2738] CT
+newpath
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_rol : bigint)
+[3.663 2.442 6.116 6.116 3.663 6.116 2.442 3.058
+3.058 3.058 6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2738] CT
+newpath
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre_rol : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 6.116
+3.663 6.116 2.442 3.058 3.058 3.058 5.5 3.058
+3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2738] CT
+newpath
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-descripcion : string)
+[3.663 6.116 6.116 5.5 5.5 3.663 2.442 6.116
+5.5 2.442 6.116 6.116 3.058 3.058 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2738] CT
+N
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+154 49 L
+S
+GR
+GS
+[1 0 0 1 1515 2738] CT
+newpath
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+usuarios\(\) : HasMany)
+[6.424 6.116 5.5 6.116 6.116 3.663 2.442 6.116
+5.5 3.663 3.663 3.058 3.058 3.058 7.942 6.116
+5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2738] CT
+newpath
+0 0 M
+0 87 L
+154 87 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 2 78 Tm
+/Helvetica 11 F
+(+permisos\(\) : BelongsToMany)
+[6.424 6.116 6.116 3.663 9.163 2.442 5.5 6.116
+5.5 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 6.116 9.163
+6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1515 2723] CT
+newpath
+0 0 M
+0 15 L
+154 15 L
+154 0 L
+cp
+clip
+BT
+1 0 0 -1 68 12 Tm
+/Helvetica-Bold 11 F
+(Rol)
+[7.942 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1315 2730] CT
+0.478 0.812 0.961 RC
+N
+0 0 133 87 re
+f
+GR
+GS
+[1 0 0 1 1315 2730] CT
+1 LJ
+N
+0 0 133 87 re
+S
+GR
+GS
+[1 0 0 1 1315 2730] CT
+N
+-7 -7 M
+-7 98 L
+144 98 L
+144 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+133 15 L
+S
+GR
+GS
+[1 0 0 1 1315 2745] CT
+newpath
+0 0 M
+0 72 L
+133 72 L
+133 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_permiso : bigint)
+[3.663 2.442 6.116 6.116 6.116 6.116 3.663 9.163
+2.442 5.5 6.116 3.058 3.05799 3.05801 6.116 2.442
+6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1315 2745] CT
+newpath
+0 0 M
+0 72 L
+133 72 L
+133 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre_permiso : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 6.116
+6.116 6.116 3.663 9.163 2.442 5.5 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1315 2745] CT
+newpath
+0 0 M
+0 72 L
+133 72 L
+133 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-descripcion : string)
+[3.663 6.116 6.116 5.5 5.5 3.663 2.442 6.116
+5.5 2.442 6.116 6.116 3.058 3.058 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1315 2745] CT
+N
+0 0 M
+0 72 L
+133 72 L
+133 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+133 49 L
+S
+GR
+GS
+[1 0 0 1 1315 2745] CT
+newpath
+0 0 M
+0 72 L
+133 72 L
+133 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+roles\(\) : BelongsToMany)
+[6.424 3.663 6.116 2.442 6.116 5.5 3.663 3.663
+3.058 3.058 3.058 7.337 6.116 2.442 6.116 6.116
+6.116 5.5 6.721 6.116 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1315 2730] CT
+newpath
+0 0 M
+0 15 L
+133 15 L
+133 0 L
+cp
+clip
+BT
+1 0 0 -1 44 12 Tm
+/Helvetica-Bold 11 F
+(Permiso)
+[7.337 6.116 4.279 9.779 3.058 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2513] CT
+0.478 0.812 0.961 RC
+N
+0 0 123 162 re
+f
+GR
+GS
+[1 0 0 1 1530 2513] CT
+1 LJ
+N
+0 0 123 162 re
+S
+GR
+GS
+[1 0 0 1 1530 2513] CT
+N
+-7 -7 M
+-7 173 L
+134 173 L
+134 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+123 15 L
+S
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_usuario : bigint)
+[3.663 2.442 6.116 6.116 6.116 5.5 6.116 6.116
+3.663 2.442 6.116 3.058 3.058 3.05799 6.116 2.442
+6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-id_rol : bigint)
+[3.663 2.442 6.116 6.116 3.663 6.116 2.442 3.058
+3.058 3.058 6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-id_sucursal : bigint)
+[3.663 2.442 6.116 6.116 5.5 6.116 5.5 6.116
+3.663 5.5 6.116 2.442 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-nombre : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-email : string)
+[3.663 6.116 9.163 6.116 2.442 2.442 3.058 3.058
+3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 89 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+N
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+2 LJ
+N
+0 94 M
+123 94 L
+S
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+rol\(\) : BelongsTo)
+[6.424 3.663 6.116 2.442 3.663 3.663 3.058 3.058
+3.058 7.337 6.116 2.442 6.116 6.116 6.116 5.5
+6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 123 Tm
+/Helvetica 11 F
+(+sucursal\(\) : BelongsTo)
+[6.424 5.5 6.116 5.5 6.116 3.663 5.5 6.116
+2.442 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2528] CT
+newpath
+0 0 M
+0 147 L
+123 147 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 138 Tm
+/Helvetica 11 F
+(+isActive\(\) : bool)
+[6.424 2.442 5.5 7.337 5.5 3.058 2.442 5.5
+6.116 3.663 3.663 3.058 3.058 3.058 6.116 6.116
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1530 2513] CT
+newpath
+0 0 M
+0 15 L
+123 15 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 41 12 Tm
+/Helvetica-Bold 11 F
+(Usuario)
+[7.942 6.116 6.721 6.116 4.27899 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2528] CT
+0.478 0.812 0.961 RC
+N
+0 0 131 132 re
+f
+GR
+GS
+[1 0 0 1 2156 2528] CT
+1 LJ
+N
+0 0 131 132 re
+S
+GR
+GS
+[1 0 0 1 2156 2528] CT
+N
+-7 -7 M
+-7 143 L
+142 143 L
+142 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+131 15 L
+S
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_log : bigint)
+[3.663 2.442 6.116 6.116 2.442 6.116 6.116 3.058
+3.058 3.058 6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-id_usuario : bigint)
+[3.663 2.442 6.116 6.116 6.116 5.5 6.116 6.116
+3.663 2.442 6.116 3.058 3.058 3.05799 6.116 2.442
+6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-accion : string)
+[3.663 6.116 5.5 5.5 2.442 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-tabla_afectada : string)
+[3.663 3.058 6.116 6.116 2.442 6.116 6.116 6.116
+3.058 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-valores_anteriores : json)
+[3.663 5.5 6.116 2.442 6.116 3.663 6.116 5.5
+6.116 6.116 6.116 3.058 6.116 3.663 2.442 6.116
+3.663 6.116 5.5 3.058 3.058 3.058 2.442 5.5
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 89 Tm
+/Helvetica 11 F
+(-valores_nuevos : json)
+[3.663 5.5 6.116 2.442 6.116 3.663 6.116 5.5
+6.116 6.116 6.116 6.116 5.5 6.116 5.5 3.058
+3.058 3.058 2.442 5.5 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2543] CT
+N
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+2 LJ
+N
+0 94 M
+131 94 L
+S
+GR
+GS
+[1 0 0 1 2156 2543] CT
+newpath
+0 0 M
+0 117 L
+131 117 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+usuario\(\) : BelongsTo)
+[6.424 6.116 5.5 6.116 6.116 3.663 2.442 6.116
+3.663 3.663 3.058 3.058 3.058 7.337 6.116 2.442
+6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2156 2528] CT
+newpath
+0 0 M
+0 15 L
+131 15 L
+131 0 L
+cp
+clip
+BT
+1 0 0 -1 40 12 Tm
+/Helvetica-Bold 11 F
+(AuditLog)
+[7.942 6.721 6.721 3.058 3.663 6.721 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2085] CT
+0.478 0.812 0.961 RC
+N
+0 0 134 117 re
+f
+GR
+GS
+[1 0 0 1 1525 2085] CT
+1 LJ
+N
+0 0 134 117 re
+S
+GR
+GS
+[1 0 0 1 1525 2085] CT
+N
+-7 -7 M
+-7 128 L
+145 128 L
+145 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+134 15 L
+S
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_sucursal : bigint)
+[3.663 2.442 6.116 6.116 5.5 6.116 5.5 6.116
+3.663 5.5 6.116 2.442 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-codigo : string)
+[3.663 5.5 6.116 6.116 2.442 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-nombre_sucursal : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 6.116
+5.5 6.116 5.5 6.116 3.663 5.5 6.116 2.442
+3.058 3.058 3.058 5.5 3.058 3.663 2.442 6.116
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2100] CT
+N
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+2 LJ
+N
+0 64 M
+134 64 L
+S
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 78 Tm
+/Helvetica 11 F
+(+ubicaciones\(\) : HasMany)
+[6.424 6.116 6.116 2.442 5.5 6.116 5.5 2.442
+6.116 6.116 6.116 5.5 3.663 3.663 3.058 3.058
+3.058 7.942 6.116 5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2100] CT
+newpath
+0 0 M
+0 102 L
+134 102 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 2 93 Tm
+/Helvetica 11 F
+(+stocks\(\) : HasMany)
+[6.424 5.5 3.058 6.116 5.5 5.5 5.5 3.663
+3.663 3.058 3.058 3.058 7.942 6.116 5.5 9.163
+6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1525 2085] CT
+newpath
+0 0 M
+0 15 L
+134 15 L
+134 0 L
+cp
+clip
+BT
+1 0 0 -1 43 12 Tm
+/Helvetica-Bold 11 F
+(Sucursal)
+[7.337 6.721 6.116 6.721 4.27899 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1920] CT
+0.478 0.812 0.961 RC
+N
+0 0 123 147 re
+f
+GR
+GS
+[1 0 0 1 1740 1920] CT
+1 LJ
+N
+0 0 123 147 re
+S
+GR
+GS
+[1 0 0 1 1740 1920] CT
+N
+-7 -7 M
+-7 158 L
+134 158 L
+134 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+123 15 L
+S
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_ubicacion : bigint)
+[3.663 2.442 6.116 6.116 6.116 6.116 2.442 5.5
+6.116 5.5 2.442 6.116 6.116 3.058 3.058 3.058
+6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-id_sucursal : bigint)
+[3.663 2.442 6.116 6.116 5.5 6.116 5.5 6.116
+3.663 5.5 6.116 2.442 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-codigo : string)
+[3.663 5.5 6.116 6.116 2.442 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-estante : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 3.058 6.116
+3.058 3.058 3.058 5.5 3.058 3.663 2.442 6.116
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-nivel : string)
+[3.663 6.116 2.442 5.5 6.116 2.442 3.058 3.058
+3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 89 Tm
+/Helvetica 11 F
+(-casillero : string)
+[3.663 5.5 6.116 5.5 2.442 2.442 2.442 6.116
+3.663 6.116 3.058 3.058 3.058 5.5 3.058 3.663
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+N
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+2 LJ
+N
+0 94 M
+123 94 L
+S
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+sucursal\(\) : BelongsTo)
+[6.424 5.5 6.116 5.5 6.116 3.663 5.5 6.116
+2.442 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1935] CT
+newpath
+0 0 M
+0 132 L
+123 132 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 2 123 Tm
+/Helvetica 11 F
+(+stocks\(\) : HasMany)
+[6.424 5.5 3.058 6.116 5.5 5.5 5.5 3.663
+3.663 3.058 3.058 3.058 7.942 6.116 5.5 9.163
+6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1740 1920] CT
+newpath
+0 0 M
+0 15 L
+123 15 L
+123 0 L
+cp
+clip
+BT
+1 0 0 -1 35 12 Tm
+/Helvetica-Bold 11 F
+(Ubicacion)
+[7.942 6.721 3.058 6.116 6.116 6.116 3.058 6.72101
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 2017 2102] CT
+0.478 0.812 0.961 RC
+N
+0 0 110 83 re
+f
+GR
+GS
+[1 0 0 1 2017 2102] CT
+1 LJ
+N
+0 0 110 83 re
+S
+GR
+GS
+[1 0 0 1 2017 2102] CT
+N
+-7 -7 M
+-7 94 L
+121 94 L
+121 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+110 15 L
+S
+GR
+GS
+[1 0 0 1 2017 2117] CT
+newpath
+0 0 M
+0 68 L
+110 68 L
+110 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_proveedor : bigint)
+[3.663 2.442 6.116 6.116 6.116 3.663 6.116 5.5
+6.116 6.116 6.116 6.116 3.663 3.058 3.058 3.058
+6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2017 2117] CT
+newpath
+0 0 M
+0 68 L
+110 68 L
+110 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-razon_social : string)
+[3.663 3.663 6.116 5.5 6.116 6.116 6.116 5.5
+6.116 5.5 2.442 6.116 2.442 3.058 3.058 3.058
+5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2017 2117] CT
+newpath
+0 0 M
+0 68 L
+110 68 L
+110 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-ruc : string)
+[3.663 3.663 6.116 5.5 3.058 3.058 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2017 2117] CT
+newpath
+0 0 M
+0 68 L
+110 68 L
+110 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2017 2102] CT
+newpath
+0 0 M
+0 15 L
+110 15 L
+110 0 L
+cp
+clip
+BT
+1 0 0 -1 27 12 Tm
+/Helvetica-Bold 11 F
+(Proveedor)
+[7.337 4.279 6.721 6.116 6.116 6.116 6.721 6.72099
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 923] CT
+0.478 0.812 0.961 RC
+N
+0 0 152 102 re
+f
+GR
+GS
+[1 0 0 1 1186 923] CT
+1 LJ
+N
+0 0 152 102 re
+S
+GR
+GS
+[1 0 0 1 1186 923] CT
+N
+-7 -7 M
+-7 113 L
+163 113 L
+163 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+152 15 L
+S
+GR
+GS
+[1 0 0 1 1186 938] CT
+newpath
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_categoria : bigint)
+[3.663 2.442 6.116 6.116 5.5 6.116 3.058 6.116
+6.116 6.116 3.663 2.442 6.116 3.05801 3.058 3.058
+6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 938] CT
+newpath
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre_categoria : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 6.116
+5.5 6.116 3.058 6.116 6.116 6.116 3.663 2.442
+6.116 3.058 3.058 3.058 5.5 3.058 3.663 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 938] CT
+newpath
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-prefijo_codigo : string)
+[3.663 6.116 3.663 6.116 3.058 2.442 2.442 6.116
+6.116 5.5 6.116 6.116 2.442 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 938] CT
+N
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+152 49 L
+S
+GR
+GS
+[1 0 0 1 1186 938] CT
+newpath
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+productos\(\) : HasMany)
+[6.424 6.116 3.663 6.116 6.116 6.116 5.5 3.058
+6.116 5.5 3.663 3.663 3.058 3.058 3.058 7.942
+6.116 5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 938] CT
+newpath
+0 0 M
+0 87 L
+152 87 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 78 Tm
+/Helvetica 11 F
+(+atributos\(\) : BelongsToMany)
+[6.424 6.116 3.058 3.663 2.442 6.116 6.116 3.058
+6.116 5.5 3.663 3.663 3.058 3.058 3.058 7.337
+6.116 2.442 6.116 6.116 6.116 5.5 6.721 6.116
+9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1186 923] CT
+newpath
+0 0 M
+0 15 L
+152 15 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 50 12 Tm
+/Helvetica-Bold 11 F
+(Categoria)
+[7.942 6.116 3.663 6.116 6.72099 6.72101 4.27899 3.058
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 929 1080] CT
+0.478 0.812 0.961 RC
+N
+0 0 125 87 re
+f
+GR
+GS
+[1 0 0 1 929 1080] CT
+1 LJ
+N
+0 0 125 87 re
+S
+GR
+GS
+[1 0 0 1 929 1080] CT
+N
+-7 -7 M
+-7 98 L
+136 98 L
+136 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+125 15 L
+S
+GR
+GS
+[1 0 0 1 929 1095] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_fabricante : bigint)
+[3.663 2.442 6.116 6.116 3.058 6.116 6.116 3.663
+2.442 5.5 6.116 6.116 3.058 6.116 3.058 3.058
+3.058 6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 929 1095] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 929 1095] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-pais_origen : string)
+[3.663 6.116 6.116 2.442 5.5 6.116 6.116 3.663
+2.442 6.116 6.116 6.116 3.05799 3.05801 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 929 1095] CT
+N
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+125 49 L
+S
+GR
+GS
+[1 0 0 1 929 1095] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+productos\(\) : HasMany)
+[6.424 6.116 3.663 6.116 6.116 6.116 5.5 3.058
+6.116 5.5 3.663 3.663 3.058 3.058 3.058 7.942
+6.116 5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 929 1080] CT
+newpath
+0 0 M
+0 15 L
+125 15 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 34 12 Tm
+/Helvetica-Bold 11 F
+(Fabricante)
+[6.721 6.116 6.721 4.279 3.058 6.116 6.116 6.72101
+3.66299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 779 1230] CT
+0.478 0.812 0.961 RC
+N
+0 0 125 87 re
+f
+GR
+GS
+[1 0 0 1 779 1230] CT
+1 LJ
+N
+0 0 125 87 re
+S
+GR
+GS
+[1 0 0 1 779 1230] CT
+N
+-7 -7 M
+-7 98 L
+136 98 L
+136 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+125 15 L
+S
+GR
+GS
+[1 0 0 1 779 1245] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_unidad : bigint)
+[3.663 2.442 6.116 6.116 6.116 6.116 2.442 6.116
+6.116 6.116 3.058 3.058 3.058 6.116 2.442 6.116
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 779 1245] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 779 1245] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-abreviatura : string)
+[3.663 6.116 6.116 3.663 6.116 5.5 2.442 6.116
+3.058 6.116 3.663 6.116 3.058 3.058 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 779 1245] CT
+N
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+125 49 L
+S
+GR
+GS
+[1 0 0 1 779 1245] CT
+newpath
+0 0 M
+0 72 L
+125 72 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+productos\(\) : HasMany)
+[6.424 6.116 3.663 6.116 6.116 6.116 5.5 3.058
+6.116 5.5 3.663 3.663 3.058 3.058 3.058 7.942
+6.116 5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 779 1230] CT
+newpath
+0 0 M
+0 15 L
+125 15 L
+125 0 L
+cp
+clip
+BT
+1 0 0 -1 24 12 Tm
+/Helvetica-Bold 11 F
+(UnidadMedida)
+[7.942 6.721 3.058 6.721 6.116 6.721 9.163 6.116
+6.72101 3.058 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 930] CT
+0.478 0.812 0.961 RC
+N
+0 0 160 87 re
+f
+GR
+GS
+[1 0 0 1 972 930] CT
+1 LJ
+N
+0 0 160 87 re
+S
+GR
+GS
+[1 0 0 1 972 930] CT
+N
+-7 -7 M
+-7 98 L
+171 98 L
+171 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+160 15 L
+S
+GR
+GS
+[1 0 0 1 972 945] CT
+newpath
+0 0 M
+0 72 L
+160 72 L
+160 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_atributo : bigint)
+[3.663 2.442 6.116 6.116 6.116 3.058 3.663 2.442
+6.116 6.116 3.058 6.116 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 945] CT
+newpath
+0 0 M
+0 72 L
+160 72 L
+160 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-nombre_atributo : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 6.116
+6.116 3.058 3.663 2.442 6.116 6.116 3.058 6.116
+3.058 3.058 3.058 5.5 3.058 3.663 2.442 6.116
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 945] CT
+newpath
+0 0 M
+0 72 L
+160 72 L
+160 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-tipo_dato : string)
+[3.663 3.058 2.442 6.116 6.116 6.116 6.116 6.116
+3.058 6.116 3.058 3.058 3.058 5.5 3.058 3.663
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 945] CT
+N
+0 0 M
+0 72 L
+160 72 L
+160 0 L
+cp
+clip
+2 LJ
+N
+0 49 M
+160 49 L
+S
+GR
+GS
+[1 0 0 1 972 945] CT
+newpath
+0 0 M
+0 72 L
+160 72 L
+160 0 L
+cp
+clip
+BT
+1 0 0 -1 2 63 Tm
+/Helvetica 11 F
+(+categorias\(\) : BelongsToMany)
+[6.424 5.5 6.116 3.058 6.116 6.116 6.116 3.663
+2.442 6.116 5.5 3.663 3.663 3.058 3.058 3.058
+7.337 6.116 2.442 6.116 6.116 6.116 5.5 6.721
+6.11599 9.16301 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 930] CT
+newpath
+0 0 M
+0 15 L
+160 15 L
+160 0 L
+cp
+clip
+BT
+1 0 0 -1 58 12 Tm
+/Helvetica-Bold 11 F
+(Atributo)
+[7.942 3.66299 4.27901 3.058 6.721 6.721 3.66299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 713] CT
+0.478 0.812 0.961 RC
+N
+0 0 152 222 re
+f
+GR
+GS
+[1 0 0 1 766 713] CT
+1 LJ
+N
+0 0 152 222 re
+S
+GR
+GS
+[1 0 0 1 766 713] CT
+N
+-7 -7 M
+-7 233 L
+163 233 L
+163 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+152 15 L
+S
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_producto : bigint)
+[3.663 2.442 6.116 6.116 6.116 3.663 6.116 6.116
+6.116 5.5 3.058 6.116 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-codigo : string)
+[3.663 5.5 6.116 6.116 2.442 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-codigo_barras : string)
+[3.663 5.5 6.116 6.116 2.442 6.116 6.116 6.116
+6.116 6.116 3.663 3.663 6.116 5.5 3.058 3.058
+3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-nombre : string)
+[3.663 6.116 6.116 9.163 6.116 3.663 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-stock_minimo : int)
+[3.663 5.5 3.058 6.116 5.5 5.5 6.116 9.163
+2.442 6.116 2.442 9.163 6.116 3.058 3.058 3.058
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 89 Tm
+/Helvetica 11 F
+(-costo_unitario : decimal)
+[3.663 5.5 6.116 5.5 3.058 6.116 6.116 6.116
+6.116 2.442 3.058 6.116 3.663 2.442 6.116 3.058
+3.058 3.058 6.116 6.116 5.5 2.442 9.163 6.116
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 104 Tm
+/Helvetica 11 F
+(-precio_unitario : decimal)
+[3.663 6.116 3.663 6.116 5.5 2.442 6.116 6.116
+6.116 6.116 2.442 3.058 6.116 3.663 2.442 6.116
+3.058 3.058 3.058 6.116 6.116 5.5 2.442 9.163
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 119 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+N
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+2 LJ
+N
+0 124 M
+152 124 L
+S
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 138 Tm
+/Helvetica 11 F
+(+categoria\(\) : BelongsTo)
+[6.424 5.5 6.116 3.058 6.116 6.116 6.116 3.663
+2.442 6.116 3.663 3.663 3.058 3.058 3.058 7.337
+6.116 2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 153 Tm
+/Helvetica 11 F
+(+fabricante\(\) : BelongsTo)
+[6.424 3.058 6.116 6.116 3.663 2.442 5.5 6.116
+6.116 3.058 6.116 3.663 3.663 3.058 3.058 3.058
+7.337 6.116 2.442 6.116 6.116 6.116 5.5 6.721
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 168 Tm
+/Helvetica 11 F
+(+unidad\(\) : BelongsTo)
+[6.424 6.116 6.116 2.442 6.116 6.116 6.116 3.663
+3.663 3.058 3.058 3.058 7.337 6.116 2.442 6.116
+6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 183 Tm
+/Helvetica 11 F
+(+atributos\(\) : BelongsToMany)
+[6.424 6.116 3.058 3.663 2.442 6.116 6.116 3.058
+6.116 5.5 3.663 3.663 3.058 3.058 3.058 7.337
+6.116 2.442 6.116 6.116 6.116 5.5 6.721 6.116
+9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 728] CT
+newpath
+0 0 M
+0 207 L
+152 207 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 2 198 Tm
+/Helvetica 11 F
+(+stocks\(\) : HasMany)
+[6.424 5.5 3.058 6.116 5.5 5.5 5.5 3.663
+3.663 3.058 3.058 3.058 7.942 6.116 5.5 9.163
+6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 766 713] CT
+newpath
+0 0 M
+0 15 L
+152 15 L
+152 0 L
+cp
+clip
+BT
+1 0 0 -1 51 12 Tm
+/Helvetica-Bold 11 F
+(Producto)
+[7.337 4.279 6.721 6.721 6.721 6.116 3.66299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1350] CT
+0.478 0.812 0.961 RC
+N
+0 0 129 147 re
+f
+GR
+GS
+[1 0 0 1 1737 1350] CT
+1 LJ
+N
+0 0 129 147 re
+S
+GR
+GS
+[1 0 0 1 1737 1350] CT
+N
+-7 -7 M
+-7 158 L
+140 158 L
+140 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+129 15 L
+S
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_stock : bigint)
+[3.663 2.442 6.116 6.116 5.5 3.058 6.116 5.5
+5.5 3.058 3.058 3.058 6.116 2.442 6.116 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-id_producto : bigint)
+[3.663 2.442 6.116 6.116 6.116 3.663 6.116 6.116
+6.116 5.5 3.058 6.116 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-id_sucursal : bigint)
+[3.663 2.442 6.116 6.116 5.5 6.116 5.5 6.116
+3.663 5.5 6.116 2.442 3.058 3.058 3.058 6.116
+2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-id_ubicacion : bigint)
+[3.663 2.442 6.116 6.116 6.116 6.116 2.442 5.5
+6.116 5.5 2.442 6.116 6.116 3.058 3.058 3.058
+6.116 2.442 6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-cantidad : int)
+[3.663 5.5 6.116 6.116 3.058 2.442 6.116 6.116
+6.116 3.058 3.058 3.058 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+N
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+2 LJ
+N
+0 79 M
+129 79 L
+S
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 93 Tm
+/Helvetica 11 F
+(+producto\(\) : BelongsTo)
+[6.424 6.116 3.663 6.116 6.116 6.116 5.5 3.058
+6.116 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+sucursal\(\) : BelongsTo)
+[6.424 5.5 6.116 5.5 6.116 3.663 5.5 6.116
+2.442 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1365] CT
+newpath
+0 0 M
+0 132 L
+129 132 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 2 123 Tm
+/Helvetica 11 F
+(+ubicacion\(\) : BelongsTo)
+[6.424 6.116 6.116 2.442 5.5 6.116 5.5 2.442
+6.116 6.116 3.663 3.663 3.058 3.058 3.058 7.337
+6.116 2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1737 1350] CT
+newpath
+0 0 M
+0 15 L
+129 15 L
+129 0 L
+cp
+clip
+BT
+1 0 0 -1 49 12 Tm
+/Helvetica-Bold 11 F
+(Stock)
+[7.337 3.663 6.721 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1350] CT
+0.478 0.812 0.961 RC
+N
+0 0 161 147 re
+f
+GR
+GS
+[1 0 0 1 1511 1350] CT
+1 LJ
+N
+0 0 161 147 re
+S
+GR
+GS
+[1 0 0 1 1511 1350] CT
+N
+-7 -7 M
+-7 158 L
+172 158 L
+172 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+161 15 L
+S
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_transferencia : bigint)
+[3.663 2.442 6.116 6.116 3.058 3.663 6.116 6.116
+5.5 3.058 6.116 3.663 6.116 6.116 5.5 2.442
+6.116 3.058 3.058 3.058 6.116 2.442 6.116 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-codigo_transferencia : string)
+[3.663 5.5 6.116 6.116 2.442 6.116 6.116 6.116
+3.058 3.663 6.116 6.116 5.5 3.058 6.116 3.663
+6.116 6.116 5.5 2.442 6.116 3.058 3.058 3.058
+5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-estado_logistico : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 6.116
+2.442 6.116 6.116 2.442 5.5 3.058 2.442 5.5
+6.116 3.058 3.058 3.058 5.5 3.058 3.663 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-fecha_solicitud : timestamp)
+[3.663 3.058 6.116 5.5 6.116 6.116 6.116 5.5
+6.116 2.442 2.442 5.5 2.442 3.058 6.116 6.116
+3.058 3.058 3.058 3.058 2.442 9.163 6.116 5.5
+3.058 6.116 9.16299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+N
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+2 LJ
+N
+0 79 M
+161 79 L
+S
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 93 Tm
+/Helvetica 11 F
+(+detalles\(\) : HasMany)
+[6.424 6.116 6.116 3.058 6.116 2.442 2.442 6.116
+5.5 3.663 3.663 3.058 3.058 3.058 7.942 6.116
+5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+sucursalOrigen\(\) : BelongsTo)
+[6.424 5.5 6.116 5.5 6.116 3.663 5.5 6.116
+2.442 8.558 3.663 2.442 6.116 6.116 6.116 3.663
+3.663 3.058 3.058 3.058 7.337 6.116 2.442 6.116
+6.116 6.116 5.5 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1365] CT
+newpath
+0 0 M
+0 132 L
+161 132 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 2 123 Tm
+/Helvetica 11 F
+(+sucursalDestino\(\) : BelongsTo)
+[6.424 5.5 6.116 5.5 6.116 3.663 5.5 6.116
+2.442 7.942 6.116 5.5 3.058 2.442 6.116 6.116
+3.663 3.663 3.058 3.058 3.058 7.337 6.116 2.442
+6.116 6.116 6.116 5.5 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1511 1350] CT
+newpath
+0 0 M
+0 15 L
+161 15 L
+161 0 L
+cp
+clip
+BT
+1 0 0 -1 43 12 Tm
+/Helvetica-Bold 11 F
+(Transferencia)
+[6.721 4.279 6.116 6.721 6.116 3.663 6.116 4.27899
+6.116 6.721 6.116 3.05801 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 758] CT
+0.478 0.812 0.961 RC
+N
+0 0 146 132 re
+f
+GR
+GS
+[1 0 0 1 1519 758] CT
+1 LJ
+N
+0 0 146 132 re
+S
+GR
+GS
+[1 0 0 1 1519 758] CT
+N
+-7 -7 M
+-7 143 L
+157 143 L
+157 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+146 15 L
+S
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_detalle : bigint)
+[3.663 2.442 6.116 6.116 6.116 6.116 3.058 6.116
+2.442 2.442 6.116 3.058 3.058 3.058 6.116 2.442
+6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-cantidad_solicitada : int)
+[3.663 5.5 6.116 6.116 3.058 2.442 6.116 6.116
+6.116 6.116 5.5 6.116 2.442 2.442 5.5 2.442
+3.058 6.116 6.116 6.116 3.058 3.058 3.058 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-cantidad_enviada : int)
+[3.663 5.5 6.116 6.116 3.058 2.442 6.116 6.116
+6.116 6.116 6.116 6.116 5.5 2.442 6.116 6.116
+6.116 3.058 3.058 3.058 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-cantidad_recibida : int)
+[3.663 5.5 6.116 6.116 3.058 2.442 6.116 6.116
+6.116 6.116 3.663 6.116 5.5 2.442 6.116 2.442
+6.116 6.116 3.058 3.058 3.058 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-cantidad_diferencia : int)
+[3.663 5.5 6.116 6.116 3.058 2.442 6.116 6.116
+6.116 6.116 6.116 2.442 3.058 6.116 3.663 6.116
+6.116 5.5 2.442 6.116 3.058 3.058 3.058 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+N
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+2 LJ
+N
+0 79 M
+146 79 L
+S
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 93 Tm
+/Helvetica 11 F
+(+transferencia\(\) : BelongsTo)
+[6.424 3.058 3.663 6.116 6.116 5.5 3.058 6.116
+3.663 6.116 6.116 5.5 2.442 6.116 3.663 3.663
+3.058 3.058 3.058 7.337 6.116 2.442 6.116 6.116
+6.116 5.5 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 773] CT
+newpath
+0 0 M
+0 117 L
+146 117 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 2 108 Tm
+/Helvetica 11 F
+(+producto\(\) : BelongsTo)
+[6.424 6.116 3.663 6.116 6.116 6.116 5.5 3.058
+6.116 3.663 3.663 3.058 3.058 3.058 7.337 6.116
+2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1519 758] CT
+newpath
+0 0 M
+0 15 L
+146 15 L
+146 0 L
+cp
+clip
+BT
+1 0 0 -1 18 12 Tm
+/Helvetica-Bold 11 F
+(DetalleTransferencia)
+[7.942 6.116 3.663 6.116 3.058 3.058 6.116 6.721
+4.279 6.116 6.721 6.116 3.663 6.116 4.279 6.116
+6.721 6.116 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2063] CT
+0.478 0.812 0.961 RC
+N
+0 0 137 162 re
+f
+GR
+GS
+[1 0 0 1 83 2063] CT
+1 LJ
+N
+0 0 137 162 re
+S
+GR
+GS
+[1 0 0 1 83 2063] CT
+N
+-7 -7 M
+-7 173 L
+148 173 L
+148 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+137 15 L
+S
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(-id_mensaje : bigint)
+[3.663 2.442 6.116 6.116 9.163 6.116 6.116 5.5
+6.116 2.442 6.116 3.058 3.058 3.058 6.116 2.442
+6.116 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(-rol_destino : string)
+[3.663 3.663 6.116 2.442 6.116 6.116 6.116 5.5
+3.058 2.442 6.116 6.116 3.058 3.058 3.058 5.5
+3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(-categoria : string)
+[3.663 5.5 6.116 3.058 6.116 6.116 6.116 3.663
+2.442 6.116 3.058 3.058 3.058 5.5 3.058 3.663
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(-prioridad : string)
+[3.663 6.116 3.663 2.442 6.116 3.663 2.442 6.116
+6.116 6.116 3.058 3.058 3.058 5.5 3.058 3.663
+2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(-asunto : string)
+[3.663 6.116 5.5 6.116 6.116 3.058 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 89 Tm
+/Helvetica 11 F
+(-estado : string)
+[3.663 6.116 5.5 3.058 6.116 6.116 6.116 3.058
+3.058 3.058 5.5 3.058 3.663 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 104 Tm
+/Helvetica 11 F
+(-id_mensaje_padre : bigint)
+[3.663 2.442 6.116 6.116 9.163 6.116 6.116 5.5
+6.116 2.442 6.116 6.116 6.116 6.116 6.116 3.663
+6.116 3.058 3.058 3.058 6.116 2.442 6.116 2.442
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+N
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+2 LJ
+N
+0 109 M
+137 109 L
+S
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 123 Tm
+/Helvetica 11 F
+(+remitente\(\) : BelongsTo)
+[6.424 3.663 6.116 9.163 2.442 3.058 6.116 6.116
+3.058 6.116 3.663 3.663 3.058 3.058 3.058 7.337
+6.116 2.442 6.116 6.116 6.116 5.5 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2078] CT
+newpath
+0 0 M
+0 147 L
+137 147 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 2 138 Tm
+/Helvetica 11 F
+(+respuestas\(\) : HasMany)
+[6.424 3.663 6.116 5.5 6.116 6.116 6.116 5.5
+3.058 6.116 5.5 3.663 3.663 3.058 3.058 3.058
+7.942 6.116 5.5 9.163 6.116 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 83 2063] CT
+newpath
+0 0 M
+0 15 L
+137 15 L
+137 0 L
+cp
+clip
+BT
+1 0 0 -1 28 12 Tm
+/Helvetica-Bold 11 F
+(MensajeInterno)
+[9.163 6.116 6.721 6.116 6.116 3.058 6.116 3.058
+6.72099 3.663 6.116 4.279 6.721 0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 55] CT
+0.478 0.812 0.961 RC
+N
+0 0 350 98 re
+f
+GR
+GS
+[1 0 0 1 277 55] CT
+1 LJ
+N
+0 0 350 98 re
+S
+GR
+GS
+[1 0 0 1 277 55] CT
+N
+-7 -7 M
+-7 109 L
+361 109 L
+361 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+350 15 L
+S
+GR
+GS
+[1 0 0 1 277 70] CT
+newpath
+0 0 M
+0 83 L
+350 83 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(+registerEntry\(payload : array, userId : int\) : array)
+[6.424 3.663 6.116 6.116 2.442 5.5 3.058 6.116
+3.663 7.337 6.116 3.058 3.663 5.5 3.663 6.116
+6.116 5.5 2.442 6.116 6.116 6.116 3.058 3.058
+3.058 6.116 3.66299 3.66299 6.116 5.5 3.058 3.058
+6.116 5.5 6.116 3.66299 3.058 6.116 3.058 3.058
+3.058 2.442 6.116 3.058 3.66299 3.058 3.058 3.058
+6.116 3.66299 3.66299 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 70] CT
+newpath
+0 0 M
+0 83 L
+350 83 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(+registerExit\(payload : array, userId : int\) : array)
+[6.424 3.663 6.116 6.116 2.442 5.5 3.058 6.116
+3.663 7.337 5.5 2.442 3.058 3.663 6.116 6.116
+5.5 2.442 6.116 6.116 6.116 3.058 3.058 3.058
+6.116 3.663 3.66301 6.116 5.5 3.058 3.058 6.116
+5.5 6.116 3.66299 3.058 6.116 3.058 3.058 3.058
+2.442 6.116 3.058 3.66299 3.058 3.058 3.058 6.116
+3.66299 3.66299 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 70] CT
+newpath
+0 0 M
+0 83 L
+350 83 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 2 44 Tm
+/Helvetica 11 F
+(+registerTransfer\(payload : array, userId : int\) : array)
+[6.424 3.663 6.116 6.116 2.442 5.5 3.058 6.116
+3.663 6.721 3.663 6.116 6.116 5.5 3.058 6.116
+3.663 3.663 6.116 6.116 5.5 2.442 6.116 6.116
+6.116 3.058 3.058 3.058 6.116 3.66299 3.66299 6.116
+5.5 3.058 3.058 6.116 5.5 6.116 3.66299 3.058
+6.116 3.058 3.058 3.058 2.442 6.116 3.058 3.66299
+3.058 3.058 3.058 6.116 3.66299 3.66299 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 70] CT
+newpath
+0 0 M
+0 83 L
+350 83 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 2 59 Tm
+/Helvetica 11 F
+(+dispatchTransfer\(transfer : Transferencia, userId : int\) : Transferencia)
+[6.424 6.116 2.442 5.5 6.116 6.116 3.058 5.5
+6.116 6.721 3.663 6.116 6.116 5.5 3.058 6.116
+3.663 3.663 3.058 3.663 6.116 6.116 5.5 3.058
+6.116 3.66299 3.058 3.058 3.058 6.72099 3.66299 6.116
+6.116 5.5 3.058 6.116 3.66299 6.116 6.116 5.5
+2.442 6.116 3.058 3.058 6.116 5.5 6.116 3.66299
+3.058 6.116 3.058 3.058 3.058 2.442 6.116 3.05801
+3.66299 3.05801 3.05801 3.05801 6.72101 3.66299 6.116 6.116
+5.5 3.05801 6.116 3.66299 6.116 6.116 5.5 2.44199
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 70] CT
+newpath
+0 0 M
+0 83 L
+350 83 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 2 74 Tm
+/Helvetica 11 F
+(+receiveTransfer\(transfer : Transferencia, userId : int\) : Transferencia)
+[6.424 3.663 6.116 5.5 6.116 2.442 5.5 6.116
+6.721 3.663 6.116 6.116 5.5 3.058 6.116 3.663
+3.663 3.058 3.663 6.116 6.116 5.5 3.058 6.116
+3.663 3.05801 3.058 3.058 6.72099 3.66299 6.116 6.116
+5.5 3.058 6.116 3.66299 6.116 6.116 5.5 2.442
+6.116 3.058 3.058 6.116 5.5 6.116 3.66299 3.058
+6.116 3.058 3.058 3.058 2.442 6.116 3.05801 3.66299
+3.05801 3.05801 3.05801 6.72101 3.66299 6.116 6.116 5.5
+3.05801 6.116 3.66299 6.116 6.116 5.5 2.44199 0] xshow
+ET
+GR
+GS
+[1 0 0 1 277 55] CT
+newpath
+0 0 M
+0 15 L
+350 15 L
+350 0 L
+cp
+clip
+BT
+1 0 0 -1 108 12 Tm
+/Helvetica-Bold 11 F
+(StockTransactionService)
+[7.337 3.663 6.721 6.116 6.116 6.72101 4.27899 6.116
+6.72101 6.116 6.116 6.116 3.66299 3.05801 6.72099 6.72099
+7.33701 6.116 4.27899 6.116 3.05801 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 733 317] CT
+0.478 0.812 0.961 RC
+N
+0 0 218 53 re
+f
+GR
+GS
+[1 0 0 1 733 317] CT
+1 LJ
+N
+0 0 218 53 re
+S
+GR
+GS
+[1 0 0 1 733 317] CT
+N
+-7 -7 M
+-7 64 L
+229 64 L
+229 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+218 15 L
+S
+GR
+GS
+[1 0 0 1 733 332] CT
+newpath
+0 0 M
+0 38 L
+218 38 L
+218 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(+dashboardSummary\(\) : array)
+[6.424 6.116 6.116 5.5 6.116 6.116 6.116 6.116
+3.663 6.116 7.337 6.116 9.163 9.163 6.116 3.663
+5.5 3.663 3.663 3.058 3.058 3.058 6.116 3.66299
+3.66299 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 733 332] CT
+newpath
+0 0 M
+0 38 L
+218 38 L
+218 0 L
+cp
+clip
+BT
+1 0 0 -1 2 29 Tm
+/Helvetica 11 F
+(+computeAbcRotation\(filters : array\) : array)
+[6.424 5.5 6.116 9.163 6.116 6.116 3.058 6.116
+7.337 6.116 5.5 7.942 6.116 3.058 6.116 3.058
+2.442 6.116 6.116 3.663 3.058 2.442 2.442 3.058
+6.116 3.66299 5.5 3.058 3.058 3.058 6.116 3.66299
+3.66299 6.116 5.5 3.66299 3.058 3.058 3.058 6.116
+3.66299 3.66299 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 733 317] CT
+newpath
+0 0 M
+0 15 L
+218 15 L
+218 0 L
+cp
+clip
+BT
+1 0 0 -1 46 12 Tm
+/Helvetica-Bold 11 F
+(ReportAnalyticsService)
+[7.942 6.116 6.721 6.721 4.279 3.663 7.942 6.721
+6.116 3.058 6.116 3.663 3.058 6.116 6.11599 7.33701
+6.116 4.27899 6.116 3.05801 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 681 84] CT
+0.478 0.812 0.961 RC
+N
+0 0 321 40 re
+f
+GR
+GS
+[1 0 0 1 681 84] CT
+1 LJ
+N
+0 0 321 40 re
+S
+GR
+GS
+[1 0 0 1 681 84] CT
+N
+-7 -7 M
+-7 51 L
+332 51 L
+332 -7 L
+cp
+clip
+1 LJ
+N
+0 15 M
+321 15 L
+S
+GR
+GS
+[1 0 0 1 681 99] CT
+newpath
+0 0 M
+0 25 L
+321 25 L
+321 0 L
+cp
+clip
+BT
+1 0 0 -1 2 14 Tm
+/Helvetica 11 F
+(+log\(userId : int, action : string, table : string, recordId : int\) : void)
+[6.424 2.442 6.116 6.116 3.663 6.116 5.5 6.116
+3.663 3.058 6.116 3.058 3.058 3.058 2.442 6.116
+3.058 3.058 3.058 6.116 5.5 3.058 2.442 6.116
+6.116 3.058 3.058 3.058 5.5 3.058 3.66299 2.442
+6.116 6.116 3.058 3.058 3.058 6.116 6.116 2.442
+6.116 3.058 3.058 3.058 5.5 3.058 3.66299 2.442
+6.116 6.116 3.058 3.058 3.66299 6.116 5.5 6.116
+3.66299 6.116 3.05801 6.116 3.05801 3.05801 3.05801 2.44199
+6.116 3.05801 3.66299 3.05801 3.05801 3.05801 5.5 6.116
+2.44199 0] xshow
+ET
+GR
+GS
+[1 0 0 1 681 84] CT
+newpath
+0 0 M
+0 15 L
+321 15 L
+321 0 L
+cp
+clip
+BT
+1 0 0 -1 126 12 Tm
+/Helvetica-Bold 11 F
+(AuditService)
+[7.942 6.72099 6.72101 3.058 3.66299 7.33701 6.116 4.27901
+6.116 3.058 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1480 812] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 913 796] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1557 1322] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1590 879] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(1..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 78 2035] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 43 2091] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 10 24 Tm
+/Helvetica 11 F
+(0..1)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 220 2116] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1485 2132] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 10 24 Tm
+/Helvetica 11 F
+(0..1)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 150 2214] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1496 2582] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 918 816] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1228 895] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1742 1322] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 913 720] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1476 2762] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1448 2746] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1590 2664] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1557 2695] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1820 1486] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1787 1892] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 861 924] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 933 961] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1590 1486] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1557 2057] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1648 2566] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 2117 2582] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1800 1486] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1577 2057] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 821 924] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 788 1202] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1147 962] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1132 946] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 841 924] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 889 1111] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 10 24 Tm
+/Helvetica 11 F
+(0..1)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1552 2485] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1591 2191] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 10 24 Tm
+/Helvetica 11 F
+(0..1)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 112 2035] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(0..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 726 812] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 10 24 Tm
+/Helvetica 11 F
+(0..1)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1657 2115] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 16 24 Tm
+/Helvetica 11 F
+(1)
+[0] xshow
+ET
+GR
+GS
+[1 0 0 1 1798 2060] CT
+newpath
+0 0 M
+0 40 L
+40 40 L
+40 0 L
+cp
+clip
+BT
+1 0 0 -1 11 24 Tm
+/Helvetica 11 F
+(1..*)
+[6.116 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1541 2626] CT
+N
+0 0 M
+0 150 L
+104 150 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 96 L
+S
+GR
+GS
+[1 0 0 1 1399 2724] CT
+N
+0 0 M
+0 104 L
+169 104 L
+169 0 L
+cp
+clip
+1 LJ
+N
+115 50 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 1541 2153] CT
+N
+0 0 M
+0 413 L
+104 413 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 359 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 1604 2544] CT
+N
+0 0 M
+0 104 L
+605 104 L
+605 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+551 50 L
+S
+GR
+GS
+[1 0 0 1 1620 2028] CT
+N
+0 0 M
+0 157 L
+222 157 L
+222 0 L
+cp
+clip
+1 LJ
+N
+62 116 M
+180 116 L
+S
+GR
+GS
+[1 0 0 1 1620 2028] CT
+N
+0 0 M
+0 157 L
+222 157 L
+222 0 L
+cp
+clip
+1 LJ
+N
+180 116 M
+180 39 L
+S
+GR
+GS
+[1 0 0 1 1620 2028] CT
+N
+38 116 M
+50 122 L
+62 116 L
+50 110 L
+cp
+f
+GR
+GS
+[1 0 0 1 1620 2028] CT
+1 LJ
+N
+38 116 M
+50 122 L
+62 116 L
+50 110 L
+cp
+S
+GR
+GS
+[1 0 0 1 869 794] CT
+N
+0 0 M
+0 182 L
+447 182 L
+447 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+393 50 L
+S
+GR
+GS
+[1 0 0 1 869 794] CT
+N
+0 0 M
+0 182 L
+447 182 L
+447 0 L
+cp
+clip
+1 LJ
+N
+393 50 M
+393 128 L
+S
+GR
+GS
+[1 0 0 1 792 886] CT
+N
+0 0 M
+0 291 L
+190 291 L
+190 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 237 L
+S
+GR
+GS
+[1 0 0 1 792 886] CT
+N
+0 0 M
+0 291 L
+190 291 L
+190 0 L
+cp
+clip
+1 LJ
+N
+50 237 M
+136 237 L
+S
+GR
+GS
+[1 0 0 1 772 886] CT
+N
+0 0 M
+0 397 L
+104 397 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 343 L
+S
+GR
+GS
+[1 0 0 1 1083 924] CT
+N
+0 0 M
+0 104 L
+156 104 L
+156 0 L
+cp
+clip
+1 LJ
+N
+102 50 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 812 886] CT
+N
+0 0 M
+0 141 L
+213 141 L
+213 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 87 L
+S
+GR
+GS
+[1 0 0 1 812 886] CT
+N
+0 0 M
+0 141 L
+213 141 L
+213 0 L
+cp
+clip
+1 LJ
+N
+50 87 M
+159 87 L
+S
+GR
+GS
+[1 0 0 1 869 698] CT
+N
+0 0 M
+0 705 L
+966 705 L
+966 0 L
+cp
+clip
+1 LJ
+N
+912 651 M
+912 50 L
+S
+GR
+GS
+[1 0 0 1 869 698] CT
+N
+0 0 M
+0 705 L
+966 705 L
+966 0 L
+cp
+clip
+1 LJ
+N
+912 50 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 1561 1448] CT
+N
+0 0 M
+0 690 L
+294 690 L
+294 0 L
+cp
+clip
+1 LJ
+N
+240 50 M
+240 259 L
+S
+GR
+GS
+[1 0 0 1 1561 1448] CT
+N
+0 0 M
+0 690 L
+294 690 L
+294 0 L
+cp
+clip
+1 LJ
+N
+240 259 M
+50 259 L
+S
+GR
+GS
+[1 0 0 1 1561 1448] CT
+N
+0 0 M
+0 690 L
+294 690 L
+294 0 L
+cp
+clip
+1 LJ
+N
+50 259 M
+50 636 L
+S
+GR
+GS
+[1 0 0 1 1771 1448] CT
+N
+0 0 M
+0 525 L
+104 525 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 471 L
+S
+GR
+GS
+[1 0 0 1 1541 841] CT
+N
+0 0 M
+0 562 L
+104 562 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 484 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 1541 841] CT
+N
+50 508 M
+56 496 L
+50 484 L
+44 496 L
+cp
+f
+GR
+GS
+[1 0 0 1 1541 841] CT
+1 LJ
+N
+50 508 M
+56 496 L
+50 484 L
+44 496 L
+cp
+S
+GR
+GS
+[1 0 0 1 1541 1448] CT
+N
+0 0 M
+0 690 L
+104 690 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 636 L
+S
+GR
+GS
+[1 0 0 1 869 774] CT
+N
+0 0 M
+0 104 L
+703 104 L
+703 0 L
+cp
+clip
+1 LJ
+N
+649 50 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 101 2176] CT
+N
+0 0 M
+0 472 L
+1482 472 L
+1482 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 418 L
+S
+GR
+GS
+[1 0 0 1 101 2176] CT
+N
+0 0 M
+0 472 L
+1482 472 L
+1482 0 L
+cp
+clip
+1 LJ
+N
+50 418 M
+1428 418 L
+S
+GR
+GS
+[1 0 0 1 171 2094] CT
+N
+0 0 M
+0 104 L
+1407 104 L
+1407 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+1353 50 L
+S
+GR
+GS
+[1 0 0 1 101 774] CT
+N
+0 0 M
+0 1342 L
+718 1342 L
+718 0 L
+cp
+clip
+1 LJ
+N
+50 1288 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 101 774] CT
+N
+0 0 M
+0 1342 L
+718 1342 L
+718 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+664 50 L
+S
+GR
+GS
+[1 0 0 1 -27 1953] CT
+N
+27 0 M
+27 204 L
+198 204 L
+198 0 L
+cp
+clip
+1 LJ
+N
+144 109 M
+144 50 L
+S
+GR
+GS
+[1 0 0 1 -27 1953] CT
+N
+27 0 M
+27 204 L
+198 204 L
+198 0 L
+cp
+clip
+1 LJ
+N
+144 50 M
+50 50 L
+S
+GR
+GS
+[1 0 0 1 -27 1953] CT
+N
+27 0 M
+27 204 L
+198 204 L
+198 0 L
+cp
+clip
+1 LJ
+N
+50 50 M
+50 150 L
+S
+GR
+GS
+[1 0 0 1 -27 1953] CT
+N
+27 0 M
+27 204 L
+198 204 L
+198 0 L
+cp
+clip
+1 LJ
+N
+50 150 M
+109 150 L
+S
+GR
+GS
+[1 0 0 1 578 24] CT
+N
+0 0 M
+0 1379 L
+1297 1379 L
+1297 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+1243 50 L
+S
+GR
+GS
+[1 0 0 1 578 24] CT
+N
+0 0 M
+0 1379 L
+1297 1379 L
+1297 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+1243 50 M
+1243 1325 L
+S
+GR
+GS
+[1 0 0 1 578 24] CT
+N
+0 0 M
+0 1379 L
+1297 1379 L
+1297 0 L
+cp
+clip
+1 LJ
+N
+1243 1325 M
+1249 1313 L
+S
+GR
+GS
+[1 0 0 1 578 24] CT
+N
+0 0 M
+0 1379 L
+1297 1379 L
+1297 0 L
+cp
+clip
+1 LJ
+N
+1243 1325 M
+1237 1313 L
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+N
+0 0 M
+0 1373 L
+1162 1373 L
+1162 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+50 715 L
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+[5] 1 setdash
+1 LJ
+N
+50 725 M
+52.753 724.988 54.978 722.753 54.978 720 C
+54.978 717.247 52.753 715.012 50 715 C
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+N
+0 0 M
+0 1373 L
+1162 1373 L
+1162 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 725 M
+50 1319 L
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+N
+0 0 M
+0 1373 L
+1162 1373 L
+1162 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 1319 M
+1108 1319 L
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+N
+0 0 M
+0 1373 L
+1162 1373 L
+1162 0 L
+cp
+clip
+1 LJ
+N
+1108 1319 M
+1096 1313 L
+S
+GR
+GS
+[1 0 0 1 402 104] CT
+N
+0 0 M
+0 1373 L
+1162 1373 L
+1162 0 L
+cp
+clip
+1 LJ
+N
+1108 1319 M
+1096 1325 L
+S
+GR
+GS
+[1 0 0 1 578 54] CT
+N
+0 0 M
+0 104 L
+156 104 L
+156 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+102 50 L
+S
+GR
+GS
+[1 0 0 1 578 54] CT
+N
+0 0 M
+0 104 L
+156 104 L
+156 0 L
+cp
+clip
+1 LJ
+N
+102 50 M
+90 44 L
+S
+GR
+GS
+[1 0 0 1 578 54] CT
+N
+0 0 M
+0 104 L
+156 104 L
+156 0 L
+cp
+clip
+1 LJ
+N
+102 50 M
+90 56 L
+S
+GR
+GS
+[1 0 0 1 902 293] CT
+N
+0 0 M
+0 1110 L
+953 1110 L
+953 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+899 50 L
+S
+GR
+GS
+[1 0 0 1 902 293] CT
+N
+0 0 M
+0 1110 L
+953 1110 L
+953 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+899 50 M
+899 1056 L
+S
+GR
+GS
+[1 0 0 1 902 293] CT
+N
+0 0 M
+0 1110 L
+953 1110 L
+953 0 L
+cp
+clip
+1 LJ
+N
+899 1056 M
+905 1044 L
+S
+GR
+GS
+[1 0 0 1 902 293] CT
+N
+0 0 M
+0 1110 L
+953 1110 L
+953 0 L
+cp
+clip
+1 LJ
+N
+899 1056 M
+893 1044 L
+S
+GR
+GS
+[1 0 0 1 792 321] CT
+N
+0 0 M
+0 445 L
+104 445 L
+104 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+50 391 L
+S
+GR
+GS
+[1 0 0 1 792 321] CT
+N
+0 0 M
+0 445 L
+104 445 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 391 M
+56 379 L
+S
+GR
+GS
+[1 0 0 1 792 321] CT
+N
+0 0 M
+0 445 L
+104 445 L
+104 0 L
+cp
+clip
+1 LJ
+N
+50 391 M
+44 379 L
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+N
+0 0 M
+0 2527 L
+1322 2527 L
+1322 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+50 50 M
+863 50 L
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+[5] 1 setdash
+1 LJ
+N
+873 50 M
+872.988 47.247 870.753 45.022 868 45.022 C
+865.247 45.022 863.012 47.247 863 50 C
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+N
+0 0 M
+0 2527 L
+1322 2527 L
+1322 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+873 50 M
+1268 50 L
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+N
+0 0 M
+0 2527 L
+1322 2527 L
+1322 0 L
+cp
+clip
+[5] 1 setdash
+1 LJ
+N
+1268 50 M
+1268 2473 L
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+N
+0 0 M
+0 2527 L
+1322 2527 L
+1322 0 L
+cp
+clip
+1 LJ
+N
+1268 2473 M
+1274 2461 L
+S
+GR
+GS
+[1 0 0 1 953 54] CT
+N
+0 0 M
+0 2527 L
+1322 2527 L
+1322 0 L
+cp
+clip
+1 LJ
+N
+1268 2473 M
+1262 2461 L
+S
+GR
+GS
+[1 0 0 1 0 0] CT
+newpath
+0 0 M
+2376 0 L
+2376 2898 L
+0 2898 L
+0 0 L
+cp
+clip
+BT
+1 0 0 -1 2132 2885 Tm
+/Times-Roman 10 F
+0.471 GC
+(Powered ByVisual Paradigm Community Edition)
+[5.56006 5 7.21997 4.43994 3.33008 4.43994 5 2.5
+6.66992 5 7.21997 2.78003 3.89014 5 4.43994 2.78003
+2.5 5.56006 4.43994 3.33008 4.43994 5 2.78003 5
+7.78003 2.5 6.66992 5 7.78003 7.78003 5 5
+2.77979 2.78003 5 2.5 6.11011 5 2.78003 2.78003
+2.78003 5 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2356 2873] CT
+N
+0 0 M
+0 16 L
+16 16 L
+16 0 L
+cp
+clip
+GS
+0 0 translate
+16 16 scale
+%AXGBeginBitmap: java.awt.image.BufferedImage
+{{
+/RawData currentfile /ASCII85Decode filter def
+/Data RawData /FlateDecode filter def
+/DeviceRGB setcolorspace
+<<
+  /ImageType 1
+  /Decode [0 1 0 1 0 1]
+  /DataSource Data
+  /Height 16
+  /ImageMatrix [16 0 0 16 0 0]
+  /Width 16
+  /BitsPerComponent 8
+>> image
+} stopped {handleerror} if
+  RawData flushfile
+} exec
+GasbUhi>N<'ZM5P>7$I!8A'J/5D_onJ4OniU#SoSiD.#lU=lhD[p)mOWl1I6CI?S8*Z6t/L356f1Z/"V
+1LEp`QW%M0DMTL?_l6YJ/U9I__"Ba9Z.*Nl^j;]YaQK21K('tNUUEmXa00=QOTf/FSTZ$/M:?P'GR[+k
+dl74h#+gQ9enE"o]e$pR_q8.:]1i7TFYsq%?2"/>j0?;R_?NFT&in0JQtId<C-7O48K_CM#4#$>*C$8q
+CH+`W0V;,E_'kYX9]g'r"sM<mebVt9QD->NKPs;iI+RTc'*)W9aK=RKkPNZ69s4eK\.'d.2kjpUCoLC\
+U*c'nZ,f?$0//fJ&BLLk&hl\pl[8on=fPK.d5]$s4FqF'1"X/o.j0gLM;.k/jS_o6~>
+
+%AXGEndBitmap
+GR
+GR
+%%Trailer
+%%Pages: 1
+%%EOF

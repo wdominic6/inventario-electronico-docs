@@ -1,0 +1,2585 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (Apache XML Graphics Commons: EPS Generator for Java2D)
+%%CreationDate: 2026-12-17T19:53:10
+%%Pages: (atend)
+%%BoundingBox: 0 0 1608 1047
+%%LanguageLevel: 3
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset (Apache XML Graphics Std ProcSet) 1.2 0
+%%Version: 1.2 0
+%%Copyright: (Copyright 2001-2003,2010 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+%%Title: (Basic set of procedures used by the XML Graphics project \(Batik and FOP\))
+/bd{bind def}bind def
+/ld{load def}bd
+/GR/grestore ld
+/GS/gsave ld
+/RM/rmoveto ld
+/C/curveto ld
+/t/show ld
+/L/lineto ld
+/ML/setmiterlimit ld
+/CT/concat ld
+/f/fill ld
+/N/newpath ld
+/S/stroke ld
+/CC/setcmykcolor ld
+/A/ashow ld
+/cp/closepath ld
+/RC/setrgbcolor ld
+/LJ/setlinejoin ld
+/GC/setgray ld
+/LW/setlinewidth ld
+/M/moveto ld
+/re {4 2 roll M
+1 index 0 rlineto
+0 exch rlineto
+neg 0 rlineto
+cp } bd
+/_ctm matrix def
+/_tm matrix def
+/BT { _ctm currentmatrix pop matrix _tm copy pop 0 0 moveto } bd
+/ET { _ctm setmatrix } bd
+/iTm { _ctm setmatrix _tm concat } bd
+/Tm { _tm astore pop iTm 0 0 moveto } bd
+/ux 0.0 def
+/uy 0.0 def
+/F {
+  /Tp exch def
+  /Tf exch def
+  Tf findfont Tp scalefont setfont
+  /cf Tf def  /cs Tp def
+} bd
+/ULS {currentpoint /uy exch def /ux exch def} bd
+/ULE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add moveto  Tcx uy To add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/OLE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs add moveto Tcx uy To add cs add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/SOE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs 10 mul 26 idiv add moveto Tcx uy To add cs 10 mul 26 idiv add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/QT {
+/Y22 exch store
+/X22 exch store
+/Y21 exch store
+/X21 exch store
+currentpoint
+/Y21 load 2 mul add 3 div exch
+/X21 load 2 mul add 3 div exch
+/X21 load 2 mul /X22 load add 3 div
+/Y21 load 2 mul /Y22 load add 3 div
+/X22 load /Y22 load curveto
+} bd
+/SSPD {
+dup length /d exch dict def
+{
+/v exch def
+/k exch def
+currentpagedevice k known {
+/cpdv currentpagedevice k get def
+v cpdv ne {
+/upd false def
+/nullv v type /nulltype eq def
+/nullcpdv cpdv type /nulltype eq def
+nullv nullcpdv or
+{
+/upd true def
+} {
+/sametype v type cpdv type eq def
+sametype {
+v type /arraytype eq {
+/vlen v length def
+/cpdvlen cpdv length def
+vlen cpdvlen eq {
+0 1 vlen 1 sub {
+/i exch def
+/obj v i get def
+/cpdobj cpdv i get def
+obj cpdobj ne {
+/upd true def
+exit
+} if
+} for
+} {
+/upd true def
+} ifelse
+} {
+v type /dicttype eq {
+v {
+/dv exch def
+/dk exch def
+/cpddv cpdv dk get def
+dv cpddv ne {
+/upd true def
+exit
+} if
+} forall
+} {
+/upd true def
+} ifelse
+} ifelse
+} if
+} ifelse
+upd true eq {
+d k v put
+} if
+} if
+} if
+} forall
+d length 0 gt {
+d setpagedevice
+} if
+} bd
+/RE { % /NewFontName [NewEncodingArray] /FontName RE -
+  findfont dup length dict begin
+  {
+    1 index /FID ne
+    {def} {pop pop} ifelse
+  } forall
+  /Encoding exch def
+  /FontName 1 index def
+  currentdict definefont pop
+  end
+} bind def
+%%EndResource
+%%BeginResource: procset (Apache XML Graphics EPS ProcSet) 1.0 0
+%%Version: 1.0 0
+%%Copyright: (Copyright 2002-2003 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+%%Title: (EPS procedures used by the Apache XML Graphics project \(Batik and FOP\))
+/BeginEPSF { %def
+/b4_Inc_state save def         % Save state for cleanup
+/dict_count countdictstack def % Count objects on dict stack
+/op_count count 1 sub def      % Count objects on operand stack
+userdict begin                 % Push userdict on dict stack
+/showpage { } def              % Redefine showpage, { } = null proc
+0 setgray 0 setlinecap         % Prepare graphics state
+1 setlinewidth 0 setlinejoin
+10 setmiterlimit [ ] 0 setdash newpath
+/languagelevel where           % If level not equal to 1 then
+{pop languagelevel             % set strokeadjust and
+1 ne                           % overprint to their defaults.
+{false setstrokeadjust false setoverprint
+} if
+} if
+} bd
+/EndEPSF { %def
+count op_count sub {pop} repeat            % Clean up stacks
+countdictstack dict_count sub {end} repeat
+b4_Inc_state restore
+} bd
+%%EndResource
+%FOPBeginFontDict
+%%IncludeResource: font Courier-Oblique
+%%IncludeResource: font Courier-BoldOblique
+%%IncludeResource: font Courier-Bold
+%%IncludeResource: font ZapfDingbats
+%%IncludeResource: font Symbol
+%%IncludeResource: font Helvetica
+%%IncludeResource: font Helvetica-Oblique
+%%IncludeResource: font Helvetica-Bold
+%%IncludeResource: font Helvetica-BoldOblique
+%%IncludeResource: font Times-Roman
+%%IncludeResource: font Times-Italic
+%%IncludeResource: font Times-Bold
+%%IncludeResource: font Times-BoldItalic
+%%IncludeResource: font Courier
+%FOPEndFontDict
+%%BeginResource: encoding WinAnsiEncoding
+/WinAnsiEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle
+/parenleft /parenright /asterisk /plus /comma
+/hyphen /period /slash /zero /one
+/two /three /four /five /six
+/seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at
+/A /B /C /D /E
+/F /G /H /I /J
+/K /L /M /N /O
+/P /Q /R /S /T
+/U /V /W /X /Y
+/Z /bracketleft /backslash /bracketright /asciicircum
+/underscore /quoteleft /a /b /c
+/d /e /f /g /h
+/i /j /k /l /m
+/n /o /p /q /r
+/s /t /u /v /w
+/x /y /z /braceleft /bar
+/braceright /asciitilde /bullet /Euro /bullet
+/quotesinglbase /florin /quotedblbase /ellipsis /dagger
+/daggerdbl /circumflex /perthousand /Scaron /guilsinglleft
+/OE /bullet /Zcaron /bullet /bullet
+/quoteleft /quoteright /quotedblleft /quotedblright /bullet
+/endash /emdash /asciitilde /trademark /scaron
+/guilsinglright /oe /bullet /zcaron /Ydieresis
+/space /exclamdown /cent /sterling /currency
+/yen /brokenbar /section /dieresis /copyright
+/ordfeminine /guillemotleft /logicalnot /sfthyphen /registered
+/macron /degree /plusminus /twosuperior /threesuperior
+/acute /mu /paragraph /middot /cedilla
+/onesuperior /ordmasculine /guillemotright /onequarter /onehalf
+/threequarters /questiondown /Agrave /Aacute /Acircumflex
+/Atilde /Adieresis /Aring /AE /Ccedilla
+/Egrave /Eacute /Ecircumflex /Edieresis /Igrave
+/Iacute /Icircumflex /Idieresis /Eth /Ntilde
+/Ograve /Oacute /Ocircumflex /Otilde /Odieresis
+/multiply /Oslash /Ugrave /Uacute /Ucircumflex
+/Udieresis /Yacute /Thorn /germandbls /agrave
+/aacute /acircumflex /atilde /adieresis /aring
+/ae /ccedilla /egrave /eacute /ecircumflex
+/edieresis /igrave /iacute /icircumflex /idieresis
+/eth /ntilde /ograve /oacute /ocircumflex
+/otilde /odieresis /divide /oslash /ugrave
+/uacute /ucircumflex /udieresis /yacute /thorn
+/ydieresis
+] def
+%%EndResource
+%FOPBeginFontReencode
+/Courier-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Oblique exch definefont pop
+/Courier-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-BoldOblique exch definefont pop
+/Courier-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Bold exch definefont pop
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica exch definefont pop
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Oblique exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Bold exch definefont pop
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-BoldOblique exch definefont pop
+/Times-Roman findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Roman exch definefont pop
+/Times-Italic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Italic exch definefont pop
+/Times-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Bold exch definefont pop
+/Times-BoldItalic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-BoldItalic exch definefont pop
+/Courier findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier exch definefont pop
+%FOPEndFontReencode
+%%EndProlog
+%%Page: 1 1
+%%PageBoundingBox: 0 0 1608 1047
+%%BeginPageSetup
+[0.75 0 0 -0.75 0 1047] CT
+%%EndPageSetup
+GS
+1 GC
+N
+0 0 2144 1396 re
+f
+GR
+GS
+[1 0 0 1 1998 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 141 35 re
+f
+GR
+GS
+[1 0 0 1 1998 2] CT
+1 LJ
+N
+0 0 141 35 re
+S
+GR
+GS
+[1 0 0 1 1998 2] CT
+N
+-7 -2 M
+-7 1394 L
+146 1394 L
+146 -2 L
+cp
+clip
+[8 3] 0 setdash
+2 LJ
+N
+70 35 M
+70 1390 L
+S
+GR
+GS
+[1 0 0 1 1628 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 141 35 re
+f
+GR
+GS
+[1 0 0 1 1628 2] CT
+1 LJ
+N
+0 0 141 35 re
+S
+GR
+GS
+[1 0 0 1 1628 2] CT
+N
+-7 -2 M
+-7 1394 L
+153 1394 L
+153 -2 L
+cp
+clip
+[8 3] 0 setdash
+2 LJ
+N
+70 35 M
+70 1390 L
+S
+GR
+GS
+[1 0 0 1 1158 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 241 35 re
+f
+GR
+GS
+[1 0 0 1 1158 2] CT
+1 LJ
+N
+0 0 241 35 re
+S
+GR
+GS
+[1 0 0 1 1158 2] CT
+N
+-7 -2 M
+-7 1394 L
+253 1394 L
+253 -2 L
+cp
+clip
+[8 3] 0 setdash
+2 LJ
+N
+120 35 M
+120 1390 L
+S
+GR
+GS
+[1 0 0 1 734 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 195 35 re
+f
+GR
+GS
+[1 0 0 1 734 2] CT
+1 LJ
+N
+0 0 195 35 re
+S
+GR
+GS
+[1 0 0 1 734 2] CT
+N
+-7 -2 M
+-7 1394 L
+207 1394 L
+207 -2 L
+cp
+clip
+[8 3] 0 setdash
+2 LJ
+N
+97 35 M
+97 1390 L
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+0.478 0.812 0.961 RC
+N
+35 5 M
+35 7.761 32.761 10 30 10 C
+27.239 10 25 7.761 25 5 C
+25 2.239 27.239 0 30 0 C
+32.761 0 35 2.239 35 5 C
+cp
+f
+GR
+GS
+[1 0 0 1 22 2] CT
+0.478 0.812 0.961 RC
+N
+26 50 8 1339 re
+f
+GR
+GS
+[1 0 0 1 22 2] CT
+1 LJ
+N
+35 5 M
+35 7.761 32.761 10 30 10 C
+27.239 10 25 7.761 25 5 C
+25 2.239 27.239 0 30 0 C
+32.761 0 35 2.239 35 5 C
+cp
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+1 LJ
+N
+26 50 8 1339 re
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+N
+-7 -2 M
+-7 1394 L
+71 1394 L
+71 -2 L
+cp
+clip
+1 LJ
+N
+30 10 M
+30 25 L
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+N
+-7 -2 M
+-7 1394 L
+71 1394 L
+71 -2 L
+cp
+clip
+1 LJ
+N
+30 25 M
+21 36 L
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+N
+-7 -2 M
+-7 1394 L
+71 1394 L
+71 -2 L
+cp
+clip
+1 LJ
+N
+30 25 M
+39 36 L
+S
+GR
+GS
+[1 0 0 1 22 2] CT
+N
+-7 -2 M
+-7 1394 L
+71 1394 L
+71 -2 L
+cp
+clip
+1 LJ
+N
+21 16 M
+39 16 L
+S
+GR
+GS
+[1 0 0 1 310 2] CT
+0.478 0.812 0.961 RC
+N
+0 0 195 35 re
+f
+GR
+GS
+[1 0 0 1 310 2] CT
+1 LJ
+N
+0 0 195 35 re
+S
+GR
+GS
+[1 0 0 1 310 2] CT
+N
+-7 -2 M
+-7 1394 L
+207 1394 L
+207 -2 L
+cp
+clip
+[8 3] 0 setdash
+2 LJ
+N
+97 35 M
+97 1390 L
+S
+GR
+GS
+[1 0 0 1 2 388] CT
+1 LJ
+N
+0 0 1486 855 re
+S
+GR
+GS
+[1 0 0 1 2 388] CT
+1 GC
+N
+22 0 M
+22 9 L
+16 17 L
+0 17 L
+0 0 L
+cp
+f
+GR
+GS
+[1 0 0 1 2 388] CT
+1 LJ
+N
+22 0 M
+22 9 L
+16 17 L
+0 17 L
+0 0 L
+cp
+S
+GR
+GS
+[1 0 0 1 2 388] CT
+newpath
+0 0 M
+0 18 L
+23 18 L
+23 0 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica-Bold 11 F
+(alt)
+[6.116 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1998 2] CT
+newpath
+-142 -2 M
+-142 30 L
+146 30 L
+146 -2 L
+cp
+clip
+BT
+1 0 0 -1 29 12 Tm
+/Helvetica 11 F
+(:MySQL_InnoDB)
+[3.058 9.163 5.5 7.337 8.558 6.116 6.116 3.058
+6.116 6.116 6.116 7.942 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1628 2] CT
+newpath
+-142 -2 M
+-142 30 L
+284 30 L
+284 -2 L
+cp
+clip
+BT
+1 0 0 -1 38 12 Tm
+/Helvetica 11 F
+(:AuditService)
+[3.058 7.337 6.116 6.116 2.442 3.058 7.33701 6.116
+3.663 5.5 2.442 5.5 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1158 2] CT
+newpath
+-242 -2 M
+-242 30 L
+484 30 L
+484 -2 L
+cp
+clip
+BT
+1 0 0 -1 58 12 Tm
+/Helvetica 11 F
+(:StockTransactionService)
+[3.058 7.33701 3.058 6.116 5.5 5.5 6.721 3.663
+6.116 6.116 5.5 6.116 5.49999 3.05801 2.44199 6.116
+6.116 7.33701 6.116 3.66299 5.5 2.44202 5.5 0] xshow
+ET
+GR
+GS
+[1 0 0 1 734 2] CT
+newpath
+-196 -2 M
+-196 30 L
+392 30 L
+392 -2 L
+cp
+clip
+BT
+1 0 0 -1 46 12 Tm
+/Helvetica 11 F
+(:MovementController)
+[3.058 9.163 6.116 5.5 6.116 9.163 6.116 6.116
+3.058 7.942 6.116 6.116 3.058 3.663 6.11599 2.44202
+2.44199 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 310 2] CT
+newpath
+-196 -2 M
+-196 30 L
+392 30 L
+392 -2 L
+cp
+clip
+BT
+1 0 0 -1 43 12 Tm
+/Helvetica 11 F
+(:MovimientoFormView)
+[3.058 9.163 6.116 5.5 2.44199 9.163 2.442 6.116
+6.116 3.058 6.116 6.72099 6.116 3.663 9.163 7.33701
+2.44199 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 12 37] CT
+newpath
+-12 -15 M
+-12 30 L
+160 30 L
+160 -15 L
+cp
+clip
+BT
+1 0 0 -1 10 12 Tm
+/Helvetica 11 F
+(Almacenista)
+[7.337 2.442 9.163 6.116 5.5 6.116 6.116 2.442
+5.5 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 -68 -13] CT
+N
+575 15 M
+575 30 L
+378 30 L
+378 15 L
+cp
+160 50 M
+160 65 L
+80 65 L
+80 50 L
+cp
+410 108 M
+410 123 L
+180 123 L
+180 108 L
+cp
+68 13 M
+68 254 L
+604 254 L
+604 183 L
+575 183 L
+575 168 L
+604 168 L
+604 13 L
+cp
+clip
+1 LJ
+N
+125 125 M
+475 125 L
+S
+GR
+GS
+[1 0 0 1 -68 -13] CT
+N
+475 125 M
+463 119 L
+463 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 -68 -13] CT
+1 LJ
+N
+475 125 M
+463 119 L
+463 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 282 47] CT
+N
+443 108 M
+443 123 L
+225 123 L
+225 108 L
+cp
+0 0 M
+0 48 L
+60 48 L
+60 63 L
+0 63 L
+0 254 L
+679 254 L
+679 183 L
+678 183 L
+678 168 L
+679 168 L
+679 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+550 125 L
+S
+GR
+GS
+[1 0 0 1 282 47] CT
+N
+550 125 M
+538 119 L
+538 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 282 47] CT
+1 LJ
+N
+550 125 M
+538 119 L
+538 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 707 107] CT
+N
+435 108 M
+435 123 L
+253 123 L
+253 108 L
+cp
+0 0 M
+0 48 L
+18 48 L
+18 63 L
+0 63 L
+0 254 L
+702 254 L
+702 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+573 125 L
+S
+GR
+GS
+[1 0 0 1 707 107] CT
+N
+573 125 M
+561 119 L
+561 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 707 107] CT
+1 LJ
+N
+573 125 M
+561 119 L
+561 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 167] CT
+N
+631 108 M
+631 123 L
+398 123 L
+398 108 L
+cp
+621 168 M
+621 183 L
+408 183 L
+408 168 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+915 125 L
+S
+GR
+GS
+[1 0 0 1 1154 167] CT
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 167] CT
+1 LJ
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 227] CT
+N
+631 48 M
+631 63 L
+398 63 L
+398 48 L
+cp
+621 108 M
+621 123 L
+408 123 L
+408 108 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+915 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 1154 227] CT
+N
+631 48 M
+631 63 L
+398 63 L
+398 48 L
+cp
+621 108 M
+621 123 L
+408 123 L
+408 108 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 1154 227] CT
+N
+631 48 M
+631 63 L
+398 63 L
+398 48 L
+cp
+621 108 M
+621 123 L
+408 123 L
+408 108 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 1154 377] CT
+N
+621 108 M
+621 123 L
+413 123 L
+413 108 L
+cp
+568 168 M
+568 183 L
+463 183 L
+463 168 L
+cp
+653 228 M
+653 243 L
+381 243 L
+381 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+915 125 L
+S
+GR
+GS
+[1 0 0 1 1154 377] CT
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 377] CT
+1 LJ
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 437] CT
+N
+621 48 M
+621 63 L
+413 63 L
+413 48 L
+cp
+568 108 M
+568 123 L
+463 123 L
+463 108 L
+cp
+653 168 M
+653 183 L
+381 183 L
+381 168 L
+cp
+591 228 M
+591 243 L
+441 243 L
+441 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+915 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 1154 437] CT
+N
+621 48 M
+621 63 L
+413 63 L
+413 48 L
+cp
+568 108 M
+568 123 L
+463 123 L
+463 108 L
+cp
+653 168 M
+653 183 L
+381 183 L
+381 168 L
+cp
+591 228 M
+591 243 L
+441 243 L
+441 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 1154 437] CT
+N
+621 48 M
+621 63 L
+413 63 L
+413 48 L
+cp
+568 108 M
+568 123 L
+463 123 L
+463 108 L
+cp
+653 168 M
+653 183 L
+381 183 L
+381 168 L
+cp
+591 228 M
+591 243 L
+441 243 L
+441 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 1154 497] CT
+N
+568 48 M
+568 63 L
+463 63 L
+463 48 L
+cp
+653 108 M
+653 123 L
+381 123 L
+381 108 L
+cp
+591 168 M
+591 183 L
+441 183 L
+441 168 L
+cp
+553 228 M
+553 243 L
+476 243 L
+476 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+621 0 L
+621 3 L
+413 3 L
+413 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+915 125 L
+S
+GR
+GS
+[1 0 0 1 1154 497] CT
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 497] CT
+1 LJ
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 557] CT
+N
+653 48 M
+653 63 L
+381 63 L
+381 48 L
+cp
+591 108 M
+591 123 L
+441 123 L
+441 108 L
+cp
+553 168 M
+553 183 L
+476 183 L
+476 168 L
+cp
+433 228 M
+433 243 L
+228 243 L
+228 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+568 0 L
+568 3 L
+463 3 L
+463 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+915 125 L
+S
+GR
+GS
+[1 0 0 1 1154 557] CT
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 557] CT
+1 LJ
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 617] CT
+N
+591 48 M
+591 63 L
+441 63 L
+441 48 L
+cp
+553 108 M
+553 123 L
+476 123 L
+476 108 L
+cp
+433 168 M
+433 183 L
+228 183 L
+228 168 L
+cp
+363 228 M
+363 243 L
+296 243 L
+296 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+653 0 L
+653 3 L
+381 3 L
+381 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+915 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 1154 617] CT
+N
+591 48 M
+591 63 L
+441 63 L
+441 48 L
+cp
+553 108 M
+553 123 L
+476 123 L
+476 108 L
+cp
+433 168 M
+433 183 L
+228 183 L
+228 168 L
+cp
+363 228 M
+363 243 L
+296 243 L
+296 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+653 0 L
+653 3 L
+381 3 L
+381 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 1154 617] CT
+N
+591 48 M
+591 63 L
+441 63 L
+441 48 L
+cp
+553 108 M
+553 123 L
+476 123 L
+476 108 L
+cp
+433 168 M
+433 183 L
+228 183 L
+228 168 L
+cp
+363 228 M
+363 243 L
+296 243 L
+296 228 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+653 0 L
+653 3 L
+381 3 L
+381 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 1154 677] CT
+N
+553 48 M
+553 63 L
+476 63 L
+476 48 L
+cp
+433 108 M
+433 123 L
+228 123 L
+228 108 L
+cp
+363 168 M
+363 183 L
+296 183 L
+296 168 L
+cp
+0 0 M
+0 254 L
+674 254 L
+674 0 L
+591 0 L
+591 3 L
+441 3 L
+441 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+545 125 L
+S
+GR
+GS
+[1 0 0 1 1154 677] CT
+N
+545 125 M
+533 119 L
+533 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 677] CT
+1 LJ
+N
+545 125 M
+533 119 L
+533 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 1154 737] CT
+N
+433 48 M
+433 63 L
+228 63 L
+228 48 L
+cp
+363 108 M
+363 123 L
+296 123 L
+296 108 L
+cp
+0 0 M
+0 254 L
+674 254 L
+674 0 L
+553 0 L
+553 3 L
+476 3 L
+476 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+545 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 1154 737] CT
+N
+433 48 M
+433 63 L
+228 63 L
+228 48 L
+cp
+363 108 M
+363 123 L
+296 123 L
+296 108 L
+cp
+0 0 M
+0 254 L
+674 254 L
+674 0 L
+553 0 L
+553 3 L
+476 3 L
+476 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 1154 737] CT
+N
+433 48 M
+433 63 L
+228 63 L
+228 48 L
+cp
+363 108 M
+363 123 L
+296 123 L
+296 108 L
+cp
+0 0 M
+0 254 L
+674 254 L
+674 0 L
+553 0 L
+553 3 L
+476 3 L
+476 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 707 797] CT
+N
+393 108 M
+393 123 L
+295 123 L
+295 108 L
+cp
+0 0 M
+0 168 L
+15 168 L
+15 183 L
+0 183 L
+0 254 L
+702 254 L
+702 3 L
+675 3 L
+675 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+573 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 707 797] CT
+N
+393 108 M
+393 123 L
+295 123 L
+295 108 L
+cp
+0 0 M
+0 168 L
+15 168 L
+15 183 L
+0 183 L
+0 254 L
+702 254 L
+702 3 L
+675 3 L
+675 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 707 797] CT
+N
+393 108 M
+393 123 L
+295 123 L
+295 108 L
+cp
+0 0 M
+0 168 L
+15 168 L
+15 183 L
+0 183 L
+0 254 L
+702 254 L
+702 3 L
+675 3 L
+675 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 282 857] CT
+N
+440 108 M
+440 123 L
+220 123 L
+220 108 L
+cp
+0 0 M
+0 168 L
+13 168 L
+13 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+550 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 282 857] CT
+N
+440 108 M
+440 123 L
+220 123 L
+220 108 L
+cp
+0 0 M
+0 168 L
+13 168 L
+13 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 282 857] CT
+N
+440 108 M
+440 123 L
+220 123 L
+220 108 L
+cp
+0 0 M
+0 168 L
+13 168 L
+13 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 -68 917] CT
+N
+363 108 M
+363 123 L
+218 123 L
+218 108 L
+cp
+68 0 M
+68 254 L
+604 254 L
+604 63 L
+570 63 L
+570 48 L
+604 48 L
+604 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+475 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 -68 917] CT
+N
+363 108 M
+363 123 L
+218 123 L
+218 108 L
+cp
+68 0 M
+68 254 L
+604 254 L
+604 63 L
+570 63 L
+570 48 L
+604 48 L
+604 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 -68 917] CT
+N
+363 108 M
+363 123 L
+218 123 L
+218 108 L
+cp
+68 0 M
+68 254 L
+604 254 L
+604 63 L
+570 63 L
+570 48 L
+604 48 L
+604 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 1154 977] CT
+N
+601 108 M
+601 123 L
+431 123 L
+431 108 L
+cp
+0 0 M
+0 254 L
+990 254 L
+990 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+915 125 L
+S
+GR
+GS
+[1 0 0 1 1154 977] CT
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+f
+GR
+GS
+[1 0 0 1 1154 977] CT
+1 LJ
+N
+915 125 M
+903 119 L
+903 131 L
+cp
+S
+GR
+GS
+[1 0 0 1 707 1037] CT
+N
+423 108 M
+423 123 L
+265 123 L
+265 108 L
+cp
+0 0 M
+0 254 L
+702 254 L
+702 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+573 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 707 1037] CT
+N
+423 108 M
+423 123 L
+265 123 L
+265 108 L
+cp
+0 0 M
+0 254 L
+702 254 L
+702 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 707 1037] CT
+N
+423 108 M
+423 123 L
+265 123 L
+265 108 L
+cp
+0 0 M
+0 254 L
+702 254 L
+702 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 282 1097] CT
+N
+405 108 M
+405 123 L
+258 123 L
+258 108 L
+cp
+0 0 M
+0 168 L
+33 168 L
+33 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+550 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 282 1097] CT
+N
+405 108 M
+405 123 L
+258 123 L
+258 108 L
+cp
+0 0 M
+0 168 L
+33 168 L
+33 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 282 1097] CT
+N
+405 108 M
+405 123 L
+258 123 L
+258 108 L
+cp
+0 0 M
+0 168 L
+33 168 L
+33 183 L
+0 183 L
+0 254 L
+679 254 L
+679 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 -68 1157] CT
+N
+383 108 M
+383 123 L
+198 123 L
+198 108 L
+cp
+68 0 M
+68 239 L
+604 239 L
+604 0 L
+cp
+clip
+[8 3] 0 setdash
+1 LJ
+N
+475 125 M
+125 125 L
+S
+GR
+GS
+[1 0 0 1 -68 1157] CT
+N
+383 108 M
+383 123 L
+198 123 L
+198 108 L
+cp
+68 0 M
+68 239 L
+604 239 L
+604 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 131 L
+S
+GR
+GS
+[1 0 0 1 -68 1157] CT
+N
+383 108 M
+383 123 L
+198 123 L
+198 108 L
+cp
+68 0 M
+68 239 L
+604 239 L
+604 0 L
+cp
+clip
+1 LJ
+N
+125 125 M
+137 119 L
+S
+GR
+GS
+[1 0 0 1 130 1265] CT
+1 GC
+N
+0 0 185 15 re
+f
+GR
+GS
+[1 0 0 1 130 1265] CT
+newpath
+-130 -15 M
+-130 30 L
+370 30 L
+370 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(19: mostrar alerta stock insuficiente)
+[6.116 6.116 3.058 3.058 9.163 6.116 5.5 3.058
+3.663 6.116 3.663 3.058 6.116 2.442 6.116 3.663
+3.058 6.116 3.058 5.5 3.058 6.116 5.5 5.5
+3.058 2.442 6.11599 5.5 6.116 3.058 2.442 5.5
+2.442 6.116 6.116 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 540 1205] CT
+1 GC
+N
+0 0 147 15 re
+f
+GR
+GS
+[1 0 0 1 540 1205] CT
+newpath
+-147 -15 M
+-147 30 L
+294 30 L
+294 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(18: 409 Conflict { available })
+[6.116 6.116 3.058 3.058 6.116 6.116 6.116 3.058
+7.942 6.116 6.116 3.058 2.44199 2.442 5.5 3.058
+3.058 3.674 3.058 6.116 5.5 6.116 2.442 2.442
+6.116 6.116 2.442 6.116 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 972 1145] CT
+1 GC
+N
+0 0 158 15 re
+f
+GR
+GS
+[1 0 0 1 972 1145] CT
+newpath
+-158 -15 M
+-158 30 L
+316 30 L
+316 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(17: StockInsufficientException)
+[6.116 6.116 3.058 3.058 7.337 3.058 6.116 5.5
+5.5 3.058 6.116 5.5 6.116 3.058 3.058 2.442
+5.5 2.442 6.116 6.116 3.058 7.337 5.5 5.5
+6.116 6.116 3.058 2.442 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1585 1085] CT
+1 GC
+N
+0 0 170 15 re
+f
+GR
+GS
+[1 0 0 1 1585 1085] CT
+newpath
+-170 -15 M
+-170 30 L
+340 30 L
+340 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(16: ROLLBACK TRANSACTION)
+[6.116 6.116 3.058 3.058 7.942 8.558 6.116 6.116
+7.337 7.337 7.942 7.337 3.058 6.721 7.942 7.337
+7.942 7.337 7.33701 7.94199 6.72099 3.058 8.558 0] xshow
+ET
+GR
+GS
+[1 0 0 1 150 1025] CT
+1 GC
+N
+0 0 145 15 re
+f
+GR
+GS
+[1 0 0 1 150 1025] CT
+newpath
+-145 -15 M
+-145 30 L
+290 30 L
+290 -15 L
+cp
+clip
+BT
+1 0 0 -1 16 12 Tm
+/Helvetica 11 F
+(15: mostrar traslado ...)
+[6.116 6.116 3.058 3.058 9.163 6.116 5.5 3.058
+3.663 6.116 3.66299 3.058 3.058 3.663 6.116 5.5
+2.442 6.116 6.116 6.116 3.058 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 502 965] CT
+1 GC
+N
+0 0 220 15 re
+f
+GR
+GS
+[1 0 0 1 502 965] CT
+newpath
+-220 -15 M
+-220 30 L
+440 30 L
+440 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(14: 201 Created { transfer_id, movements })
+[6.116 6.116 3.058 3.058 6.116 6.116 6.116 3.058
+7.942 3.663 6.116 6.116 3.058 6.116 6.116 3.058
+3.674 3.058 3.058 3.663 6.116 6.116 5.5 3.058
+6.116 3.66301 6.116 2.442 6.116 3.058 3.058 9.16299
+6.116 5.5 6.116 9.16299 6.116 6.116 3.058 5.5
+3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1002 905] CT
+1 GC
+N
+0 0 98 15 re
+f
+GR
+GS
+[1 0 0 1 1002 905] CT
+newpath
+-98 -15 M
+-98 30 L
+196 30 L
+196 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(13: transferResult)
+[6.116 6.116 3.058 3.058 3.058 3.663 6.116 6.116
+5.5 3.058 6.116 3.663 7.942 6.116 5.5 6.116
+2.442 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1450 845] CT
+1 GC
+N
+0 0 67 15 re
+f
+GR
+GS
+[1 0 0 1 1450 845] CT
+newpath
+-67 -15 M
+-67 30 L
+134 30 L
+134 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(12: audit ok)
+[6.116 6.116 3.058 3.058 6.116 6.116 6.116 2.442
+3.058 3.058 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1382 785] CT
+1 GC
+N
+0 0 205 15 re
+f
+GR
+GS
+[1 0 0 1 1382 785] CT
+newpath
+-205 -15 M
+-205 30 L
+410 30 L
+410 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(11: log\('movement.transfer', transfer_id\))
+[6.116 6.116 3.058 3.058 2.442 6.116 6.116 3.663
+2.101 9.163 6.116 5.5 6.116 9.163 6.116 6.116
+3.058 3.058 3.058 3.663 6.116 6.116 5.5 3.058
+6.116 3.66299 2.101 3.058 3.058 3.058 3.66299 6.116
+6.116 5.5 3.058 6.116 3.66299 6.116 2.442 6.116
+0] xshow
+ET
+GR
+GS
+[1 0 0 1 1630 725] CT
+1 GC
+N
+0 0 77 15 re
+f
+GR
+GS
+[1 0 0 1 1630 725] CT
+newpath
+-77 -15 M
+-77 30 L
+154 30 L
+154 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(10: commit ...)
+[6.116 6.116 3.058 3.058 5.5 6.116 9.163 9.163
+2.442 3.058 3.058 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1595 665] CT
+1 GC
+N
+0 0 150 15 re
+f
+GR
+GS
+[1 0 0 1 1595 665] CT
+newpath
+-150 -15 M
+-150 30 L
+300 30 L
+300 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(9: COMMIT TRANSACTION)
+[6.116 3.058 3.058 7.942 8.558 9.163 9.163 3.058
+6.721 3.058 6.721 7.942 7.337 7.942 7.337 7.337
+7.942 6.721 3.058 8.558 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1535 605] CT
+1 GC
+N
+0 0 272 15 re
+f
+GR
+GS
+[1 0 0 1 1535 605] CT
+newpath
+-272 -15 M
+-272 30 L
+544 30 L
+544 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(8: INSERT movimientos_kardex \(Saliente + Entrante\))
+[6.116 3.058 3.058 3.058 7.942 7.337 7.337 7.942
+6.721 3.058 9.163 6.116 5.5 2.442 9.163 2.442
+6.116 6.116 3.058 6.116 5.5 6.116 5.5 6.116
+3.66299 6.116 6.116 5.5 3.058 3.66299 7.33701 6.116
+2.442 2.442 6.116 6.116 3.058 6.116 3.058 6.424
+3.058 7.33701 6.116 3.058 3.66299 6.116 6.116 3.058
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1617 545] CT
+1 GC
+N
+0 0 105 15 re
+f
+GR
+GS
+[1 0 0 1 1617 545] CT
+newpath
+-105 -15 M
+-105 30 L
+210 30 L
+210 -15 L
+cp
+clip
+BT
+1 0 0 -1 29 12 Tm
+/Helvetica 11 F
+(7: filas ...)
+[6.116 3.058 3.058 3.058 2.442 2.442 6.116 5.5
+3.058 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1567 485] CT
+1 GC
+N
+0 0 208 15 re
+f
+GR
+GS
+[1 0 0 1 1567 485] CT
+newpath
+-208 -15 M
+-208 30 L
+416 30 L
+416 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(6: UPDATE stocks origen\(-\) y destino\(+\))
+[6.116 3.058 3.058 7.942 7.337 7.942 7.337 6.721
+7.337 3.058 5.5 3.058 6.116 5.5 5.5 5.5
+3.058 6.116 3.663 2.442 6.116 6.116 6.116 3.66299
+3.66299 3.66299 3.058 5.5 3.058 6.116 6.116 5.5
+3.058 2.442 6.116 6.116 3.66299 6.424 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1562 335] CT
+1 GC
+N
+0 0 213 15 re
+f
+GR
+GS
+[1 0 0 1 1562 335] CT
+newpath
+-213 -15 M
+-213 30 L
+426 30 L
+426 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(5: fila bloqueada \(cantidad_actual origen\))
+[6.116 3.058 3.058 3.058 2.442 2.442 6.116 3.058
+6.116 2.442 6.116 6.116 6.116 6.116 6.116 6.116
+6.116 3.058 3.663 5.5 6.116 6.116 3.058 2.442
+6.116 6.116 6.116 6.116 6.116 5.5 3.058 6.116
+6.116 2.442 3.058 6.116 3.66299 2.442 6.116 6.116
+6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 1552 275] CT
+1 GC
+N
+0 0 233 15 re
+f
+GR
+GS
+[1 0 0 1 1552 275] CT
+newpath
+-233 -15 M
+-233 30 L
+466 30 L
+466 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(4: BEGIN + SELECT stocks ... FOR UPDATE)
+[6.116 3.058 3.058 7.337 7.337 8.558 3.058 7.942
+3.058 6.424 3.058 7.337 7.337 6.116 7.337 7.942
+6.721 3.058 5.5 3.058 6.116 5.5 5.5 5.5
+3.058 3.058 3.058 3.058 3.058 6.72099 8.558 7.942
+3.058 7.942 7.33701 7.942 7.33701 6.72099 0] xshow
+ET
+GR
+GS
+[1 0 0 1 960 215] CT
+1 GC
+N
+0 0 182 15 re
+f
+GR
+GS
+[1 0 0 1 960 215] CT
+newpath
+-182 -15 M
+-182 30 L
+364 30 L
+364 -15 L
+cp
+clip
+BT
+1 0 0 -1 4 12 Tm
+/Helvetica 11 F
+(3: registerTransfer\(payload, userId\))
+[6.116 3.058 3.058 3.663 6.116 6.116 2.442 5.5
+3.058 6.116 3.663 6.721 3.663 6.116 6.116 5.5
+3.058 6.116 3.663 3.663 6.116 6.116 5.5 2.442
+6.116 6.11599 6.11601 3.058 3.058 6.116 5.5 6.116
+3.66299 3.058 6.116 0] xshow
+ET
+GR
+GS
+[1 0 0 1 507 155] CT
+1 GC
+N
+0 0 218 15 re
+f
+GR
+GS
+[1 0 0 1 507 155] CT
+newpath
+-218 -15 M
+-218 30 L
+436 30 L
+436 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(2: POST /api/movements/transfer \(Bearer\))
+[6.116 3.058 3.058 7.337 8.558 7.337 6.721 3.058
+3.058 6.116 6.116 2.442 3.058 9.163 6.116 5.5
+6.116 9.163 6.116 6.116 3.058 5.5 3.05801 3.058
+3.66299 6.116 6.116 5.5 3.058 6.116 3.66299 3.058
+3.66299 7.33701 6.116 6.116 3.66299 6.116 3.66299 0] xshow
+ET
+GR
+GS
+[1 0 0 1 112 95] CT
+1 GC
+N
+0 0 230 15 re
+f
+GR
+GS
+[1 0 0 1 112 95] CT
+newpath
+-112 -15 M
+-112 30 L
+460 30 L
+460 -15 L
+cp
+clip
+BT
+1 0 0 -1 5 12 Tm
+/Helvetica 11 F
+(1: confirmarTraslado\(origen, destino, items[]\))
+[6.116 3.058 3.058 5.5 6.116 6.116 3.058 2.442
+3.663 9.163 6.116 3.663 6.721 3.663 6.116 5.5
+2.442 6.116 6.116 6.116 3.663 6.116 3.663 2.442
+6.116 6.116 6.116 3.058 3.058 6.116 6.116 5.5
+3.058 2.442 6.116 6.116 3.058 3.058 2.442 3.058
+6.116 9.16299 5.5 3.058 3.058 0] xshow
+ET
+GR
+GS
+[1 0 0 1 0 0] CT
+newpath
+0 0 M
+2144 0 L
+2144 1396 L
+0 1396 L
+0 0 L
+cp
+clip
+BT
+1 0 0 -1 1900 1383 Tm
+/Times-Roman 10 F
+0.471 GC
+(Powered ByVisual Paradigm Community Edition)
+[5.56006 5 7.21997 4.43994 3.33008 4.43994 5 2.5
+6.67004 5 7.21997 2.78003 3.89001 5 4.43994 2.78003
+2.5 5.55994 4.44006 3.32996 4.44006 5 2.77991 5
+7.78003 2.5 6.67004 5 7.78003 7.77991 5.00012 5
+2.77979 2.78003 5 2.5 6.11011 5 2.78003 2.78003
+2.78003 5 0] xshow
+ET
+GR
+GS
+[1 0 0 1 2124 1371] CT
+N
+0 0 M
+0 16 L
+16 16 L
+16 0 L
+cp
+clip
+GS
+0 0 translate
+16 16 scale
+%AXGBeginBitmap: java.awt.image.BufferedImage
+{{
+/RawData currentfile /ASCII85Decode filter def
+/Data RawData /FlateDecode filter def
+/DeviceRGB setcolorspace
+<<
+  /ImageType 1
+  /Decode [0 1 0 1 0 1]
+  /DataSource Data
+  /Height 16
+  /ImageMatrix [16 0 0 16 0 0]
+  /Width 16
+  /BitsPerComponent 8
+>> image
+} stopped {handleerror} if
+  RawData flushfile
+} exec
+GasbUhi>N<'ZM5P>7$I!8A'J/5D_onJ4OniU#SoSiD.#lU=lhD[p)mOWl1I6CI?S8*Z6t/L356f1Z/"V
+1LEp`QW%M0DMTL?_l6YJ/U9I__"Ba9Z.*Nl^j;]YaQK21K('tNUUEmXa00=QOTf/FSTZ$/M:?P'GR[+k
+dl74h#+gQ9enE"o]e$pR_q8.:]1i7TFYsq%?2"/>j0?;R_?NFT&in0JQtId<C-7O48K_CM#4#$>*C$8q
+CH+`W0V;,E_'kYX9]g'r"sM<mebVt9QD->NKPs;iI+RTc'*)W9aK=RKkPNZ69s4eK\.'d.2kjpUCoLC\
+U*c'nZ,f?$0//fJ&BLLk&hl\pl[8on=fPK.d5]$s4FqF'1"X/o.j0gLM;.k/jS_o6~>
+
+%AXGEndBitmap
+GR
+GR
+%%Trailer
+%%Pages: 1
+%%EOF
